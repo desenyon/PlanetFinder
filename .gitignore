@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+.ruff_cache/
+data/
+results/
+.DS_Store
+
+.triceratops-env/
+*_gaia_background.csv
+
+.env
+.env.*
+*.dylib
