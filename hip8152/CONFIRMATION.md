@@ -2,6 +2,8 @@
 
 The priority is to **identify the star that dims**. The [statistical analysis](README.md) disfavors modeled binaries and blends. It still depends on TESS systematics and the assumed stellar population. The inferred location shifts from 24.3 to 4.5 arcseconds from HIP 8152 when the pixel noise model changes. The [known planets](https://exoplanetarchive.ipac.caltech.edu/overview/HIP%208152) are b and c. The third signal has [already been reported](https://doi.org/10.5281/zenodo.24923376).
 
+[Archive update](ARCHIVES.md) · The calibrated TESS response and source injections weaken the 24.3″ alternative. The 4.5″ alternative remains unresolved. Gaia, ASAS and WISE alone cannot distinguish the expected transit from zero. The best independent uncertainty in these tests is approximately 900 ppm in Gaia G. The alternate ESPRESSO fits give about 0.66 ± 0.33 m/s, close to the more demanding forecast below.
+
 ## 1. Test the prediction on a separate instrument
 
 Use observations acquired independently of the TESS search. Freeze the following timing before looking at the brightness measurements.

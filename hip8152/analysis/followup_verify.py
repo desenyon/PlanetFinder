@@ -86,6 +86,25 @@ def extra_checks():
     print("Matched imaging injection results and independent spectroscopy checks.")
 
 
+def check_pixels():
+    positions = pd.read_csv("positions.csv")
+    pair = pd.read_csv("location_trial.csv")
+    qlp = pd.read_csv("qlp_check.csv")
+    assert len(positions) == 8 and len(pair) == 24
+    full = positions.query("clock=='short' and omit==0")
+    np.testing.assert_allclose(full.distance, [np.sqrt(37), np.sqrt(17)], atol=0.01)
+    assert (positions.distance < positions.r95).all()
+    assert (full.as_large_gain / full.simulations > 0.25).all()
+    displaced = pair.query("clock=='short' and omit==0 and north==-24")
+    assert len(displaced) == 2 and (displaced.offset_as_center <= 10).all()
+    assert (qlp[qlp.sector == 0].events == 12).all()
+    np.testing.assert_allclose(
+        qlp[qlp.sector == 0].depth_ppm, [196.96, 170.49, 204.06], atol=0.1
+    )
+    print("Verified response calibration tests and three QLP aperture checks.")
+
+
 if __name__ == "__main__":
     check()
     extra_checks()
+    check_pixels()

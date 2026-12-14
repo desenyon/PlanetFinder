@@ -53,12 +53,31 @@ The two larger offsets lack an obvious source of the required brightness under t
 
 The [injection test](analysis/image_checks.py) measures the response at the known injected position with a threshold of five times the local robust scatter. It samples real backgrounds and random subpixel shifts with a fixed halo subtraction. The Palomar filter uses the central star profile and annuli with half-width 0.12″. The DR10 filter uses a nearby star and nanomaggy fluxes. Assumptions include the same contrast in Brackett gamma and TESS, or the same apparent magnitude in i and TESS, and stable point-spread functions. The percentages are conditional recovery fractions, not confidence levels or a new false-positive probability. [All brightness tests](measurements/image_checks.csv)
 
+## What happens with a calibrated TESS detector model?
+
+The signal is compatible with a source on HIP 8152. The data distinguish the star from the previously suspected position 24.3″ away more effectively than they distinguish it from a close companion.
+
+We replaced the shifted median star image in the earlier test with 20 [TESS pixel response calibration files](https://archive.stsci.edu/missions/tess/models/prf_fitsfiles/). Four detector locations bracket each target position. We interpolated their responses, fitted the bright star in each sector, then compared transit difference images against a grid extending to ±60″. We estimated the pixel noise covariance on one half of each sector and simulated noise using off-event patches from the opposite half. We then reversed their roles. All real transits were used in both runs.
+
+| Noise training data | Best offset east, north | Depth fitted on HIP 8152 | On-target simulations with at least this much improvement from moving the source |
+| --- | ---: | ---: | ---: |
+| First half of each sector | −1″, −6″ | 182 ppm | 656 / 2,000 |
+| Second half of each sector | +4″, −1″ | 171 ppm | 1,123 / 2,000 |
+
+The 4.1–6.1″ fitted displacements are ordinary in on-target simulations. For b and c the same procedure found offsets of 2.0–3.2″. In simulations with a 187.1 ppm dip placed 4″ west and 24″ south, just 5 of 10,000 and 0 of 10,000 trials favored the center over that displaced position as strongly as observed. At 4″ east and 2″ north, those counts rose to 1,460 and 1,689. We cannot resolve this closer alternative. The summary tables give the [position scan](measurements/positions.csv) and [fixed positions](measurements/location_trial.csv). Positive score differences favor the displaced position.
+
+These are retrospective model checks. The locations were chosen using the original measurements. The same observed events enter both runs, off-event patches can overlap, the response varies with stellar color and the noise samples are finite. The simulated fractions are neither posterior probabilities nor independent detections.
+
+### A separate reduction of TESS observations
+
+The MIT Quick-Look Pipeline full-frame light curves from sectors 3, 30 and 97 yield **197 ± 44 ppm** in 12 usable windows at the frozen timing. The small and large apertures give 170 ± 76 ppm and 204 ± 47 ppm. This agrees with the 187 ± 28 ppm SPOC measurement. The exposures overlap, so the significances cannot be combined. The [table](measurements/qlp_check.csv) uses sector 0 for the combined fit and the older KSPSAP names for the corresponding DET columns in sector 97. We used the original 501 time shifts to estimate uncertainty inflation and did not adjust for selection across the original search.
+
 ## Reproduce the follow-up
 
 From hip8152/analysis in the [project environment](README.md), install PyArrow and run the follow-up separately from the original simulation. Linux gzip is used to read FEROS files.
 
 ```sh
-python -m pip install pyarrow==26.0.1
+python -m pip install pyarrow==21.0.0
 sh followup.sh
 ```
 
