@@ -19,6 +19,8 @@ Gaia DR4 source 5140454049422547200 crossed the field 4.2 minutes before one pre
 
 The [photometry script](analysis/independent_flux.py) converts barycentric TCB, heliocentric dates and MJD UTC to BTJD, approximating the ground and infrared observer at Earth's center. It masks b and c, fits a fixed trapezoid with separate baselines by ASAS field or infrared observing season, and scales errors up when reduced chi-squared exceeds one. Coverage counts use the nominal duration and omit timing uncertainty. Noise correlations, scan dependence and color differences can further limit sensitivity. [Full summary](measurements/independent_flux.csv)
 
+The [SPHEREx follow-up](GOALS.md#cycle-9-results--14-december-2026) found two usable infrared snapshots of a single event. Their comparisons at matched wavelengths have much larger scatter than the expected signal. See also the [Gaia epoch spectra and astrometry](GOALS.md#cycle-8-resumed--14-december-2026).
+
 ## Spectroscopy
 
 | Test | Distinct observations in fit | Fixed-phase semi-amplitude (m/s) |

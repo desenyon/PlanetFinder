@@ -2,7 +2,7 @@
 
 ## [A possible third planet at HIP 8152](hip8152/)
 
-**Active follow-up · 14 December 2026. HIP 8152 d remains unconfirmed.** Two Gaia visits overlapped predicted transits. Their position measurements could not reliably distinguish a transit on HIP 8152 from an eclipse on a faint neighbor. The [Gaia spectral checks](hip8152/GOALS.md#cycle-8-resumed--14-december-2026) recovered simulated velocity shifts but lacked the precision to test the expected motion.
+**Active follow-up · 14 December 2026. HIP 8152 d remains unconfirmed.** [SPHEREx](hip8152/GOALS.md#cycle-9-results--14-december-2026) observed two predicted transits. Only two infrared measurements passed the quality cuts, both from one event. Comparison measurements varied by more than 8,000 ppm. Two Gaia visits could not reliably distinguish a transit on HIP 8152 from an eclipse on a faint neighbor.
 
 The 5.839-day signal from the [second TESS search](ROUND2.md) passes the published TRICERATOPS thresholds under three separate high-resolution imaging constraints. Twenty transit windows give a depth of **187 ± 28 ppm**. The 120 Keck and VLT visits favor the predicted motion at 2.0–2.49σ with published velocities and 3.17σ with a new [stellar template fit](hip8152/GOALS.md). Allowing a trend with Earth’s velocity lowers the template result to about 2.5σ. These fits share observations. [Independent photometry](hip8152/ARCHIVES.md) remains inconclusive. The source position depends on how pixel noise is modeled. This previously reported signal still needs independent confirmation.
 
