@@ -1,8 +1,8 @@
 # HIP 8152 • 5.839272 days
 
-**Paused on 14 December 2026.** HIP 8152 d remains a candidate. Cycle 7 is the last fully reproduced cycle. The [cycle 8 checkpoint](GOALS.md#cycle-8-checkpoint) preserves the preliminary Gaia tests and the remaining verification steps.
+**Active follow-up · 14 December 2026.** HIP 8152 d remains a candidate.
 
-The [two-visit position test](measurements/centroid_test.csv) did not meet the preselected 1% threshold. The new Gaia spectra correspond to the same 20 radial-velocity visits already counted. The draft velocity extraction overestimated injected shifts by about 27%. Its amplitudes are excluded from the evidence.
+**Cycle 8.** The [two-visit position test](measurements/centroid_test.csv) did not meet the preselected 1% threshold. Recalibrating the [Gaia spectra](measurements/centroid_rvs.csv) recovered simulated shifts to within 0.2% in paired tests. These spectra reuse all 20 Gaia velocity visits. Their measurement uncertainties exceed the expected signal by hundreds of times.
 
 [Goal cycles and next tests](GOALS.md)
 

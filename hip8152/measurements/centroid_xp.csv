@@ -1,0 +1,5 @@
+band,epoch,flags,usable,untreated,treated,controls,scatter_ppm,deficit_ppm
+bp,-196,8320,False,3,1,15,27643.0161,
+bp,-107,15360,True,2,0,15,27643.0161,-12886.7739
+rp,-196,8193,False,4,0,6,13656.323,
+rp,-107,15360,True,2,0,6,13656.323,4422.10871
