@@ -86,7 +86,19 @@ def angles(offset):
     return np.vstack([offset, np.c_[e * c - n * s, e * s + n * c]])
 
 
-def test(rec, w, image, h, catalog, offsets):
+def test(
+    rec,
+    w,
+    image,
+    h,
+    catalog,
+    offsets,
+    *,
+    masks=None,
+    contrasts=CONTRASTS,
+    unit=1000,
+    bound=0.85,
+):
     host = np.array([rec["x"], rec["y"]])
     profile, injectors, count = library(image, w, h, catalog, host)
     stamp, fraction = patch(image, *host)
@@ -94,9 +106,11 @@ def test(rec, w, image, h, catalog, offsets):
     scale = np.sqrt(abs(np.linalg.det(matrix))) / 1000
     radius = np.hypot(X - fraction[0], Y - fraction[1])
     noise = h["SKYNOISE"]
-    for cut in CUTS:
+    if masks is None:
+        masks = [(c, 0.0) for c in CUTS]
+    for cut, minimum in masks:
         core = (radius <= 10) & (stamp >= cut)
-        inner = radius[core].max()
+        inner = max(minimum, radius[core].max(initial=0))
         keep = (radius > inner) & (radius <= 13) & np.isfinite(stamp) & (stamp < cut)
         signal = stamp[keep] - h["SKYLEVEL"]
 
@@ -111,8 +125,8 @@ def test(rec, w, image, h, catalog, offsets):
             return (observed - v[0] * amp * psf(*v[1:3]) - v[3] * noise) / noise
 
         bounds = (
-            [0, *(fraction - 0.85), -np.inf],
-            [np.inf, *(fraction + 0.85), np.inf],
+            [0, *(fraction - bound), -np.inf],
+            [np.inf, *(fraction + bound), np.inf],
         )
         result = least_squares(loss, [1, *fraction, 0], bounds=bounds)
         assert result.success
@@ -136,10 +150,10 @@ def test(rec, w, image, h, catalog, offsets):
             )
             gain = injections @ g[0]
             # Check that directly changing the retained pixels gives the analytic response.
-            direct = (signal + total * CONTRASTS[0] * injections) @ g[
+            direct = (signal + total * contrasts[0] * injections) @ g[
                 0
             ] / total - ratios[0]
-            np.testing.assert_allclose(direct, CONTRASTS[0] * gain, atol=1e-11)
+            np.testing.assert_allclose(direct, contrasts[0] * gain, atol=1e-11)
             row = {
                 "file": rec["file"],
                 "band": rec["band"],
@@ -164,8 +178,8 @@ def test(rec, w, image, h, catalog, offsets):
                 "gain_min": gain.min(),
                 "gain_max": gain.max(),
             }
-            for contrast in CONTRASTS:
-                row[f"above_{round(contrast * 1000)}"] = sum(
+            for contrast in contrasts:
+                row[f"above_{round(contrast * unit)}"] = sum(
                     gain * contrast > threshold
                 )
                 # Full follow-up. Keep the mask and noise threshold fixed, then allow
@@ -183,7 +197,7 @@ def test(rec, w, image, h, catalog, offsets):
                         / (refit.x[0] * amp)
                     )
                     estimates.append(new[0] - np.median(new[1:]))
-                key = round(contrast * 1000)
+                key = round(contrast * unit)
                 row[f"median_change_{key}"] = np.median(estimates) - row["fraction"]
                 row[f"detected_{key}"] = sum(np.array(estimates) > threshold)
             yield row
