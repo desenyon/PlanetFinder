@@ -1,5 +1,11 @@
 # PlanetFinder · Kepler and TESS archive search
 
+## [A possible third planet at HIP 8152](hip8152/)
+
+The 5.839-day signal from the [second TESS search](ROUND2.md) passes the published TRICERATOPS thresholds under three separate high-resolution imaging constraints. Twenty transit windows give a depth of **187 ± 28 ppm**. The 120 Keck and VLT velocities favor the predicted motion at 2.49σ. The source position depends on how pixel noise is modeled. This previously reported signal still needs independent confirmation.
+
+[Evidence and reproducible analysis](hip8152/) · [Confirmation plan and precision estimates](hip8152/CONFIRMATION.md)
+
 ## [Two signals near Kepler-1618](KEPLER1618.md)
 
 Kepler recorded repeating dips at **11.159 days** and **18.617 days** in the same aperture as the known planet Kepler-1618 b. Both appear in observations reserved for follow-up. The source star, planetary interpretation and originality of each signal remain unverified. **This project has no confirmed new planet discovery.**

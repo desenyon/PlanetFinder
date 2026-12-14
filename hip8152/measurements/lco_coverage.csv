@@ -1,0 +1,7 @@
+configuration_type,size,sum
+ARC,36,6
+BIAS,75,10
+DARK,15,5
+EXPERIMENTAL,14,0
+EXPOSE,152,0
+LAMPFLAT,55,11

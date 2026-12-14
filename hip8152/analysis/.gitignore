@@ -1,0 +1,7 @@
+# Only source files belong here. Keep archive downloads and generated products local.
+*
+!.gitignore
+!*.py
+!reproduce.sh
+!requirements.txt
+!sources.tsv
