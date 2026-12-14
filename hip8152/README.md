@@ -2,6 +2,8 @@
 
 **Active follow-up · 14 December 2026.** HIP 8152 d remains a candidate.
 
+**Cycle 18.** The [Gaia search for a moving companion](GOALS.md#cycle-18-results--14-december-2026) found a weak peak dominated by one calcium line. Its search-wide tail probability was 0.058. All 76 Las Cumbres images fell outside transit.
+
 **Cycle 17.** A [2007 RAVE spectrum](GOALS.md#cycle-17-results--14-december-2026) agrees with the Gaia velocity to within the survey errors. No second set of lines passed the search test. Simulations with faint companions often went undetected.
 
 **Cycle 16.** The [Gaia comparison-star test](GOALS.md#cycle-16-results--14-december-2026) found a similar dimming among other stars at the predicted transit center. Correcting with those stars failed validation. The grouped Gaia depth remains inconclusive at 774 ± 918 ppm.

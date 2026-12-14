@@ -2,17 +2,12 @@
 
 ## [A possible third planet at HIP 8152](hip8152/)
 
-**Active follow-up · 14 December 2026. HIP 8152 d remains unconfirmed.** [SPHEREx](hip8152/GOALS.md#cycle-9-results--14-december-2026) observed two predicted transits. Only two infrared measurements passed the quality cuts, both from one event. Comparison measurements varied by more than 8,000 ppm. Two Gaia visits could not reliably distinguish a transit on HIP 8152 from an eclipse on a faint neighbor.
+**Active follow-up · 14 December 2026. HIP 8152 d remains unconfirmed.** This previously reported 5.839-day signal appears in 20 TESS transit windows with a depth of **187 ± 28 ppm**. It passes published TRICERATOPS thresholds under three imaging constraints. The probability depends on the modeled false positives.
 
-The 5.839-day signal from the [second TESS search](ROUND2.md) passes the published TRICERATOPS thresholds under three separate high-resolution imaging constraints. Twenty transit windows give a depth of **187 ± 28 ppm**. The 120 Keck and VLT visits favor the predicted motion at 2.0–2.49σ with published velocities and 3.17σ with a new [stellar template fit](hip8152/GOALS.md). Allowing a trend with Earth’s velocity lowers the template result to about 2.5σ. These fits share observations. [Independent photometry](hip8152/ARCHIVES.md) remains inconclusive. The source position depends on how pixel noise is modeled. This previously reported signal still needs independent confirmation.
-
-[DES imaging](hip8152/GOALS.md#cycle-10-results--14-december-2026) disfavors a contaminant at the wider TESS offset. The closer location was masked. [Keck comparison stars](hip8152/GOALS.md#cycle-11-results--14-december-2026) did not support applying a nightly velocity correction. Three [in-transit Keck spectra](hip8152/GOALS.md#cycle-12-results--14-december-2026) showed no repeatable change in stellar absorption lines. The spectra were too noisy to exclude a faint blend.
-
-[Hipparcos and Tycho](hip8152/GOALS.md#cycle-13-results--14-december-2026) sampled two possible events with errors over 100 times the expected depth. The [two FEROS spectra](hip8152/GOALS.md#cycle-14-results--14-december-2026) have a formal uncertainty of 24.3 m/s on a predicted change of only 0.323 m/s from the candidate.
-
-[Gaia and TESS checks](hip8152/GOALS.md#cycle-15-results--14-december-2026) disfavor the three nearest catalog neighbors as the source. A simultaneous fit at the four stellar positions gives **162 ± 43 ppm at HIP 8152**. It reuses the original TESS events and cannot resolve close companions.
-
-[Gaia reference stars](hip8152/GOALS.md#cycle-16-results--14-december-2026) also showed a small dip at one predicted transit. The grouped Gaia depth of 774 ± 918 ppm is inconclusive. A [2007 RAVE spectrum](hip8152/GOALS.md#cycle-17-results--14-december-2026) revealed no clear second set of lines, with limited sensitivity to faint companions.
+- **Host star.** A [four-star fit](hip8152/GOALS.md#cycle-15-results--14-december-2026) gives **162 ± 43 ppm at HIP 8152**. It disfavors three catalog neighbors but cannot resolve close companions. [DES imaging](hip8152/GOALS.md#cycle-10-results--14-december-2026) constrains the wider of two possible offsets.
+- **Motion.** The 120 Keck and VLT visits favor the predicted orbit at 2.0–2.49σ with published velocities and 3.17σ with a [new stellar template](hip8152/GOALS.md). A trend with Earth’s velocity lowers the latter to about 2.5σ. The fits share observations. [Keck comparison stars](hip8152/GOALS.md#cycle-11-results--14-december-2026) and [FEROS spectra](hip8152/GOALS.md#cycle-14-results--14-december-2026) did not resolve the uncertainty.
+- **Independent photometry.** [Gaia](hip8152/GOALS.md#cycle-16-results--14-december-2026) gives 774 ± 918 ppm. [SPHEREx](hip8152/GOALS.md#cycle-9-results--14-december-2026) and [Hipparcos](hip8152/GOALS.md#cycle-13-results--14-december-2026) also lack precision. The [Las Cumbres sequence](hip8152/GOALS.md#cycle-18-results--14-december-2026) missed transit by over 20 hours.
+- **Blends.** [Keck](hip8152/GOALS.md#cycle-12-results--14-december-2026), [RAVE](hip8152/GOALS.md#cycle-17-results--14-december-2026) and [Gaia](hip8152/GOALS.md#cycle-18-results--14-december-2026) spectra leave faint eclipsing stars possible. A weak Gaia feature merits a check at higher spectral resolution.
 
 [Evidence and reproducible analysis](hip8152/) · [Confirmation plan and precision estimates](hip8152/CONFIRMATION.md)
 
