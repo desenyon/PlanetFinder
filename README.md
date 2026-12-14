@@ -6,9 +6,11 @@ Kepler recorded repeating dips at **11.159 days** and **18.617 days** in the sam
 
 ![Kepler-1618 transit measurements and checks](results/k5/9412623/kepler1618.png)
 
+[14 December follow-up](FOLLOWUP.md) compares the two signals with shifted predictions across the search and tests hidden stellar companions using Gaia astrometry and APOGEE velocities.
+
 ### Saved search state
 
-The search stopped on 13 December 2026. The single-planet host survey produced period searches for 1,230 targets and 1,205 per-target vetting files. Only [batches 1 through 8](results/k5/frozen/) have saved predictions. The [Kepler-1618 report](KEPLER1618.md) uses the 902-target comparison available at the time of analysis. Final survey-wide checks are incomplete.
+The original search ended on 13 December 2026. The single-planet host survey produced period searches for 1,230 targets and 1,205 per-target vetting files. Only [batches 1 through 8](results/k5/frozen/) have saved predictions. The [Kepler-1618 report](KEPLER1618.md) uses the 902-target comparison available at the time of analysis. Final survey-wide checks are incomplete.
 
 The repository includes the search code, reports, figures, selected catalog extracts, frozen predictions and derived measurements. Raw telescope files, per-star search caches, the large first-pass events table, virtual environments and compiled libraries remain local. Some scripts require those inputs. Run new searches in a separate checkout to preserve the saved results.
 

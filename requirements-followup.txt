@@ -1,0 +1,2 @@
+-r requirements-kepler.txt
+pyarrow==26.0.1
