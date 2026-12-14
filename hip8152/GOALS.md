@@ -784,3 +784,7 @@ For each resolved star, test a constant fractional eclipse large enough to accou
 ### Cycle 26 results · 14 December 2026
 
 [Gaia resolved the eight neighbors](TOI669.md#what-gaia-saw-before-tess) during a single predicted transit. All eight are disfavored as the source of a recurring same-color eclipse with the measured TESS profile. TIC 124573850, the sector 9 alternative, has only one crossing. Its sensitivity limit with ±15 minutes of timing shift corresponds to 77 ppm in the TESS aperture model. The target G depth of 944 ppm has a 734–992 ppm noise scale. The 27 Gaia velocities give a 274 m/s amplitude error. A second download and replay of the three Gaia summary tables passed.
+
+## Cycle 27 · Subarcsecond Gaia images
+
+Use the region 620 Gaia DR4 Golden Sample epoch images and astrometric geometry for TOI-669. If Class 0 scans are available, apply the existing HIP 8152 split-sample image procedure to the same six radii (150–525 milliarcsec) and 24 angles. Require the weaker of two disjoint stacks to exceed the 99th percentile of the null maximum over all 144 positions. Use 1,999 randomized orientations of observing groups. Inject companions at 409, 484, 1,000, 3,000 and 10,000 ppm. Count a recovery only above threshold within 100 milliarcsec of the injected position. Report the fraction recovered at each separation. These are tests of a static source in Gaia G, subject to the assumed profile, calibration and projection of a real companion into the empirical stellar template.
