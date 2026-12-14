@@ -775,6 +775,10 @@ An initial archive pass yielded 34 usable C2 line profiles after the template an
 
 **Before evaluating delayed files**, use the C2 exposures with KOA dates 20200606 through 20201031 inclusive and 20210620 onward, which failed on the first pass. Use the same reference and masks. Remove separate season offsets per subset. Test the fixed waveform above at 3P in that subset, require a positive coefficient with a one-sided night-sign tail below 0.01 for replication. Also report the fit on all usable data and the sensitivity of the velocity amplitude to including the shape indicators. The delayed set is a test of this line-shape pattern only. It cannot provide independent velocities.
 
+### Cycle 25 results · 14 December 2026
+
+After archive retries we recovered all 120 C2 products. The [held-out 22 profiles](TOI669.md#do-line-shapes-follow-the-orbit) reverse the apparent 28.59-day pattern in the first 34. The smallest adjusted full-data tail is 0.187. With three line-shape terms, c moves from 2.95 to 2.99 m/s on matched nights. This tests a specific explanation of the velocity signal. The 9.529-day asymmetry precision and nine usable H-alpha cores are insufficient to exclude other activity. The seven summary tables reproduced from the verified spectra.
+
 ## Cycle 26 · Gaia observations before TESS
 
 While the Keck retry runs, a check of the Gaia DR4 public Parquet files in region 620 found 60 G-band rows and 27 velocities. Inspection revealed two fainter-than-median G measurements in **one** nominal c transit, and resolved field-star measurements. This follow-up is exploratory. Include all nine TIC positions used by the TESS image analysis. Match CCD and transit tables by transit ID, remove duplicate crossings and convert from TCB to TDB. Compare the two observed G fluxes with the fixed template, the known b control, matched out-of-transit pairs, and per-detector measurements of the same event. Account for the single-event limit. Check depth sensitivity in both colors and velocities separately.
@@ -788,3 +792,11 @@ For each resolved star, test a constant fractional eclipse large enough to accou
 ## Cycle 27 · Subarcsecond Gaia images
 
 Use the region 620 Gaia DR4 Golden Sample epoch images and astrometric geometry for TOI-669. If Class 0 scans are available, apply the existing HIP 8152 split-sample image procedure to the same six radii (150–525 milliarcsec) and 24 angles. Require the weaker of two disjoint stacks to exceed the 99th percentile of the null maximum over all 144 positions. Use 1,999 randomized orientations of observing groups. Inject companions at 409, 484, 1,000, 3,000 and 10,000 ppm. Count a recovery only above threshold within 100 milliarcsec of the injected position. Report the fraction recovered at each separation. These are tests of a static source in Gaia G, subject to the assumed profile, calibration and projection of a real companion into the empirical stellar template.
+
+### Cycle 27 results · 14 December 2026
+
+[High-resolution images and injection tests](TOI669.md#how-faint-a-close-companion-could-gaia-detect) gave no peak above the two-stack cutoff. Of 144 positions, three injections at 484 ppm and 93 at 3,000 ppm were recovered. Gaia is much more sensitive to a 1% source at 225–525 milliarcsec, recovering all 120 such injections. A second download reproduced the three tables and the original HIP 8152 checks still pass.
+
+## Cycle 28 · Test whether b and the candidate can orbit the same star
+
+First check for fresh HIP 8152 or TOI-669 data. For TOI-669 use the fixed clocks, isolated primary events and a physical transit profile integrated over the exposures. Estimate the stellar density implied separately by b and c under circular orbits without using the spectroscopic density in either fit. Compare with the expectation from the external stellar mass and radius and with a common-star fit. Include limb darkening, impact parameter, dilution and time-correlated residuals in the uncertainty checks. Use both aperture and corrected light curves, and simulate blends to measure which cases the shape distinguishes. A density discrepancy could also arise from eccentricity. Agreement alone does not identify the source. Quantify alternative hosts that survive the resolved Gaia and Gemini tests before assigning a validation probability.

@@ -2,9 +2,14 @@
 
 ## [TOI-669 and the TESS-Keck Survey](hip8152/TOI669.md)
 
-One of 56 transit predictions passed the [survey test](hip8152/PLAN.md). At **9.529 days**, TOI-669 shows a stellar velocity amplitude of **2.71 ± 0.50 m/s** in 62 Keck measurements. [Fraser (2026)](https://doi.org/10.5281/zenodo.24605133) already reports this candidate using the same TESS and Keck data. Seven isolated TESS events give **484 ± 56 ppm**. Adding the candidate improves predictions in four of five Keck seasons. Two images give conflicting locations. [Gaia resolved all eight tested neighbors](hip8152/TOI669.md#what-gaia-saw-before-tess) in one predicted transit and disfavors a repeating eclipse on those stars under the tested timing and color assumptions. The Gaia target measurements, ASAS-SN photometry and FEROS spectra lack the required precision. **The candidate remains unconfirmed here.**
+**TOI-669 is the strongest candidate. This project has no confirmed new discovery.** The [two-survey search](hip8152/PLAN.md) tested 62 transit predictions. Only TOI-669 cleared the velocity screen. [Fraser (2026)](https://doi.org/10.5281/zenodo.24605133) already reported the candidate using the same TESS and Keck data.
 
-A [second survey of HARPS](hip8152/GOALS.md#cycle-24-results--14-december-2026) added six eligible tests. TOI-669 remains the only survivor across 62 predictions. A [comparison with 66 other Keck stars](hip8152/TOI669.md#did-the-spectrograph-move-other-stars-too) estimates that a shared nightly shift contributes 0.14 ± 0.46 m/s.
+- **Orbit.** Seven isolated transits give **484 ± 56 ppm**. The predicted 9.529-day orbit has an amplitude of **2.71 ± 0.50 m/s** in 62 Keck measurements and improves predictions in four of five seasons.
+- **Instrument and star.** [Comparison with 66 other stars](hip8152/TOI669.md#did-the-spectrograph-move-other-stars-too) gives a common contribution of 0.14 ± 0.46 m/s. A possible [28.59-day line-width pattern](hip8152/TOI669.md#do-line-shapes-follow-the-orbit) failed on held-out spectra.
+- **Host.** Two TESS images give conflicting locations. [Gaia resolved all eight tested neighbors](hip8152/TOI669.md#what-gaia-saw-before-tess) during one predicted transit and disfavors a recurring eclipse there under the tested timing and color assumptions. [Faint close companions remain possible](hip8152/TOI669.md#how-faint-a-close-companion-could-gaia-detect).
+- **Separate observations.** Gaia, ASAS-SN and FEROS measurements of the target lack the precision to establish this orbit independently.
+
+[Evidence and limitations](hip8152/TOI669.md) · [Reproduce cycles 20–27](hip8152/PLAN.md#reproduce-the-surveys) · [Search log](hip8152/GOALS.md)
 
 ## [A possible third planet at HIP 8152](hip8152/)
 

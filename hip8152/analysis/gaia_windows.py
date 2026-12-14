@@ -38,8 +38,10 @@ def geometry(im, ast, j):
 
 
 def windows():
-    images = read("img")
-    astro = read("ast")
+    return windows_for(read("img"), read("ast"))
+
+
+def windows_for(images, astro):
     assert (images.transit_id == astro.transit_id).all()
     assert images.g_class.eq(0).all()
     np.testing.assert_allclose(images[["ra0", "dec0"]], astro[["ra0", "dec0"]])

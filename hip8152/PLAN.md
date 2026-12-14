@@ -33,3 +33,18 @@ The [planning estimates](CONFIRMATION.md) use five times the nominal error as a 
 The 19-source HIP 8152 inventory reproduced the existing coverage after retries. The [timing forecast](GOALS.md#cycle-20-results--14-december-2026) gives at most 0.12 standard errors over the tested configurations. More timing fits to those visits would have little power. The [survey](measurements/tks_screen.csv) found one candidate worth investigating, TOI-669. It has a prior claim. The [new checks](TOI669.md) distinguish the existing two-instrument evidence from separate observations with inadequate precision.
 
 Next, test the stellar and instrumental alternatives against actual activity indicators and other stars observed on the same nights. A planet with a 2.71 m/s amplitude would need about 0.54 m/s uncertainty on a separate fitted amplitude for a nominal five-error measurement. A 484 ppm dip needs about 97 ppm on the fitted depth. Neither limit refers to per-exposure noise. Prioritize instruments with sufficient coverage at those scales. Keep HIP 8152 first for new releases. Preserve an independent instrument or unexamined epochs where possible when extending the search beyond Keck.
+
+## Reproduce the surveys
+
+From [analysis](analysis/) with a Python 3.12 environment, run the following commands. The [additional pins](analysis/survey-requirements.txt) include the original package list and the simulation and Gaia readers.
+
+```sh
+python -m pip install -r survey-requirements.txt
+sh survey_replay.sh
+```
+
+The [runner](analysis/survey_replay.sh) checks package versions, then tests orbital integration, transit geometry, FITS identities and time axes before measuring signals. Stages 20–27 cover HIP 8152 timing, the TESS-Keck survey, TOI-669 follow-up, Keck comparisons, HARPS, spectral profiles, resolved Gaia photometry and subarcsecond images. Each stage can run alone with its numbered shell script. Their cached archive files and intermediate calculations stay in the ignored analysis directory. A first run uses the network. A later run can reuse the same local downloads. A live catalog change may require investigation before a new census can be compared with this one.
+
+## Next decision
+
+The [HARPS screen](GOALS.md#cycle-24-results--14-december-2026) added six tests and no survivor. The [Gaia field](TOI669.md#what-gaia-saw-before-tess) narrows the set of resolved blend explanations, but [injection tests](TOI669.md#how-faint-a-close-companion-could-gaia-detect) show the missing sensitivity to faint close companions. The [line-shape prediction](TOI669.md#do-line-shapes-follow-the-orbit) failed in the reserved subset. Check new releases for both hosts first. Then [test the common-star interpretation](GOALS.md#cycle-28--test-whether-b-and-the-candidate-can-orbit-the-same-star) before assessing statistical validation. Retain the distinction between corroborating a prior claim, independently establishing a planet and making a new discovery.

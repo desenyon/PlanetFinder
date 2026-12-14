@@ -1,0 +1,4 @@
+-r requirements.txt
+batman-package==2.5.3
+pyarrow==21.0.0
+rebound==4.4.10

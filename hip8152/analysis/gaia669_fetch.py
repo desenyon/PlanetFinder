@@ -30,9 +30,9 @@ def save(group, key):
     pq.write_table(selected, raw / f"gaia669_{key}.parquet")
 
 
-def fetch():
+def fetch(manifest="toi669_gaia.tsv"):
     raw.mkdir(exist_ok=True)
-    with open(Path(__file__).resolve().with_name("toi669_gaia.tsv")) as f:
+    with open(Path(__file__).resolve().with_name(manifest)) as f:
         for row in csv.DictReader(f, delimiter="\t"):
             key = row["product"]
             if not (raw / f"gaia669_{key}.parquet").exists():

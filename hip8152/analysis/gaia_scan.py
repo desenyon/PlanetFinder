@@ -143,7 +143,7 @@ def evaluate(d, sky, rotations=1999):
     return score[:, 0], effect, null, cutoff
 
 
-def sweep(d):
+def sweep(d, levels=LEVELS):
     score, effect, null, cutoff = evaluate(d, SKY)
     peaks = []
     recovery = []
@@ -162,7 +162,7 @@ def sweep(d):
                 "tail": (1 + (null >= value).sum()) / (1 + len(null)),
             }
         )
-        for level in LEVELS:
+        for level in levels:
             sim = (score[:, :, None] + level * 1e-6 * effect[:, :, region]).min(axis=0)
             index = sim.argmax(axis=0)
             dist = np.linalg.norm(SKY[index] - SKY[region], axis=1)
