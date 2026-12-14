@@ -1,0 +1,12 @@
+collection,products,starts,in_window,in_starts,epochs,nearest_hr,possible_starts
+GALEX,5,3,0,0,0,47.519518,0
+VHS,14,12,0,0,0,50.513649,0
+VST-ATLAS,5,5,0,0,0,7.0800733,0
+neowiser,713,357,14,7,6,0.31539464,7
+spherex_dr1,282,146,10,6,2,1.2059021,6
+spherex_qr3,132,68,0,0,0,7.2916891,0
+twomass_allsky,6,2,0,0,0,5.6537621,0
+twomass_full,6,2,0,0,0,5.6537621,0
+wise_2bandcryo,24,12,0,0,0,56.315268,0
+wise_allsky,60,30,0,0,0,31.426877,0
+wise_prelim_2bandcryo,24,12,0,0,0,56.315268,0

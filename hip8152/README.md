@@ -2,6 +2,8 @@
 
 **Active follow-up · 14 December 2026.** HIP 8152 d remains a candidate.
 
+**Cycle 13.** [Hipparcos and Tycho](GOALS.md#cycle-13-results--14-december-2026) sampled two possible events. The smallest depth error was 19,035 ppm, over 100 times the signal. All three GALEX visits missed transit. A wider infrared search found one additional SPHEREx detector with an overflow flag at the edge.
+
 **Cycle 12.** Three [Keck exposures](measurements/hires_windows.csv) covered separate predicted transits. Changes in absorption-line depth failed to repeat. [Control scatter](measurements/hires_contrast.csv) exceeded 12,000 ppm in both full-band tests. Normalizing a spectrum removes a wavelength-independent dip, so this check probes some blends and cannot measure the transit depth.
 
 **Cycle 11.** [Other stars observed with Keck](GOALS.md#cycle-11-results--14-december-2026) show weak shared velocity shifts. Subtracting the nightly median made 33 of 42 comparison stars noisier. We retain the original velocities.
