@@ -30,8 +30,9 @@ case "${1:-survey}" in
     red669) stages="42" ;;
     sky669) stages="43" ;;
     centroid669) stages="44" ;;
-    all) stages="20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44" ;;
-    *) printf 'Usage: sh survey_replay.sh [survey|followup|binary|spectra|legacy|cheops|geneva|velocities|eso|toi707|field707|eclipse707|red669|sky669|centroid669|all]\n' >&2; exit 2 ;;
+    compare669) stages="45" ;;
+    all) stages="20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45" ;;
+    *) printf 'Usage: sh survey_replay.sh [survey|followup|binary|spectra|legacy|cheops|geneva|velocities|eso|toi707|field707|eclipse707|red669|sky669|centroid669|compare669|all]\n' >&2; exit 2 ;;
 esac
 for stage in $stages; do
     printf '\nRunning cycle %s\n' "$stage"

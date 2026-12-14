@@ -4,6 +4,8 @@
 
 [Research plan and decision rules](PLAN.md) · [Full log](GOALS.md) · [TOI-669 follow-up from the wider survey](TOI669.md)
 
+**Cycles 39–45.** The HIP 8152 [inventory](measurements/inventory.csv) still matches all 19 entries. A separate [ESO search](measurements/sky42_archive.csv) recovered the same 26 ESPRESSO, two FEROS and two UVES products. The [TOI-707 signal](TOI707.md) repeats in TESS, but a diluted eclipse also fits. [New wavelength checks](TOI669.md#does-the-7588-å-excess-follow-earths-velocity) weaken two specific TOI-669 blends. The [Gaia brightness comparison](TOI669.md#did-other-stars-dim-at-the-same-time) and [position measurement](TOI669.md#where-did-gaia-see-the-loss-of-light) sample a single event. No new planet has been independently established.
+
 **Cycles 28–31.** All 19 HIP 8152 inventory checks matched the previous snapshot. SPHEREx returned the same 413 detector records. The additional LCO target-name and Keck infrared searches found no new HIP 8152 science visits. [Additional data for TOI-669](TOI669.md#what-did-the-other-spectrographs-see) constrain possible blends but do not establish a planet.
 
 **Cycle 20.** [The timing test](GOALS.md#cycle-20-results--14-december-2026) predicts shifts of seconds in b and c. Timing errors are minutes. The available TESS and CHEOPS observations cannot measure this effect.
