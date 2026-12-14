@@ -19,6 +19,10 @@ GAIA = (
     "EpochImageGoldenSample_32123_001_022.parquet"
 )
 QUERIES = {
+    "near.csv": (
+        "select top 90000 source_id,ra,dec,phot_g_mean_mag,ruwe,ipd_frac_multi_peak "
+        "from gaiadr4.gaia_source where source_id between 2080032805827059456 and 2080068402516823296"
+    ),
     "controls.csv": (
         "select top 10000 source_id,ra,dec,ruwe,phot_g_mean_mag,bp_rp,ipd_frac_multi_peak,"
         "ipd_gof_harmonic_amplitude,parallax,pmra,pmdec from gaiadr4.gaia_source where "

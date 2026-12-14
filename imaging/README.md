@@ -2,6 +2,8 @@
 
 **14 December 2026 UTC. Both additional signals remain unconfirmed.** I located two public [Roman WFI](https://archive.stsci.edu/missions-and-data/roman) F146 exposures at KIC 9412623, measured companion sensitivity on the actual images and tested closer separations with [Gaia DR4](https://www.cosmos.esa.int/web/gaia/dr4) scans. The independent photometry still cannot resolve either predicted dip.
 
+[Additional evidence](EVIDENCE.md) covers eight unsaturated Gaia windows, 20 catalog pairs, extra Kepler pixels and 20-second TESS light curves.
+
 ## The two Roman exposures
 
 Program 1087, CAR-916.4, Kepler mega tile, PI Christina Hedges, covered this position on 10 October 2026. Each exposure lasted 28.46 seconds. Both resolved the cataloged stars approximately 5.46 and 5.78 arcseconds away. The stellar core saturated in both. I also checked the first raw reads, which already showed clipping or a plateau. The mosaic combines the same two exposures. Their midpoints preceded the closest predicted 18.617-day transit by about 97 hours, and the 11.159-day transit by about 13 hours.
