@@ -241,3 +241,44 @@ The [Gemini Observatory Archive](https://archive.gemini.edu/jsonsummary/ra=26.21
 ### Raw coordinate checks
 
 TOI 245's red fringe suggests a quarter turn between reconstruction and detector. Test this and camera parity against a second same-night binary, TOI 894 (Lester et al. Table 1, false-positive section). This star is also one of the nine reconstructed comparison fields. Retain all nine and show sensitivity to excluding it. Use the raw blue frames only for a directional comparison if the camera geometry can be checked. Compare the maximum within 0.05″ of the red prediction against searches in 1° increments modulo 180°, excluding rotations whose apertures overlap the tested one. Including adjacent apertures that share the same peak would impose an artificial floor above 1%. The rotations still overlap each other, so the ranks are descriptive. Use the same convention for synthetic injections.
+
+### Cycle 6 results · 14 December 2026
+
+**The 0.920″ peak did not pass the two-color or raw fringe tests.** The evidence does not support identifying it as a star. Our tests remain insensitive to some eclipsing blends bright enough to produce the TESS dip. HIP 8152 d remains unconfirmed.
+
+The 19 [public inventory checks](analysis/inventory.py) returned unchanged identifiers, including the spectroscopy, photometry and literature searches. A separate search of the [Gemini North observing night](https://archive.gemini.edu/jsonsummary/20191015/ALOPEKE) and the sky cone found five simultaneous pairs of public raw ‘Alopeke cubes for TOI266.01, program GN-2019B-Q-112. An exact search for TOI266 missed them. A bulk ExoFOP imaging query timed out. Target-specific ExoFOP records provided the reconstructions. We used the [Lester et al. preprint](https://arxiv.org/pdf/2106.13354) directly after a VizieR lookup failed.
+
+The ten target cubes contain 5,000 exposures of 60 ms per camera. The [observing interval](measurements/gem_timing.csv) was 16.89 to 16.81 hours before the nearest predicted mid-transit after correcting Gemini UT times to barycentric dynamical time and padding the last cube to 65 seconds. The predicted half-duration is 1.66 hours. These images test the host environment. There is no in-transit measurement here.
+
+#### Two-color test
+
+The [alignment](measurements/gem_alignment.csv) uses the brightest peak beyond 0.25″. A calibration binary must agree with Table 1 within 0.05″ and 5° in both colors, permitting a 180° ambiguity. TOI 245's blue reconstruction failed this check. The three remaining pairs favored equal parity and a 1.22° rotation from reconstructed red to blue coordinates. Leaving out each pair in turn gave errors of 0.017–0.021″. The extra same-night TOI 894 pair agreed within 0.030″. The calibrated red axis is approximately 172.25° east of north modulo 180°.
+
+The [profile fits](measurements/gem_fit.csv) use a 13 × 13 pixel stellar core with a free local constant. Each amplitude is relative to the central peak. Scores use the annular median and 1.4826 times the median absolute deviation. The reconstruction pixels are correlated.
+
+* At (−13, −83) the 877 ppm red pixel gave a **503 ppm** fitted amplitude and a shape correlation of 0.41. Its mirror fitted at 422 ppm. Its score of 3.02 was below all nine [comparison maxima](measurements/gem_controls.csv), ranging from 3.23 to 9.64.
+* The strongest blue fit within 0.05″ of either predicted position ranked behind or tied 73% of searches at 1° rotations around the same ring. The published blue limit there is about 13,741 ppm. A blue nondetection provides little leverage at the red peak's brightness.
+* [Reconstruction injections](measurements/gem_recovery.csv) use shifted stellar cores at 72 angles and fixed background statistics. None of the 187 ppm red injections passed. TOI 894 is a known binary at a different radius and has the highest red comparison maximum. Removing it in a sensitivity check changes recovery at 877 ppm from 0/72 to 61/72. The measured red fit still fails.
+
+#### Original frames
+
+We reduced 42,000 frames across the two cameras, including 32,000 comparison frames. The [power calculation](analysis/gemini_power.py) subtracts a sampled median per frame, applies a Tukey edge taper and averages squared Fourier amplitudes per cube. The [fringe test](analysis/gemini_fringe.py) divides the power by an interpolated radial profile and subtracts a Gaussian smoothing with a width of two Fourier bins. It retains radii 12–87 bins, masking the central five rows and columns. The weight estimates the fraction above a flat noise floor measured beyond radius 128. An inverse transform gives a symmetric autocorrelation map. For reconstructed coordinates (x, y), raw offsets are (−y, x) in red and (y, x) in blue, up to overall sign. TOI 245's blue check uses its published separation and position angle.
+
+The [original frame tests](measurements/gem_fringe.csv) recovered all three known red companions within one pixel of their reconstructed positions. They also recovered the two blue checks. At the candidate companion location, lower rotation tails indicate more unusual peaks.
+
+| Camera | Odd cubes | Even cubes | Both pass at 0.01 |
+| --- | ---: | ---: | --- |
+| 832 nm | 0.8155 | 0.8869 | No |
+| 562 nm | 0.0714 | 0.0655 | No |
+
+Neither even set had a local maximum at its strongest point in the search aperture. HR 0547 passed the blue rank criterion on a single cube at the same detector location, another reason to avoid interpreting an isolated low rank. The halves reuse the exposures that originally selected the peak.
+
+The [ideal simulation](measurements/gem_fringe_recovery.csv) adds a first-order cosine modulation to the inferred stellar power at 36 orientations. It holds the radial profile, geometry and weights fixed. The observed [red binary responses](measurements/gem_efficiency.csv) were only 48–66% of ideal using the published red magnitude differences. Applying the weakest measured response as a [stress test](measurements/gem_stress.csv) changed joint recovery at 877 ppm from 36/36 to **9/36**. Recovery at 187 ppm was **0/36** in both versions. These ratios depend on seeing, separation, finite image coverage and calibration. They cannot be translated into a TESS exclusion limit.
+
+The exploratory [Gaia comparison](measurements/gem_sky.csv) applies the median angle correction of the four red binaries. Even choosing the nearer sign, the Gemini peak lies 231 mas from the Gaia mask center and 193 mas from its brightest pixel. None of the three Gaia positions produced red tails below 0.01 in both halves. This comparison assumes constant relative position.
+
+#### Reproduction and next test
+
+Run `sh cycle6.sh` in [analysis](analysis/) with the pinned requirements and about 3.5 GB of disk available. The [Gemini manifest](analysis/alopeke.tsv) uses archive MD5 values and the [ExoFOP manifest](analysis/speckle.tsv) uses SHA-256, supplemented by files 79274 and 79275 from sources.tsv. Credits include the International Gemini Observatory, the ‘Alopeke instrument team, the observers of GN-2019B-Q-112, ExoFOP and NASA/IPAC. All cubes and per-cube power arrays stay under raw/. Use an empty cache for a complete rebuild. A second reduction from the compressed cubes and freshly retrieved reconstructions reproduced [all ten summaries](analysis/cycle6_verify.py).
+
+Next, test a stationary background source. Propagate the motion and parallax of HIP 8152 through each Gaia window, referencing offsets to the 2019 Gemini date. Repeat the two-group search and injection checks along the resulting trajectories. Distinguish possible field stars from co-moving companions and detector features. Continue to prioritize any newly released measurements covering a predicted transit or sampling the velocity curve.

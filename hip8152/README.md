@@ -2,6 +2,8 @@
 
 [Goal cycles and next tests](GOALS.md)
 
+**Cycles 5 and 6.** The marginal Gemini image peak did not repeat in [two sets of raw frames](measurements/gem_fringe.csv) or stand out in the second color. The [Gaia images](measurements/scan_recovery.csv) and [Gemini simulations](measurements/gem_stress.csv) still allow faint eclipsing blends. The Gemini observations were outside transit.
+
 **Cycle 4.** The [two-band companion search](GOALS.md#moving-and-stationary-companions) found no convincing second set of stellar lines. Simulated faint moving stars were much harder to recover when rotation broadened their lines. The faintest possible eclipsing blends remain unresolved.
 
 **Cycle 3.** [ASAS-SN photometry](measurements/patrol_flux.csv) sampled 29 predicted transits at insufficient precision. The TESS dip remains at 186 ± 30 ppm without sector 3, where an older report flagged a different period. The [stellar activity tests](GOALS.md#stellar-activity-and-velocities) found a possible sodium variation at half the transit period. Velocity evidence remains model dependent.
