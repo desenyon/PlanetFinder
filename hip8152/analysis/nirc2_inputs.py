@@ -3,6 +3,7 @@
 import csv
 import hashlib
 import io
+import time
 from concurrent.futures import ThreadPoolExecutor
 
 import requests
@@ -13,9 +14,13 @@ QUERY = "select koaid,filehand from koa_nirc2 where ra between 158.79 and 159.01
 
 
 def request(path, params):
-    r = requests.get(KOA + path, params=params, timeout=120, auth=lambda req: req)
-    r.raise_for_status()
-    return r.content
+    for delay in (1, 2, 0):
+        r = requests.get(KOA + path, params=params, timeout=120, auth=lambda req: req)
+        if r.status_code in (502, 503, 504) and delay:
+            time.sleep(delay)
+            continue
+        r.raise_for_status()
+        return r.content
 
 
 def frames(controls=False):

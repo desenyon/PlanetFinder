@@ -4,6 +4,8 @@
 
 [Research plan and decision rules](PLAN.md) · [Full log](GOALS.md) · [TOI-669 follow-up from the wider survey](TOI669.md)
 
+**Cycles 28–31.** All 19 HIP 8152 inventory checks matched the previous snapshot. SPHEREx returned the same 413 detector records. The additional LCO target-name and Keck infrared searches found no new HIP 8152 science visits. [Additional data for TOI-669](TOI669.md#what-did-the-other-spectrographs-see) constrain possible blends but do not establish a planet.
+
 **Cycle 20.** [The timing test](GOALS.md#cycle-20-results--14-december-2026) predicts shifts of seconds in b and c. Timing errors are minutes. The available TESS and CHEOPS observations cannot measure this effect.
 
 **Cycle 19.** The [Keck and VLT spectra](GOALS.md#cycle-19-results--14-december-2026) show no bright stellar companion following the specific velocity curve suggested by Gaia. Both instruments recovered a simulated companion at the predicted brightness. A faint or different blend remains possible.

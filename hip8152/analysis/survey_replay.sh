@@ -14,9 +14,17 @@ for path in ["requirements.txt", "survey-requirements.txt"]:
                 raise RuntimeError(f"{name} requires {expected}, found {actual}")
 print("Verified package versions.")
 PY
-for stage in 20 21 22 23 24 25 26 27; do
+case "${1:-survey}" in
+    survey) stages="20 21 22 23 24 25 26 27" ;;
+    followup) stages="28 29 30 31" ;;
+    all) stages="20 21 22 23 24 25 26 27 28 29 30 31" ;;
+    *) printf 'Usage: sh survey_replay.sh [survey|followup|all]\n' >&2; exit 2 ;;
+esac
+for stage in $stages; do
     printf '\nRunning cycle %s\n' "$stage"
     sh "cycle${stage}.sh"
+    if [ "$stage" = 27 ]; then
+        python toi669_figure.py
+    fi
 done
-python toi669_figure.py
-printf '\nAll eight cycles passed. Rebuilt toi669_evidence.png.\n'
+printf '\nVerified cycles %s.\n' "$stages"
