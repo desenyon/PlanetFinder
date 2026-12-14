@@ -1,0 +1,3 @@
+panel,n,original_ms,reference_ms,corrected_ms,corrected_se
+broad,29,-0.338822112,-0.254886821,-0.080529688,0.751240503
+strict,29,-0.338822112,0.711020255,-1.06348068,0.955056989
