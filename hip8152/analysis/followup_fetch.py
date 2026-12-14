@@ -32,7 +32,7 @@ def read_range(row, start, stop):
 
 def gaia_group(row, *, field_ids=None):
     # DR4 maps source 5140454049422547200 to partition 832.
-    n, l, r, j = [int(row[k]) for k in ["bytes", "start", "stop", "group"]]
+    j = int(row["group"])
     path = raw / (
         "g4_"
         + row["product"]
@@ -44,6 +44,17 @@ def gaia_group(row, *, field_ids=None):
         path = raw / "g4_neighbors.parquet"
     if path.exists():
         return
+    group = read_group(row)
+    ids = [5140454049422547200] if field_ids is None else field_ids
+    target = group.filter(pc.is_in(group["source_id"], value_set=pa.array(ids)))
+    if set(target["source_id"].unique().to_pylist()) != set(ids):
+        raise ValueError("Target absent from row group")
+    pq.write_table(target, path)
+
+
+def read_group(row, columns=None):
+    "Read one complete and checksum-verified Gaia row group."
+    n, l, r, j = [int(row[k]) for k in ["bytes", "start", "stop", "group"]]
     tail = read_range(row, n - 65536, n)
     size = int.from_bytes(tail[-8:-4], "little") + 8
     with tempfile.TemporaryFile(dir=raw) as f:
@@ -59,12 +70,7 @@ def gaia_group(row, *, field_ids=None):
         if digest.hexdigest() != row["sha256"]:
             raise ValueError("Gaia group checksum changed")
         f.seek(0)
-        group = pq.ParquetFile(f).read_row_group(j, use_threads=False)
-        ids = [5140454049422547200] if field_ids is None else field_ids
-        target = group.filter(pc.is_in(group["source_id"], value_set=pa.array(ids)))
-        if set(target["source_id"].unique().to_pylist()) != set(ids):
-            raise ValueError("Target absent from row group")
-        pq.write_table(target, path)
+        return pq.ParquetFile(f).read_row_group(j, columns=columns, use_threads=False)
 
 
 if __name__ == "__main__":
