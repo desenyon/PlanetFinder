@@ -1,5 +1,9 @@
 # PlanetFinder · Kepler and TESS archive search
 
+## [TOI-669 and the TESS-Keck Survey](hip8152/GOALS.md#cycle-21--which-transit-predictions-have-independent-velocity-support)
+
+One of 56 transit predictions passed the [survey test](hip8152/PLAN.md). At **9.529 days**, TOI-669 shows a stellar velocity amplitude of **2.71 ± 0.50 m/s** in 62 Keck measurements. [Fraser (2026)](https://doi.org/10.5281/zenodo.24605133) already reports this candidate using the same TESS and Keck data. We are checking the stellar activity and host identification.
+
 ## [A possible third planet at HIP 8152](hip8152/)
 
 **Active follow-up · 14 December 2026. HIP 8152 d remains unconfirmed.** This previously reported 5.839-day signal appears in 20 TESS transit windows with a depth of **187 ± 28 ppm**. It passes published TRICERATOPS thresholds under three imaging constraints. The probability depends on the modeled false positives.
