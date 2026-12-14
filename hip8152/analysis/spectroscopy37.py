@@ -26,8 +26,8 @@ def usable(d, known):
     return d.night.nunique() >= max(20, 10 + d.Inst.nunique() + 2 + 2 * len(known))
 
 
-def run():
-    predictions, x, ns, pl, data = inputs()
+def analyze(sample, prefix, family):
+    predictions, x, ns, pl, data = sample
     rows = []
     controls = []
     coverage = []
@@ -61,7 +61,9 @@ def run():
                 for equal in [False, True]:
                     r = test(info, d, known, equal_nights=equal)
                     rows.append(
-                        dict(**r, equal_nights=equal, adjusted=min(1, 142 * r["tail"]))
+                        dict(
+                            **r, equal_nights=equal, adjusted=min(1, family * r["tail"])
+                        )
                     )
                 if qc != "primary":
                     continue
@@ -103,7 +105,7 @@ def run():
         ("activity", pd.DataFrame(activity)),
     ]:
         print(name, len(tab), tab.tic.nunique())
-        tab.to_csv("spec37_" + name + ".csv", index=False, float_format="%.12g")
+        tab.to_csv(prefix + "_" + name + ".csv", index=False, float_format="%.12g")
     print(
         fits[fits["sample"] == "primary"]
         .nsmallest(8, "tail")[
@@ -126,4 +128,4 @@ def run():
 
 
 if __name__ == "__main__":
-    run()
+    analyze(inputs(), "spec37", 142)

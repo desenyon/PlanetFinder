@@ -134,9 +134,14 @@ def inputs():
         assert len(a) == 1
         trials.append(a.iloc[0])
     trials = pd.DataFrame(trials).drop_duplicates(["tic", "period"])
+    assert trials.tic.nunique() == 110
+    return observe(trials, x, ns, "spec37")
+
+
+def observe(trials, x, ns, prefix):
     stars = x.drop_duplicates("TIC ID")
     stars = stars[stars["TIC ID"].isin(trials.tic)]
-    assert len(stars) == 110
+    assert len(stars) == trials.tic.nunique()
     coords = SkyCoord(stars.RA, stars.Dec, unit=("hourangle", "deg"))
     q = [
         (int(tic), round(s.ra.deg, 7), round(s.dec.deg, 7))
@@ -153,10 +158,8 @@ def inputs():
         .sort_values(["date_night", "target_catname"], ascending=[False, True])
         .drop_duplicates("tic")
     )
-    assert set(n[n.date_night >= 12].tic) == set(
-        inside.groupby("tic").date_night.nunique().loc[lambda s: s >= 12].index
-    )
-    names = n.loc[n.date_night >= 12, ["tic", "target_catname"]]
+    eligible = inside.groupby("tic").date_night.nunique()
+    names = n.loc[n.tic.isin(eligible[eligible >= 12].index), ["tic", "target_catname"]]
     with ThreadPoolExecutor(3) as pool:
         rv = pd.concat(
             list(pool.map(series, names.itertuples(index=False, name=None))),
@@ -213,7 +216,7 @@ def inputs():
                 "instruments": "+".join(sorted(g.instrument_name.unique())),
             }
         )
-    pd.DataFrame(rows).to_csv("spec37_inventory.csv", index=False)
+    pd.DataFrame(rows).to_csv(prefix + "_inventory.csv", index=False)
     planets = pd.read_csv(raw / "duration35")
     planets["tic"] = pd.to_numeric(
         planets.tic_id.str.extract(r"TIC\s*(\d+)")[0], errors="coerce"

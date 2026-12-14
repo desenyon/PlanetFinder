@@ -2,7 +2,7 @@
 
 ## [TOI-669 and the TESS-Keck Survey](hip8152/TOI669.md)
 
-**TOI-669 is the strongest candidate. This project has no confirmed new discovery.** Only TOI-669 retained support across both weighting schemes in the [initial 66 velocity tests](hip8152/PLAN.md). [Follow-up velocities](hip8152/GOALS.md#cycle-37-results--14-december-2026) tested 16 predictions across 14 stars and yielded no further survivor. [Independent checks](hip8152/LEGACY.md) weakened the other two apparent matches, HD 189733 and TOI-1736. [Fraser (2026)](https://doi.org/10.5281/zenodo.24605133) already reported the candidate using the same TESS and Keck data.
+**TOI-669 is the strongest candidate. This project has no confirmed new discovery.** Only TOI-669 retained support across both weighting schemes in the [initial 66 velocity tests](hip8152/PLAN.md). [Two follow-up searches](hip8152/ESO.md) measured 92 predictions across 74 stars. The strongest match was a known stellar binary. Independent iSHELL, PFS and HIRES velocities did not reproduce the large HARPS amplitude at HD 73583. [Independent checks](hip8152/LEGACY.md) weakened the other two apparent matches, HD 189733 and TOI-1736. [Fraser (2026)](https://doi.org/10.5281/zenodo.24605133) already reported the candidate using the same TESS and Keck data.
 
 - **Orbit.** Seven isolated transits give **484 ± 56 ppm**. The predicted 9.529-day orbit has an amplitude of **2.71 ± 0.50 m/s** in 62 Keck measurements and improves predictions in four of five seasons.
 - **Instrument and star.** [Comparison with 66 other stars](hip8152/TOI669.md#did-the-spectrograph-move-other-stars-too) gives a common contribution of 0.14 ± 0.46 m/s. A possible [28.59-day line-width pattern](hip8152/TOI669.md#do-line-shapes-follow-the-orbit) failed on held-out spectra.
@@ -14,7 +14,7 @@
 
 The [independent CHEOPS search](hip8152/CHEOPS.md) checked 873 public light curves and measured 76 distinct predictions across two releases. The strongest initial result, at WASP-3, did not repeat in three additional visits. The [TOI-669 visit](hip8152/measurements/geneva36_toi669.csv) missed the predicted transit of c.
 
-[Evidence and limitations](hip8152/TOI669.md) · [Reproduce cycles 20–37](hip8152/PLAN.md#reproduce-the-surveys) · [Search log](hip8152/GOALS.md)
+[Evidence and limitations](hip8152/TOI669.md) · [Reproduce cycles 20–38](hip8152/PLAN.md#reproduce-the-surveys) · [Search log](hip8152/GOALS.md)
 
 ## [A possible third planet at HIP 8152](hip8152/)
 

@@ -1,0 +1,32 @@
+# What the independent spectroscopy searches found
+
+**No new planet passes both velocity tests.** The [first search](GOALS.md#cycle-37-results--14-december-2026) started with 110 stars selected for earlier work. The [second](GOALS.md#cycle-38--search-from-the-spectroscopy-archives-outward) started with the ESO science archive and added 128 stars. The two samples together gave 92 primary tests of TESS transit predictions on 74 stars.
+
+| Sample | Targets checked | Usable stars | Velocities in primary fits | Star-nights | Predictions measured |
+|---|---:|---:|---:|---:|---:|
+| Previous survey targets | 110 | 14 | 1,233 | 711 | 16 |
+| Further ESO targets | 128 | 60 | 3,453 | 2,999 | 76 |
+
+Counts of measurements and nights use each star once, including stars with several predictions. The expanded search treated 312 input entries as the trial count, including six repeated predictions in the earlier search. The timing, weighting and multiple-testing rules were [recorded before fitting](https://github.com/desenyon/PlanetFinder/commit/884e2f9).
+
+## What generated the strongest signals?
+
+**TOI-1338 is an eclipsing stellar binary.** Its 14.608534-day signal gives the only primary flag and only under equal night weights. The 5.3% depth and amplitudes of 7.4 and 17.3 km/s are inconsistent with an additional small planet. The predicted period differs from the [published primary stellar eclipse period](https://arxiv.org/abs/2404.18415) by two seconds. The planet catalog lists the circumbinary planets, so a filter based only on planet periods let the binary through.
+
+**HD 73583 has an inconsistent 10.467-day signal.** The [HARPS screen](measurements/spec38_screen.csv) gives 5.04 ± 0.95 m/s on 27 nights, but a tail of 0.075 after the trial correction. Including failed pipeline flags gives −0.08 ± 1.60 m/s on 76 nights. The latter is a diagnostic of sensitivity to the reduction.
+
+- We tested the [independent prediction](https://github.com/desenyon/PlanetFinder/commit/e4049db) with all 50 published velocities in [El Mufti et al., Table 15](https://arxiv.org/abs/2112.13448). They comprise 22 iSHELL, 14 HIRES and 14 PFS observations. Forty-six remained after the transit and occultation masks. Times use the published Julian days directly.
+- The [joint amplitude](measurements/spec38_external.csv) is **0.48 ± 2.86 m/s** over 45 nights. Adding the 12.2-day rotation gives −0.32 ± 2.52 m/s. Including its first harmonic gives 0.68 ± 2.34 m/s. Dropping any one instrument from the two-known-orbit fit yields a negative amplitude. Sensitivity is limited. The external sample also recovers known planet c poorly.
+- The 166 ppm depth and the [published stellar radius and mass](https://arxiv.org/abs/2110.13069) imply a radius of 0.98 Earth radii and a mass of 13.94 Earth masses if the original HARPS amplitude is planetary. That would require [about 83 g/cm³](measurements/spec38_physical.csv). The circular central duration would be 3.10 hours, shorter than the 4.63-hour search template. These checks assume no dilution and an edge-on circular orbit. We reject that interpretation of the large HARPS amplitude. A smaller signal could remain undetected.
+
+**TOI-707 deserves a closer check of the photometry.** The 28.987966-day prediction has a TESS depth of 185 ppm. At the fixed phase, 28 ESPRESSO measurements over 27 nights give **0.93 ± 0.45 m/s** with jitter weights and **1.16 ± 0.50 m/s** with equal night weights. The trial-adjusted tails are 0.56 and 0.35. These values give insufficient evidence to infer a planet. The [line-shape and activity tests](measurements/spec38_activity.csv) are individually below one standard error for this prediction.
+
+[Rea et al.](https://arxiv.org/abs/2510.01725) validated the 52.799-day planet b. Their 17.476-day signal TOI-707.02 has a high estimated false-positive probability. Neither is the 28.988-day prediction. Omitting the disputed shorter orbit [changes the fitted amplitude](measurements/spec38_toi707.csv) to 1.04 ± 0.48 m/s. The ESPRESSO data recover b at 1.43 ± 0.32 m/s. The [independent ASTEP photometry](https://vizier.cds.unistra.fr/viz-bin/VizieR?-source=J/A+A/711/A86) provides 2,566 exposures in two bands, with 1,031 inside b's window. The [nearest exposure](measurements/spec38_astep.csv) to the proposed 28.988-day transit is 214 hours from its center. Both bands cover a single visit.
+
+## How to reproduce and interpret the results
+
+The [ESO TAP service](https://archive.eso.org/tap_obs/sync) supplied HARPS and ESPRESSO science pointings grouped by target name. Group averages can miss moving stars or merge unrelated objects. They only determine which [TESS predictions](measurements/spec38_predictions.csv) to check. The [positional search](analysis/spectroscopy37_inputs.py) then checks each [DACE](https://dace.unige.ch/) observation within six arcseconds of the intended star, joins by file and instrument, keeps one public standard reduction, and checks the time against the start and exposure length. There were [6,256 unique matches](measurements/spec38_inventory.csv) on 86 stars. Twenty-five failed the timing check. The [selection](measurements/spec38_coverage.csv) also masks primary and secondary windows, removes poorly sampled modes and extreme excursions, and requires enough nights to fit the controls. A separate diagnostic retains failed pipeline quality flags.
+
+Models use separate instrumental offsets, drift and both quadratures of known orbits. We fit a fixed negative sine for a circular transit prediction, test the sign and scale by injection, and compute leave-one-night-out amplitudes and 100,000 night-level sign flips. The empirical tails depend on the residuals being symmetric across independent nights. Stellar activity and eccentric orbits can violate that assumption. Of [58 known transiting planets](measurements/spec38_controls.csv), 54 have positive fitted amplitudes and 36 have nominal tails below 0.01. A missed control cautions against interpreting a null as a planet exclusion.
+
+Run `sh survey_replay.sh velocities` then `sh survey_replay.sh eso` from [analysis](analysis/) using the [survey environment](PLAN.md#reproduce-the-surveys). The latter uses Poppler's `pdftotext` on the original Table 15 PDF. The checks compare the reference results, membership of the two host samples, binary period, independent observations, geometry and control counts. Downloads stay local.
