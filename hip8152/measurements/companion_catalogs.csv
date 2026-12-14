@@ -1,0 +1,14 @@
+metric,value
+HGCA_chi2,0.05084
+HGCA_tail_2df,0.97490037
+Kervella_anomaly_snr,0.61
+DR4_ruwe,0.9773656
+DR4_multi_peak_pct,0
+nss_acceleration_astro_rows,0
+nss_multiple_orbits_rows,0
+nss_multiplicity_rows,0
+nss_non_linear_spectro_rows,0
+nss_resolved_pair_rows,0
+nss_two_body_orbit_rows,0
+nss_vim_fl_rows,0
+vari_eclipsing_binary_rows,0

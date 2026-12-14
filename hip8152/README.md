@@ -2,6 +2,8 @@
 
 [Goal cycles and next tests](GOALS.md)
 
+**Cycle 4.** The [two-band companion search](GOALS.md#moving-and-stationary-companions) found no convincing second set of stellar lines. Simulated faint moving stars were much harder to recover when rotation broadened their lines. The faintest possible eclipsing blends remain unresolved.
+
 **Cycle 3.** [ASAS-SN photometry](measurements/patrol_flux.csv) sampled 29 predicted transits at insufficient precision. The TESS dip remains at 186 ± 30 ppm without sector 3, where an older report flagged a different period. The [stellar activity tests](GOALS.md#stellar-activity-and-velocities) found a possible sodium variation at half the transit period. Velocity evidence remains model dependent.
 
 [Independent archive follow-up](ARCHIVES.md) tested Gaia, ASAS, WISE, two alternate ESPRESSO reductions and VLT/UVES. The calibrated detector test is consistent with HIP 8152 as the host. A separate TESS reduction gives 197 ± 44 ppm. Photometry from other telescopes is inconclusive. The 120 Keck and VLT visits favor the predicted motion at 2.0–2.49σ with published velocities and 3.17σ with a new [stellar template fit](GOALS.md). Allowing a trend with Earth’s velocity lowers the template result to about 2.5σ. These fits share observations.

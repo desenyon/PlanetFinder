@@ -136,3 +136,46 @@ Use 4,500–5,100 and 5,100–5,700 Å separately. Align seven public ESPRESSO c
 
 - **Moving lines.** Remove the mean of the 26 spectra and combine correlations along circular orbits with the candidate's period and epoch. Test both velocity signs, semi-amplitudes of 10–120 km/s in steps of 2 and offsets of ±80 km/s in steps of 1. Score by the weaker of the two normalized band responses at the same orbit. Compare the strongest score across all three templates and all tracks with maxima from 999 scrambles of nights preserving visit count per night. Flag a lead at an empirical upper tail ≤0.01. Check individual nights for leverage. Inject at offsets −50, 0 and +50 km/s and signed amplitudes ±10, ±40 and ±100 km/s. Count recovery above the 99th percentile of the original null maxima within 3 km/s in both parameters.
 - **Stationary lines.** After subtracting a scaled primary comparison and its derivative terms, scan separations 12–100 km/s on both sides of zero. Use a five robust-scatter threshold in both bands at the same separation as a screening rule only. Inject at ±15, ±40 and ±80 km/s, with a 3 km/s recovery tolerance. A persistent template mismatch can imitate a secondary. No statistical exclusion follows from this diagnostic alone.
+
+### Outcome · 14 December 2026
+
+**No second set of stellar lines passed the [predefined tests](https://github.com/desenyon/PlanetFinder/commit/3714068).** The sensitivity depends strongly on line width and relative motion. A sufficiently faint eclipsing star can still escape this search. There is no new detection of a transit of d.
+
+The [archive refresh](measurements/inventory.csv) recovered the Geneva CHEOPS listing, five visits with zero overlap. None of the other monitored ID sets changed. The Keck comparison-star query found eight iodine-free HIRES entries for HD 146233. We used seven [ESO comparison spectra](analysis/comparison.tsv) taken at the same nominal resolving power (140,000) as the HIP 8152 observations. They add spectral templates only. All 26 visits to HIP 8152 were already in the velocity analysis.
+
+#### Moving and stationary companions
+
+We divided each spectrum by a smoothed local mean and [aligned](measurements/blend_alignment.csv) the comparison stars separately in each wavelength interval. For the moving search we subtracted the mean target spectrum. We then projected out the primary spectrum and its first two derivatives to reduce sensitivity to changes in line strength, position and width. Each band and template's correlations were scaled by their scatter across visits and velocity bins. The score uses the lower of the two band sums divided by the square root of the visit count.
+
+The largest [moving score](measurements/blend_moving_peaks.csv) was 4.71 at signed semi-amplitude −48 km/s and offset +14 km/s. The threshold was 6.42. The global upper tail was 0.22 after including the search over all three templates and all orbits. These scores are not Gaussian significances. The null assumes exchangeable observing nights within each visit-count group. Removing one night at a time gave scores of 2.18–5.10 at the selected location.
+
+The [stationary test](measurements/blend_stationary_peaks.csv) used HD 69830 as the primary model and median absolute deviations scaled by 1.4826 outside ±12 km/s to set the background level. Its largest two-band score was 1.32. Imperfect subtraction of the primary limits sensitivity.
+
+| Injected local flux relative to HIP 8152 | Moving, recovered out of 54 | Stationary, recovered out of 18 |
+| --- | ---: | ---: |
+| 0.02% | 0 | 0 |
+| 0.1% | 53 | 0 |
+| 0.3% | 54 | 0 |
+| 1% | 54 | 0 |
+| 3% | 54 | 16 |
+| 10% | 54 | 18 |
+
+[Moving injections](measurements/blend_moving_recovery.csv) and [stationary injections](measurements/blend_stationary_recovery.csv) use different stars for injection and detection. The moving grid uses the original primary projection and scale with injected spectra shifted to the nearest half km/s. Each recovery requires the largest score to pass the threshold and locate the injected parameters. These fractions describe specific cases. They are not completeness estimates for the stellar population.
+
+A [follow-up test](measurements/blend_rotation.csv) placed the injected stars halfway between grid points, used interpolated shifts and recomputed the mean spectrum, projection and scatter. At 0.1% flux, 9 of 9 were recovered without extra broadening and 3 of 9 after adding a 10 km/s rotation profile with linear limb darkening of 0.6. At 0.3%, all nine were recovered in each version. The original null threshold was retained.
+
+Even a complete eclipse can produce 187 ppm with a contaminant-to-primary flux ratio of about **0.019% in TESS**. The tests did not recover sources at 0.02% in the optical spectra. Color and aperture differences prevent direct conversion between those ratios. Nearly coincident lines, fast rotation, different orbital periods, eccentric motion and stars outside the fiber remain important gaps.
+
+#### Independent astrometric checks
+
+[Brandt's Hipparcos–Gaia catalog](https://vizier.cds.unistra.fr/viz-bin/VizieR?-source=J/ApJS/254/42) gives χ² = 0.05084 for constant proper motion with two degrees of freedom. [Kervella et al.](https://vizier.cds.unistra.fr/viz-bin/VizieR?-source=J/A+A/657/A7) report a proper-motion anomaly of 0.61 times its error. These catalogs share measurements. Gaia DR4 gives RUWE 0.977 and no matching entries in the [eight queried tables](measurements/companion_catalogs.csv) for non-single stars and eclipsing binaries. These results provide no convincing astrometric evidence of a companion. Catalog absence cannot establish that the star is single or determine the nature of the 5.839-day signal.
+
+#### Reproduction
+
+Run `sh cycle4.sh` from [analysis](analysis/) with the pinned environment. The driver verifies the full spectra, retrieves the comparison stars, runs the searches and checks the results against seven compact tables. The [catalog queries](analysis/companion_catalogs.py) cache responses under raw/companions. The [verification script](analysis/cycle4_verify.py) also compares the fast correlation and orbit search to direct calculations, including a synthetic negative-velocity signal and a single-band veto. The comparison data are ESO ESPRESSO science products from programs 108.2254.001, 110.24CD.001, 0102.D-0346(A), 115.28D0.001 and 108.2254.004. Astrometric credits include ESA, Gaia DPAC, Hipparcos and CDS VizieR.
+
+## Cycle 5 · Gaia images at different scan angles
+
+**Question.** Can the 84 public Gaia DR4 image records distinguish an unresolved secondary from features fixed on the detector?
+
+**Test before fitting.** Refresh public observations and literature, verify the epoch-image geometry and match transit IDs to the astrometry. Use calibrated detector coordinates and separate observing visits into two groups before testing for a sky-fixed source. Learn the primary image model from other visits. Simulate companions at multiple position angles, separations and flux ratios including the full-eclipse contrast. Compare with scrambled scan angles and measure sensitivity as a function of separation. Require consistency between groups and check for detector artifacts. Report untestable regions and any assumptions needed to compare Gaia and TESS fluxes. These images may constrain the host even if the two Gaia photometric visits near predicted transits are too noisy to test d.

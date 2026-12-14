@@ -1,5 +1,5 @@
 source,status,count,ids_sha256,scope
-hipcheops,unavailable,,,ReadTimeout
+hipcheops,ok,5,10417f7283bea39466e465aff8b336dad5ab110d2daa2b2f0cc83db00dea4226,0 overlap
 hipobs.csv,ok,28,f13389ca8fe600c12c04c8c23b9fc86ac4f7fe1d43572f4f4fa7a682d662b033,observation IDs
 hip_ref.csv,ok,2,889bd336518d0dc231a7cd8e31fff2bff5118c39e39a93e2ec781a7444d799ae,"HIP 8152 b, HIP 8152 c"
 esoferos,ok,30,c28b8e8f2322354ac0217454c3dbb809e33584d425b78138f4a8338694eaac5c,observation IDs
