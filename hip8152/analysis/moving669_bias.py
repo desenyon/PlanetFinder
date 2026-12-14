@@ -63,6 +63,9 @@ def fit(curve, models):
     bias = np.interp(v, VEL, curve)
     pattern = project(bias / error, q)
     unconstrained = (pattern @ y) / np.sum(pattern**2, axis=1)
+    curvature = np.sum(pattern**2, axis=1)
+    floor = np.sum((y - pattern * unconstrained[:, None]) ** 2, axis=1) - chi
+    radius = np.sqrt(np.maximum(0.0, 9 - floor) / curvature)
     f = np.clip(unconstrained, 0.000484, 0.03)
     predicted = f * (pattern @ z) / (z @ z)
     loss = np.sum((y - pattern * f[:, None]) ** 2, axis=1)
@@ -70,6 +73,11 @@ def fit(curve, models):
     return pd.DataFrame(
         {
             "fraction": f,
+            "unconstrained": unconstrained,
+            "curvature": curvature,
+            "floor": floor,
+            "low": np.maximum(0.000484, unconstrained - radius),
+            "high": np.minimum(0.03, unconstrained + radius),
             "bias_ms": predicted,
             "delta_chi2": loss - chi,
             "departure": residual,
