@@ -1,0 +1,70 @@
+"""Fetch the archive inputs for the independent HIP 8152 checks."""
+
+import csv, hashlib, tempfile
+from pathlib import Path
+from concurrent.futures import ThreadPoolExecutor
+import pyarrow.parquet as pq
+import pyarrow.compute as pc
+import requests
+from retrieve import retrieve, raw
+
+
+def read_range(row, start, stop):
+    span = f"bytes={start}-{stop - 1}"
+    with requests.get(
+        row["url"],
+        auth=lambda request: request,
+        headers={"Range": span, "Accept-Encoding": "identity"},
+        stream=True,
+        timeout=120,
+    ) as r:
+        r.raise_for_status()
+        if r.headers.get("Content-Range") != f"bytes {start}-{stop - 1}/{row['bytes']}":
+            raise ValueError("Unexpected byte range for " + row["url"])
+        b = r.content
+        if len(b) != stop - start:
+            raise ValueError("Incomplete response")
+        return b
+
+
+def gaia_group(row):
+    # DR4 maps source 5140454049422547200 to partition 832.
+    n, l, r, j = [int(row[k]) for k in ["bytes", "start", "stop", "group"]]
+    path = raw / (
+        "g4_"
+        + row["product"]
+        + "_"
+        + row["url"].split("_")[-1].split(".")[0]
+        + f"_{j}.parquet"
+    )
+    if path.exists():
+        return
+    tail = read_range(row, n - 65536, n)
+    size = int.from_bytes(tail[-8:-4], "little") + 8
+    with tempfile.TemporaryFile(dir=raw) as f:
+        f.write(b"PAR1")
+        f.seek(n - size)
+        f.write(tail[-size:] if size <= len(tail) else read_range(row, n - size, n))
+        f.seek(l)
+        digest = hashlib.sha256()
+        for offset in range(l, r, 12000000):
+            data = read_range(row, offset, min(offset + 12000000, r))
+            f.write(data)
+            digest.update(data)
+        if digest.hexdigest() != row["sha256"]:
+            raise ValueError("Gaia group checksum changed")
+        f.seek(0)
+        group = pq.ParquetFile(f).read_row_group(j, use_threads=False)
+        target = group.filter(pc.equal(group["source_id"], 5140454049422547200))
+        if not len(target):
+            raise ValueError("Target absent from row group")
+        pq.write_table(target, path)
+
+
+if __name__ == "__main__":
+    raw.mkdir(exist_ok=True)
+    with open("followup.tsv") as f, ThreadPoolExecutor(3) as pool:
+        list(pool.map(retrieve, csv.DictReader(f, delimiter="\t")))
+    with open("gaia_groups.tsv") as f:
+        for row in csv.DictReader(f, delimiter="\t"):
+            gaia_group(row)

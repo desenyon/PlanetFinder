@@ -5,3 +5,6 @@
 !reproduce.sh
 !requirements.txt
 !sources.tsv
+!followup.tsv
+!gaia_groups.tsv
+!followup.sh

@@ -2,7 +2,7 @@
 
 ## [A possible third planet at HIP 8152](hip8152/)
 
-The 5.839-day signal from the [second TESS search](ROUND2.md) passes the published TRICERATOPS thresholds under three separate high-resolution imaging constraints. Twenty transit windows give a depth of **187 ± 28 ppm**. The 120 Keck and VLT velocities favor the predicted motion at 2.49σ. The source position depends on how pixel noise is modeled. This previously reported signal still needs independent confirmation.
+The 5.839-day signal from the [second TESS search](ROUND2.md) passes the published TRICERATOPS thresholds under three separate high-resolution imaging constraints. Twenty transit windows give a depth of **187 ± 28 ppm**. The 120 Keck and VLT velocities favor the predicted motion at 2.0–2.49σ depending on the reduction. [Independent photometry](hip8152/ARCHIVES.md) remains inconclusive. The source position depends on how pixel noise is modeled. This previously reported signal still needs independent confirmation.
 
 [Evidence and reproducible analysis](hip8152/) · [Confirmation plan and precision estimates](hip8152/CONFIRMATION.md)
 
