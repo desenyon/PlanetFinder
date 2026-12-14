@@ -1,0 +1,6 @@
+file	canonical_sha256	url
+ach.fits	5e1ccf837f0cd637c65062d5a213b3bd7e2c4dbdb3235381fbbe57c0cd63b85a	https://dataportal.eso.org/dataPortal/file/ADP.2016-09-27T09:50:44.749
+reg.fits	8613d405bf0e6fe2f556a327708f502db8d368ed16eb6100c465f315156353be	https://dataportal.eso.org/dataPortal/file/ADP.2016-09-27T11:56:50.055
+altair.fits	a4863ac769feb860880bdaf4b3a2d94aeed8bd4b9c88ce60a28d168efe47ee28	https://dataportal.eso.org/dataPortal/file/ADP.2016-09-20T08:52:36.243
+oxygen42	cdc0cc291b3e9d28a849ec2be6125c8be52b1b1519b99608017b3611edffe262	https://hitran.org/lbl/api?iso_ids_list=36&numin=12250&numax=15600
+water42	97b6caab2cc3d00c8bb256a04227418c2a40b62c25a35468f92b880f7c83483d	https://hitran.org/lbl/api?iso_ids_list=1&numin=12250&numax=15600
