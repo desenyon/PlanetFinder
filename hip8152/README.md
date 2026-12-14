@@ -2,7 +2,9 @@
 
 **Active follow-up · 14 December 2026.** HIP 8152 d remains a candidate.
 
-**Cycle 11.** [Other stars observed with Keck](GOALS.md#cycle-11-results--14-december-2026) show weak shared velocity shifts. Subtracting the nightly median made 33 of 42 comparison stars noisier. We retain the original velocities. The next test uses three Keck spectra timed near predicted transits.
+**Cycle 12.** Three [Keck exposures](measurements/hires_windows.csv) covered separate predicted transits. Changes in absorption-line depth failed to repeat. [Control scatter](measurements/hires_contrast.csv) exceeded 12,000 ppm in both full-band tests. Normalizing a spectrum removes a wavelength-independent dip, so this check probes some blends and cannot measure the transit depth.
+
+**Cycle 11.** [Other stars observed with Keck](GOALS.md#cycle-11-results--14-december-2026) show weak shared velocity shifts. Subtracting the nightly median made 33 of 42 comparison stars noisier. We retain the original velocities.
 
 **Cycle 10.** [DES imaging](GOALS.md#cycle-10-results--14-december-2026) disfavors a contaminant at the wider 24.3″ TESS offset in all three tested bands. The 4.5″ location was too close to the masked center to test. No individual public DECam exposure was verified in transit.
 

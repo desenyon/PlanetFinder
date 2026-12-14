@@ -39,6 +39,8 @@ Public queries for Keck KPF, NEID, ZTF, HST and NASA's SuperWASP and KELT time s
 
 Seven CHIRON spectra from three nights were matched order by order to the first UVES spectrum after barycentric correction and approximate smoothing to the CHIRON resolution. Median scatter among the 19 orders ranged from 66 to 261 m/s by night. For two TRES observations the medians of the reported velocity estimates differed by 19 m/s in absolute value. The predicted candidate-only changes for both instruments were below 1 m/s. These [additional spectra](measurements/line_test.csv) provide no precise mass constraint. The TRES report values are diagnostics from the same spectra. They are not independent exposures.
 
+A [same-night comparison with other Keck stars](GOALS.md#cycle-11-results--14-december-2026) found no reliable correction. The [HIRES spectra during predicted transits](GOALS.md#cycle-12-results--14-december-2026) showed no repeatable line-depth change. These checks reuse the 94 Keck exposures.
+
 ## Could another star produce the dip?
 
 A complete eclipse would need a star at most 9.32 magnitudes fainter in the TESS band to produce a 187.1 ppm dip, assuming equal aperture throughput. We tested this possibility at the locations from the two TESS pixel fits using [Palomar PHARO](https://exofop.ipac.caltech.edu/tess/get_file.php?id=6124) and [Legacy Surveys DR10](https://www.legacysurvey.org/viewer/?ra=26.2093&dec=-18.4014&layer=ls-dr10&zoom=16).

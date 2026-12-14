@@ -453,3 +453,32 @@ The 29 dates have 37% of the Keck-only amplitude information, yet contribute −
 The three visits all used the C2 slit and 3 × 1 binning. Use other visits with the same slit and binning. Individual red orders have missing samples and unreliable errors. Use the five consecutive blue orders starting near 4364, 4418, 4474, 4531 and 4590 Å. Restrict the fit to the inner 2,400 pixels of these orders, avoiding iodine and the Balmer cores. Use only positive finite error pixels. Align each observation to a control spectrum, allow local continuum, velocity and width differences, and estimate the fractional change in line depth. Use a median over orders, require at least three usable orders and examine two disjoint wavelength subsets. Mask the b and c windows and a 15-minute buffer around each transit including d.
 
 The test is sensitive to loss of a featureless contaminating continuum. An eclipse removing 187 ppm of such light would deepen the primary's normalized lines by roughly 187 ppm if the lost fraction is the same in the blue. An ordinary on-target transit need not give this signature. Compare with date triples matched by observing season, airmass and barycentric velocity. Report dispersion, sign and response to artificial line deepening. Require a repeat in all three visits and both wavelength subsets, with a one-sided empirical tail below 0.01 before investigating any continuum-loss interpretation. Reused control dates limit the interpretation of tails.
+
+### Cycle 12 results · 14 December 2026
+
+**Three Keck spectra cover three separate predicted transits.** [KOA](https://koa.ipac.caltech.edu/) lists 85 iodine visits with a C2 slit and nine with B5 among the 94 previously used velocities. The C2 products provided 85 blue MAKEE flux files and 84 error files. The 2019-11-21 observation lacks its blue error file. We checked every available flux header against KOA identifiers, exposure times and start times, converted UTC at Maunakea to BJD TDB, and checked the entire exposure. None of the three overlaps a b or c window. These are new measurements of spectra already counted in the velocity analysis.
+
+| [Exposure](measurements/hires_windows.csv) | Orbit | Seconds | Minutes from predicted center | Change in line contrast, ppm |
+| --- | ---: | ---: | ---: | ---: |
+| HI.20190824.50494.fits | 57 | 500.1 | −7.85 | +10,618 |
+| HI.20200930.46656.fits | 126 | 630.6 | +61.26 | −4,874 |
+| HI.20210927.46498.fits | 188 | 614.2 | +8.17 | +1,323 |
+
+Positive changes indicate deeper stellar absorption relative to the local continuum. The table uses the October 2019 reference. We normalized each order with a smooth curve through local upper quantiles. The [line fit](analysis/hires_lines.py) uses a correlation peak to register spectra, followed by a cubic continuum correction, template depth, slope, slope variation across the order and curvature. The last three terms approximate small velocity and width changes. We used orders with at least 85% positive flux and valid errors in the central interval, requiring 1,500 retained pixels and residual scatter below 8%. The two groups split before the order starting near 4,474 Å. Each comparison required coverage in both groups. The fitted apparent shifts plus the expected Earth-motion correction scattered by about 28 km/s across controls. Absolute wavelength registration is unreliable. The test relies on local pixel alignment and cannot supply precision velocities.
+
+For each template 73 dates passed, including the three tests. Each test used eight other dates in the same calendar year, ranked by the sum of squared differences in barycentric velocity, airmass and time scaled by 10 km/s, 0.25 and 45 days. We subtracted the median of each matched set before averaging across transits. The 512 possible control triples reuse only 24 observations. The [comparison statistics](measurements/hires_contrast.csv) are descriptive.
+
+| Reference | Mean contrast change | Control scatter | Positive visits | Upper tail | Median response to 187 ppm |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 20 October 2019 | +2,355 ppm | 12,666 ppm | 2 of 3 | 0.513 | 191 ppm |
+| 19 August 2019 | +2,118 ppm | 12,286 ppm | 1 of 3 | 0.478 | 187 ppm |
+
+Neither template nor either wavelength subset shows consistent deepening. Injecting a small loss of featureless continuum before normalization tests the sign and response with common noise. The empirical scatter is more than 65 times the injected scale. Stellar blends have their own absorption spectra and may be much fainter toward the blue. The result cannot exclude them or detect an achromatic transit. Repeated checks with two references use the same visits.
+
+**Auxiliary photometry.** The [KOA TAP](https://koa.ipac.caltech.edu/TAP/sync) query `select min(mjd_obs) from koa_guider where currinst='HIRES'` gave MJD 60213.19 (26 September 2023). There were no guider matches in the field (RA 26.14°–26.27°, Dec −18.46° to −18.34°) or in the three exposure windows. HIRES exposure-meter columns give accumulated counts, a weighted midpoint and flags. We found no time series in these products.
+
+**Replay.** Run `sh cycle12.sh` in [analysis](analysis/). The [download script](analysis/hires_fetch.py) checks the digest of 169 blue products. The [verification script](analysis/cycle12_verify.py) checks timing, injection sign and scale, held-out references and reproduction of both tables. The Keck Observatory Archive is operated by the W. M. Keck Observatory and the NASA Exoplanet Science Institute.
+
+## Cycle 13 · Further independent high-cadence imaging
+
+**Question.** Can older infrared staring observations or incidental high-cadence spacecraft images supply a time series independent of TESS? Search Spitzer Heritage Archive IRAC observations, including subarray products and serendipitous pointings. Cross-check JWST footprints and time-series holdings. Look for public guide-star and parallel observations absent from target-name searches. Include the star's proper motion, verify time scales, detector coverage, saturation and dead time before measuring flux. Use spacecraft-specific barycentric timing for distant observatories. Require a local out-of-transit baseline, stable comparison pixels, control phases and a demonstrated response to simulated dips. Keep the fixed ephemeris primary and account for timing uncertainty when extrapolating. Record unavailable queries separately from verified empty results. Continue to monitor new independent velocities.

@@ -6,7 +6,7 @@
 
 The 5.839-day signal from the [second TESS search](ROUND2.md) passes the published TRICERATOPS thresholds under three separate high-resolution imaging constraints. Twenty transit windows give a depth of **187 ± 28 ppm**. The 120 Keck and VLT visits favor the predicted motion at 2.0–2.49σ with published velocities and 3.17σ with a new [stellar template fit](hip8152/GOALS.md). Allowing a trend with Earth’s velocity lowers the template result to about 2.5σ. These fits share observations. [Independent photometry](hip8152/ARCHIVES.md) remains inconclusive. The source position depends on how pixel noise is modeled. This previously reported signal still needs independent confirmation.
 
-[DES imaging](hip8152/GOALS.md#cycle-10-results--14-december-2026) disfavors a contaminant at the wider TESS offset. The closer location was masked. [Keck comparison stars](hip8152/GOALS.md#cycle-11-results--14-december-2026) did not support applying a nightly velocity correction. The next test examines three HIRES visits during predicted transits.
+[DES imaging](hip8152/GOALS.md#cycle-10-results--14-december-2026) disfavors a contaminant at the wider TESS offset. The closer location was masked. [Keck comparison stars](hip8152/GOALS.md#cycle-11-results--14-december-2026) did not support applying a nightly velocity correction. Three [in-transit Keck spectra](hip8152/GOALS.md#cycle-12-results--14-december-2026) showed no repeatable change in stellar absorption lines. The spectra were too noisy to exclude a faint blend.
 
 [Evidence and reproducible analysis](hip8152/) · [Confirmation plan and precision estimates](hip8152/CONFIRMATION.md)
 
