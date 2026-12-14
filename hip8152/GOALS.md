@@ -1054,3 +1054,11 @@ The [masked Keck test](TOI669.md#do-the-remaining-red-orders-rule-out-the-rotati
 ## Cycle 43 · Is the 7,588 Å excess tied to atmospheric absorption?
 
 Use the identical 55 Keck visits and fixed orbital predictions. The retained interval ends at 7,592.3 Å just blueward of the oxygen A band. Check the blue and red halves separately and remove the 5 and 10 Å nearest the band. Fit linear and quadratic heliocentric velocity terms and an empirical atmospheric model to both signals and injections. Check the five seasons, the influence of individual visits, a reversed orbit and a sky-only simulation. Repeat on the 7,132 Å comparison region and all usable orders. An effect confined to a few lines, seasons or Earth velocities cannot identify another star. Do not count these checks as fresh evidence of a planet.
+
+### Cycle 43 results · 14 December 2026
+
+[Earth-motion and sky fits](TOI669.md#does-the-7588-å-excess-follow-earths-velocity) reduce the excess near the oxygen band. Both 20 km/s models differ from the measured light by more than three error estimates in each omitted-region fit with the correction applied. This conclusion depends on an analysis motivated by the original discrepancy. The slower models still depend on a single wavelength region.
+
+## Cycle 44 · Astrometric test during the TOI-669 Gaia event
+
+Two DR4 crossings near BTJD 1122.172 have accepted along-scan coordinates on seven and six detectors. Their scan angles differ by just 0.26 degrees. Before fitting any in-event residuals, hold out their entire observing group. Fit position, proper motion and parallax to the remaining crossings, removing b, grouping by one-day gaps and checking duplicate times and detector quality. Use withheld control groups for scatter, including pairs of visits from the same group. Compare the observed residual with an on-target transit and with injected 484 ppm losses displaced by 10–300 milliarcseconds. Check a lower depth, timing uncertainty and response to a secondary in Class 0 images. Report the constrained projection only. This is one independent event shared with the existing Gaia photometry.
