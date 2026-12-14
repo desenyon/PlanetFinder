@@ -15,4 +15,6 @@ python followup_fetch.py
 python independent_flux.py
 python independent_rv.py
 python uves.py
+python image_checks.py
+python line_test.py
 python followup_verify.py

@@ -1,0 +1,6 @@
+instrument,night,exposures,median_ms,within_night_range_ms,order_scatter_ms,candidate_ms
+CHIRON,2019-07-02,3,0.0000,132.8277,261.4700,0.0000
+CHIRON,2019-08-13,3,-57.3408,36.0778,140.5345,-0.8716
+CHIRON,2021-01-30,1,-57.5464,,66.2478,0.2366
+TRES,2018-12-21,1,0.0000,,,0.0000
+TRES,2021-10-15,1,-19.0000,,,-0.9813

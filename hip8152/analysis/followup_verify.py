@@ -69,5 +69,23 @@ def check():
     )
 
 
+def extra_checks():
+    images = pd.read_csv("image_checks.csv")
+    tests = images[images.case == "total eclipse"].set_index("region")
+    assert tests.loc["PHARO 4.47 arcsec", "recovered"] == 966
+    assert tests.loc["PHARO 1.00 arcsec", "recovered"] < 50
+    assert tests.loc["PHARO 2.00 arcsec", "maxima"] == 3
+    assert tests.loc["DR10 i around (-4,-24)", "recovered"] == 1000
+    shifts = pd.read_csv("line_test.csv")
+    assert shifts.groupby("instrument").exposures.sum().to_dict() == {
+        "CHIRON": 7,
+        "TRES": 2,
+    }
+    assert shifts.candidate_ms.abs().max() < 1
+    assert shifts.order_scatter_ms.dropna().min() > 60
+    print("Matched imaging injection results and independent spectroscopy checks.")
+
+
 if __name__ == "__main__":
     check()
+    extra_checks()

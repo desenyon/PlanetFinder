@@ -35,6 +35,24 @@ Two VLT/UVES spectra from program 115.27VJ.001 sample almost the same velocity o
 
 Public queries for Keck KPF, NEID, ZTF, HST and NASA's SuperWASP and KELT time series returned no matching entries under the saved filters. Archive coverage varies. See the [query manifest](analysis/followup.tsv) for search limits.
 
+Seven CHIRON spectra from three nights were matched order by order to the first UVES spectrum after barycentric correction and approximate smoothing to the CHIRON resolution. Median scatter among the 19 orders ranged from 66 to 261 m/s by night. For two TRES observations the medians of the reported velocity estimates differed by 19 m/s in absolute value. The predicted candidate-only changes for both instruments were below 1 m/s. These [additional spectra](measurements/line_test.csv) provide no precise mass constraint. The TRES report values are diagnostics from the same spectra. They are not independent exposures.
+
+## Could another star produce the dip?
+
+A complete eclipse would need a star at most 9.32 magnitudes fainter in the TESS band to produce a 187.1 ppm dip, assuming equal aperture throughput. We tested this possibility at the locations from the two TESS pixel fits using [Palomar PHARO](https://exofop.ipac.caltech.edu/tess/get_file.php?id=6124) and [Legacy Surveys DR10](https://www.legacysurvey.org/viewer/?ra=26.2093&dec=-18.4014&layer=ls-dr10&zoom=16).
+
+| Test region | Recovered out of 1,000 injected sources at the complete-eclipse limit | Local maxima above threshold in the real image |
+| --- | ---: | ---: |
+| PHARO, radius 1.00″ | 19 | 0 |
+| PHARO, radius 2.00″ | 210 | 3 |
+| PHARO, radius 4.47″ | 966 | 0 |
+| PHARO, radius 6.00″ | 969 | 0 |
+| DR10 i, within 4″ of the displaced peak 4″ west and 24″ south | 1,000 | 0 |
+
+The two larger offsets lack an obvious source of the required brightness under the tested assumptions. The inner region is ambiguous. The three maxima near 2″ lie close to the detector axes, including a symmetric pair. The pattern suggests diffraction structure. We cannot classify them as companions or exclude stars there. The optical image saturates at the target and was used only for the distant peak.
+
+The [injection test](analysis/image_checks.py) measures the response at the known injected position with a threshold of five times the local robust scatter. It samples real backgrounds and random subpixel shifts with a fixed halo subtraction. The Palomar filter uses the central star profile and annuli with half-width 0.12″. The DR10 filter uses a nearby star and nanomaggy fluxes. Assumptions include the same contrast in Brackett gamma and TESS, or the same apparent magnitude in i and TESS, and stable point-spread functions. The percentages are conditional recovery fractions, not confidence levels or a new false-positive probability. [All brightness tests](measurements/image_checks.csv)
+
 ## Reproduce the follow-up
 
 From hip8152/analysis in the [project environment](README.md), install PyArrow and run the follow-up separately from the original simulation. Linux gzip is used to read FEROS files.
