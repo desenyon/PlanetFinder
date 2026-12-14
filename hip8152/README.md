@@ -2,6 +2,8 @@
 
 [Goal cycles and next tests](GOALS.md)
 
+**Cycle 7.** [Pan-STARRS](measurements/field_windows.csv) covered two predicted transits. Four cutouts were blank and the other six showed saturation or nonlinearity. Neither version of the [Gaia stationary background test](measurements/field_diagnostics.csv) recovered simulated stars at 187 ppm. HIP 8152 d remains unconfirmed.
+
 **Cycles 5 and 6.** The marginal Gemini image peak did not repeat in [two sets of raw frames](measurements/gem_fringe.csv) or stand out in the second color. The [Gaia images](measurements/scan_recovery.csv) and [Gemini simulations](measurements/gem_stress.csv) still allow faint eclipsing blends. The Gemini observations were outside transit.
 
 **Cycle 4.** The [two-band companion search](GOALS.md#moving-and-stationary-companions) found no convincing second set of stellar lines. Simulated faint moving stars were much harder to recover when rotation broadened their lines. The faintest possible eclipsing blends remain unresolved.

@@ -1,0 +1,5 @@
+site,east_mas,north_mas,groups_a,groups_b,score_a,score_b,global_tail
+maximum,300,150,16,15,1.70870081,1.66264586,0.10875
+red,124.065331,-911.780354,0,0,,,
+opposite,-124.065331,911.780354,1,4,,,
+origin,0,0,15,12,0.672695709,0.00498551588,0.9995

@@ -290,3 +290,43 @@ Next, test a stationary background source. Propagate the motion and parallax of 
 **Decisions before the search.** Use the October 15, 2019 Gemini observation as the reference. Propagate HIP 8152 with Gaia DR4 proper motion and parallax, checking against the per-CCD coordinates. Hold background sources fixed in the tangent plane. Use the cycle 5 Gaia halves, primary subtraction and 13 × 7 patches. Scan an aligned square grid at 75 mas spacing out to 750 mas, adding both signs of the calibrated Gemini red peak. Require the source center inside the fitted patch in at least five distinct observing groups per half. Report the excluded area. Compare the weaker of the two half scores to the maximum over eligible positions in 3,999 group sign flips. Flag only global upper tails at or below 0.01. Repeat injections at the five cycle 5 flux ratios. Require the global maximum to pass the 99th percentile within 100 mas of the injection. Check sensitivity to off-grid sources. Results constrain only this stationary-source model.
 
 Refresh the archive inventory and check Pan-STARRS, SkyMapper and ESO survey times at the fixed prediction with a 30-minute margin. Test for usable catalog measurements and inspect pixel quality in overlapping images. Check whether 1951 and later archival images resolve the 2019 position clear of the primary. Do not infer photometric exclusions from a saturated image or convert image counts directly to TESS depths.
+
+### Cycle 7 results · 14 December 2026
+
+**Pan-STARRS observed two predicted transit windows, but the target cores were unusable.** A search accounting for HIP 8152's motion found no significant stationary star in the tested region. Faint eclipsing blends remain viable.
+
+#### Independent observations
+
+The [inventory](analysis/inventory.py) returned the same identifiers for all 19 checks, including ESO and Keck spectroscopy, CHEOPS, TESS, ExoFOP, Sky Patrol, SIMBAD, arXiv, DataCite and Zenodo. Additional [survey searches](measurements/field_surveys.csv) found 100 Pan-STARRS warped image records, 54 SkyMapper DR4 images and 11 ESO products (VST-ATLAS and VISTA VHS). The nearest SkyMapper and ESO timestamps were 4.11 and 7.06 hours from predicted center. An initial ESO query used a wrong column name, corrected to t_exptime. A separate VizieR VHS query returned HTTP 404. The ESO products came from the ESO archive.
+
+For the initial timing screen we treated listed MJDs as UTC with geocentric light-time corrections. We retrieved all 39 Pan-STARRS y and z warps and matching masks. The [image analysis](analysis/field_images.py) uses their TAI headers, exposure midpoints, the Haleakalā site and barycentric dynamical time. It excludes overlap with b and c. All ten close records fall inside the nominal 3.3114-hour window. The [timings](measurements/field_windows.csv) extend 420 and 357 periods before the reference epoch. They assume a constant clock. Timing errors could especially affect the near-edge points.
+
+* Four cutouts contain no finite pixels. In the remaining six, 76–100% of the pixels within 1″ of the propagated position have the [SAT flag](https://outerspace.stsci.edu/spaces/PANSTARRS/pages/298812349/PS1+Mask+Image) for saturation or nonlinearity. The mask fractions include flagged pixels whose flux is missing.
+* Four catalog detections match within 1.5″ and one second of the image midpoint. All four have the [SATSTAR flag](https://outerspace.stsci.edu/spaces/PANSTARRS/pages/298812465/PS1+Detection+Flags). See also [Flewelling et al.](https://arxiv.org/abs/1612.05243). These rows reuse the images.
+* The [halo stability check](measurements/field_wings.csv) subtracts the median sky at 20–30″ from the median at 4–7″, scales by exposure time and image zero point, and uses finite pixels with mask bits 0–6 clear. It requires at least half of the halo annulus and more than 500 sky pixels. Other flags, seeing and scattered light can affect it. Among positive 30-second measurements there were five out-of-window and two in-window records per band. Outside transit the sample standard deviation divided by the mean was 8.0% in y and 52.5% in z. Those fluctuations overwhelm a 0.0187% transit. The halo ratios do not measure the transit depth.
+
+#### Stationary-source search
+
+Using the [DR4 astrometry and parallactic displacement](analysis/field_motion.py), the [projected motion](measurements/field_geometry.csv) between the first and last accepted Gaia CCDs is 696 mas. The maximum difference between the measured along-scan and modeled across-scan coordinates transformed back to the sky and the catalog prediction is 0.67 mas. The across-scan positions are calculated, so the comparison checks geometry. For each CCD we subtract that visit's tangent-plane position from the apparent geocentric position on the Gemini date. This displacement moves the template of a stationary background source. The earlier calibration, noise estimates and kernel are held fixed during injection.
+
+The [search](analysis/field_search.py) retains 167 of 317 grid positions. The other 150 failed the minimum group coverage in at least one half. These counts describe sampled points, not continuous sky coverage. Neither sign of the Gemini peak met the requirement. The [strongest eligible location](measurements/field_positions.csv) was 300 mas east and 150 mas north. The weaker score was 1.663 against a threshold of 2.058 and a global rotation-free sign-flip tail of 0.10875. The test divides the sum of weighted group responses by their Euclidean norm. The null assumes sign symmetry and independent group flips. Shared primary fits and time-correlated errors can affect this approximation.
+
+[Recovery](measurements/field_recovery.csv) uses the 167 accessible points and 158 interstitial positions. The [diagnostic](measurements/field_diagnostics.csv) separates threshold crossings from successful localization within 100 mas.
+
+| Gaia G flux ratio in ppm | Above threshold | Recovered and localized | Localized with original noise scale |
+| ---: | ---: | ---: | ---: |
+| 187 | 0 | 0 | 0 |
+| 500 | 9 | 9 | 49 |
+| 1,000 | 39 | 27 | 147 |
+| 3,000 | 197 | 131 | 272 |
+| 10,000 | 283 | 85 | 313 |
+
+At high injected flux the normalization increases with the signal. The largest normalized response can move away from the injection even as more trials exceed the threshold. The last column holds each position's pre-injection denominator fixed as a post hoc check. The difference prevents a reliable completeness claim. The low-flux failure persists. These simulations reuse the same exposures and do not establish an exclusion in TESS light.
+
+#### Historical positions and reproducibility
+
+The [DSS and 2MASS checks](measurements/field_history.csv) put the 2019 location 9.61″ from HIP 8152 in 1951, 5.80″ in 1978 and 2.99″ in 1998. We use plate dates only because the 1951 headers contain malformed times. The median sky-subtracted signal within 1.6″ of the 2019 position is 39–58% of the primary peak on the 1951 plates, 93% on the 1978 plate and 6.6–8.6% in the 1998 JHK images. The images contain substantial halo light. Plate response is nonlinear. These are pixel diagnostics without a companion flux calibration. Three overlapping 2MASS products were too close to the frame edge.
+
+Run `sh cycle7.sh` in [analysis](analysis/) with the pinned requirements plus `pyarrow==21.0.0`. Use an empty raw directory to repeat the full download. The [fetcher](analysis/field_fetch.py) includes the ESA Gaia, STScI Pan-STARRS and DSS, SkyMapper DR4, ESO and NASA/IPAC IRSA 2MASS source queries and URLs. It checks [87 pixel arrays](analysis/field_pixels.tsv) after standardizing float format and missing values, plus Gaia byte ranges on fresh retrieval. Public survey listings can change. [Checks](analysis/cycle7_verify.py) cover motion direction, coordinate inversion, a direct injection, overlap, flags and eight tables. A second download reproduced all eight summaries.
+
+Next, use Gaia epoch astrometry to test the two Gaia visits near predicted transit directly. Look for an along-scan photocenter change expected from an unresolved eclipsing neighbor, with out-of-window visits as controls and injections at the actual scan angles. Check which separations remain within Gaia's fitting window. A centroid shift is not expected to follow the simple flux-weighted formula for a resolved star. Prioritize any new time-resolved spectroscopy or photometry found during that search.
