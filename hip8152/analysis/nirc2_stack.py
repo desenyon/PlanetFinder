@@ -43,7 +43,7 @@ def audit(name):
     }
 
 
-def stack(group):
+def stack(group, width=WIDTH):
     assert len(group) == 9
     cube = np.array([fits.getdata(raw / name) for name in group.koaid], dtype=float)
     # With nine dither positions the primary moves by many PSF widths.
@@ -53,10 +53,11 @@ def stack(group):
     assert pair.min() > 30
     sky = np.median(cube, axis=0)
     result = []
-    g = np.arange(-WIDTH, WIDTH + 1)
+    g = np.arange(-width, width + 1)
     r2 = g[:, None] ** 2 + g**2
     for (_, row), data in zip(group.iterrows(), cube):
-        k = WIDTH + 8
+        k = min(width + 8, row.x, row.y, 1023 - row.x, 1023 - row.y)
+        assert k >= width + 4
         win = np.s_[row.y - k : row.y + k + 1, row.x - k : row.x + k + 1]
         d = data[win] - sky[win]
         assert d.shape == (2 * k + 1, 2 * k + 1)
@@ -70,7 +71,7 @@ def stack(group):
             cx = (wt * xx).sum() / wt.sum()
             cy = (wt * yy).sum() / wt.sum()
         assert abs(cx) < 3 and abs(cy) < 3
-        uv = np.indices(r2.shape) - WIDTH
+        uv = np.indices(r2.shape) - width
         crop = map_coordinates(
             d, uv + np.array([cy + k, cx + k])[:, None, None], order=3
         )

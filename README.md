@@ -10,7 +10,7 @@
 - **Keck images.** [27 unsaturated exposures](hip8152/TOI669.md#did-the-two-keck-nights-resolve-a-companion) gave no secure companion detection. [Gaia does not recover the strongest feature](hip8152/TOI669.md#does-gaia-see-the-keck-feature) along either predicted path. A faint unresolved eclipse can still mimic the transit.
 - **Transit shape.** [Both signals can fit one stellar density](hip8152/TOI669.md#can-both-transits-come-from-the-same-star). Simulated diluted eclipses also fit within the measurement errors.
 - **Moving stellar lines.** [New extractions from 60 Keck nights](hip8152/TOI669.md#can-an-eclipsing-star-move-the-measured-spectrum) disfavor two slowly rotating blends. Faster rotation still permits a faint eclipsing star in the same aperture.
-- **Separate observations.** Gaia, ASAS-SN, FEROS and [22 additional spectra](hip8152/TOI669.md#what-did-the-other-spectrographs-see) cannot establish this orbit independently. [NEOWISE sampled two events](hip8152/TOI669.md#independent-infrared-observations) with depth errors above 11,000 ppm.
+- **Separate observations.** [Gaia’s 27 spectra](hip8152/TOI669.md#do-gaias-individual-spectra-settle-the-orbit) give an uncertainty of about 274 m/s at the predicted phase. ASAS-SN, FEROS and [22 additional spectra](hip8152/TOI669.md#what-did-the-other-spectrographs-see) cannot establish this orbit independently. [NEOWISE sampled two events](hip8152/TOI669.md#independent-infrared-observations) with depth errors above 11,000 ppm.
 
 [Evidence and limitations](hip8152/TOI669.md) · [Reproduce cycles 20–31](hip8152/PLAN.md#reproduce-the-surveys) · [Search log](hip8152/GOALS.md)
 

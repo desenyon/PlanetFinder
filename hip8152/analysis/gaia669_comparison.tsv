@@ -1,2 +1,3 @@
-file	sha256	url
-gj887feros.fits	7b5cfb6614b46bf7f9f4b4e1a0e013653bffdf20f1e4cad8d50d13e7797e4a65	https://dataportal.eso.org/dataPortal/file/ADP.2016-11-02T09:08:00.065
+file	canonical_sha256	url
+gj887feros.fits	644d6873c249b29a16ba8746bab5cebc8b8d01fb5a531127d944e5b49e1d5e18	https://dataportal.eso.org/dataPortal/file/ADP.2016-11-02T09:08:00.065
+hd85512feros.fits	bf429cbf3bae45685788ce1129e42700d70e82e7f86deed5e10faaf52514a1e9	https://dataportal.eso.org/dataPortal/file/ADP.2016-09-21T10:03:23.245
