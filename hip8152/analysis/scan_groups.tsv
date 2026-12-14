@@ -1,0 +1,4 @@
+product	url	bytes	group	start	stop	sha256
+ast	https://cdn.gea.esac.esa.int/Gaia/gdr4/Golden_sample/EpochAstrometryGoldenSample/data/region=832/sector_001/EpochAstrometryGoldenSample_832_001_007.parquet	297609851	0	4	133319076	86a55fa477d52e39559a1aa450aacfcab2b63b0d3d58cb5adb9f5338792ac7e1
+img	https://cdn.gea.esac.esa.int/Gaia/gdr4/Golden_sample/EpochImageGoldenSample/data/region=832/sector_001/EpochImageGoldenSample_832_001_022.parquet	393134888	1	124962145	249893983	0c6de13d7dde5403722cbee2a9c50c6ec3c690d040158c99e04469a4a08867c8
+residual	https://cdn.gea.esac.esa.int/Gaia/gdr4/Source_environment/ResidualImage/data/region=832/sector_001/ResidualImage_832_001_001.parquet	513793215	2	254377019	383068301	9fed992fd3e7037b29abe476ab418514d5fbf6ffcfc043ffa24de4b12e3e2dc0

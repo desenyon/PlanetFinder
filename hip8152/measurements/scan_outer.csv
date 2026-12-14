@@ -1,0 +1,4 @@
+position,visits_A,tail_A,visits_B,tail_B
+mask_center,6,0.182,5,0.2685
+mask_peak,5,0.1835,2,0.1545
+opposite_peak,1,,0,

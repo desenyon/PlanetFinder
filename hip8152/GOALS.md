@@ -185,3 +185,45 @@ Run `sh cycle4.sh` from [analysis](analysis/) with the pinned environment. The d
 Use the calibrated 18 × 12 AF2–9 windows with zero first-set CCD processing flags, normal gates, finite geometry and a centroid used for Gaia astrometry. Work on the native pixels of a 13 × 7 patch around the nearest sample to the predicted primary centroid. Use only complete patches. Treat visits less than a day apart as one observing group and alternate chronological groups between two halves. Within each half, predict each primary image from other groups. Test a companion at a constant separation from HIP 8152 at radii of 150, 225, 300, 375, 450 and 525 milliarcseconds over 24 angles. This model best fits a co-moving companion. A stationary background star moves relative to HIP 8152 over the Gaia baseline.
 
 Use the weaker of the two halves at each location. Flag a lead only if the best joint score has a global upper tail of at most 0.01 over 1,999 randomized rotations of the scan angles by observing group. Test secondary stars contributing 187, 500, 1,000, 3,000 and 10,000 ppm relative to the primary in Gaia G. Count recovery if the highest joint score exceeds the 99th percentile of the null maxima within 100 milliarcseconds of the injection. Inspect the Gaia DR4 source-environment results and the official residual image separately, recognizing that they use the same observations.
+
+### Cycle 5 results · 14 December 2026
+
+**No repeatable close companion appeared. The images cannot rule out a faint eclipsing star.** This is a host check. It provides no independent detection of the 5.839-day transit.
+
+All 19 [inventory](analysis/inventory.py) checks succeeded with unchanged identifiers, including the public spectroscopy, CHEOPS, ExoFOP, TESS, Sky Patrol, SIMBAD and literature searches. The additional products analyzed here include the Gaia DR4 residual map and two WIYN reconstructions already listed in the archive. The [Gaia TAP](https://gea.esac.esa.int/tap-server/tap/sync) query `SELECT TOP 30 * FROM gaiadr4.gaia_source_environment WHERE parent_source_id=5140454049422547200` returned zero rows.
+
+#### Two sets of Gaia visits
+
+Of 84 matched records, 64 have a finite AF2 scan angle. Of 365 qualifying CCD windows, [360 have a complete patch](measurements/scan_geometry.csv) in 53 visits. The two sets contain 28 and 25 visits from 31 observing groups in total. The measured brightness peak is within 0.53 samples per coordinate of the predicted center in every complete patch.
+
+The [window reader](analysis/gaia_windows.py) uses the [Gaia DR4 sample geometry](https://gea.esac.esa.int/archive/documentation/GDR4/Data_processing/chap_cu3ast/sec_cu3ast_epoch_data/ssec_cu3ast_epoch_image.html) including shear and the [astrometric positions](https://gea.esac.esa.int/archive/documentation/GDR4/Data_processing/chap_cu3ast/sec_cu3ast_epoch_data/ssec_cu3ast_epoch_astrom.html). It subtracts the tenth percentile of the edge pixels and normalizes each window by its total. Within each set, the [search](analysis/gaia_scan.py) predicts each primary pixel by ridge regression on the subpixel center through cubic terms, CCD row, strip and gate. Each prediction and smoothed point spread function excludes the entire observing group being tested. The filter fits a constant background, weights pixels by inverse robust variance and reduces the weight of repeated measurements by the square root of group size.
+
+The [strongest joint score](measurements/scan_peaks.csv) was 1.104 at 525 mas and position angle 135° east of north. The 99th percentile was 2.332 and the global rotation tail was 0.587. The scores use the spread of the rotations at each radius. Rotations preserve each group's detector structure but assume exchangeable orientations. This is a diagnostic for repeatability, not a probability that the star is single.
+
+| Separation in mas | Recovered at 187 ppm | 500 ppm | 1,000 ppm | 3,000 ppm | 10,000 ppm |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 150 | 0 | 0 | 0 | 0 | 12 |
+| 225 | 0 | 0 | 0 | 10 | 24 |
+| 300 | 0 | 0 | 0 | 24 | 24 |
+| 375 | 0 | 0 | 7 | 24 | 24 |
+| 450 | 0 | 1 | 11 | 24 | 24 |
+| 525 | 0 | 1 | 14 | 24 | 24 |
+
+Each [cell](measurements/scan_recovery.csv) tests 24 on-grid locations in the same data. The linear injection includes the response of the primary subtraction while holding centering, normalization, kernel, noise weights and rotation threshold fixed. At 3,000 ppm the search recovered all 96 trials from 300 to 525 mas. At 187 ppm it recovered none of 144. These tests describe a constant relative position and Gaia G flux ratio. The TESS depth of 187 ppm sets an approximate minimum flux ratio for a total eclipse in TESS only. Different colors, source motion, off-grid locations and centroid shifts can change recovery.
+
+#### Wider feature and independent images
+
+The [official Gaia residual image](https://gea.esac.esa.int/archive/documentation/GDR4/Gaia_archive/chap_datamodel/sec_dm_source_environment/ssec_dm_residual_image.html) is nonzero. Its [118-pixel mask](measurements/scan_official.csv) averages 329 mas west and 806 mas north of the star, 0.871″ away. Its brightest pixel lies 0.939″ away. The reflected area contains a brighter peak. The map reuses Gaia exposures and its pixels are correlated. A mask identifies a region of residual light and does not establish a source.
+
+The [exploratory wider search](analysis/outer_gaia.py) uses 13 × 15 patches with missing pixels excluded and at least six groups per fitted column. Only six and five visits in the two sets contain the mask center in an original window. The [rotation tails](measurements/scan_outer.csv) are 0.182 and 0.269 for the center, 0.184 and 0.155 for the peak. The opposite peak has only one and zero visits, so its tails are omitted. These post hoc tests have little coverage.
+
+The [ground image checks](analysis/scan_ground.py) cover all angles at these radii. The speckle headers do not supply a verified sky rotation. These are **radial comparisons only**.
+
+* In the [WIYN and Gemini North images](measurements/scan_speckle.csv), both WIYN peaks fall below the corresponding nominal limits. In the Gemini 832 nm annulus from 0.90″ to 0.95″, the largest pixel is 877 ppm of the central peak against a nominal contrast of 870 ppm. Its reflected pixel is 582 ppm. A brightest pixel chosen over an annulus is not a calibrated companion flux.
+* In the [Palomar Brγ image](measurements/scan_palomar.csv), subtracting a median radial profile and filtering with the central star produces two distinct local peaks above five robust scatter units in overlapping annuli. Both lie close to detector axes at offsets (35, −1) and (2, 35) pixels. Correlated diffraction structure can produce such peaks. The images do not establish a shared sky position or an eclipsing source.
+
+#### Reproduction and next test
+
+In [analysis](analysis/), use the pinned requirements plus `pyarrow==21.0.0`, then run `sh cycle5.sh`. Run `python inventory.py` separately to update live counts. The driver fetches [ESA Gaia DPAC row groups](analysis/scan_groups.tsv) and [ExoFOP images and curves](analysis/scan_sources.tsv) with additional entries in sources.tsv and followup.tsv. Start with an empty raw directory to recheck Gaia download hashes. Some legacy FITS headers produce padding warnings. [Verification](analysis/cycle5_verify.py) checks coordinate signs, group exclusion, injected response and all seven summaries. Independent downloads reproduced the results.
+
+Next, test whether the Gemini red peak has the shape of a star and a counterpart in the simultaneous 562 nm reconstruction (ExoFOP file 79278, sensitivity table 79273). Establish the relative camera registration before comparing locations. If registration is unavailable, limit the inference to shape and radial sensitivity. A separate moving-background search in Gaia could test stars that shifted relative to HIP 8152 over the observation baseline.
