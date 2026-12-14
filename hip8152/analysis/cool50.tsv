@@ -1,0 +1,12 @@
+file	url	canonical_sha256	id	sp_type	snr	rvz_radvel	object	arcsec
+GJ667Cfer50.fits	https://dataportal.eso.org/dataPortal/file/ADP.2016-09-23T06:51:15.316	be9ed6b31577f3fc877ee946d50e8f88cfb5e3126fc67664d04bb2df8118b5df	GJ 667 C	M1.5V	248.2	6.368	Gl667	73.0365865
+GJ514fer50.fits	https://dataportal.eso.org/dataPortal/file/ADP.2016-09-23T09:05:28.552	dcb14a6ec033f05cf078a013f6d4aad894877dfcbd26e5709037f3277d85aced	GJ 514	M1.0V	114.7	14.47	GJ514	69.1270471
+GJ686fer50.fits	https://dataportal.eso.org/dataPortal/file/ADP.2016-09-23T09:05:28.076	a2ae1fa78f4ad076e0e69c4b419d7850db83ba4063fee324ca4c7f90751bdeed	GJ 686	M1.5V	102.8	-9.61	GJ686	59.8913114
+GJ887fer50.fits	https://dataportal.eso.org/dataPortal/file/ADP.2016-09-23T06:51:12.756	a69af1e217da963ba95d92b1e3df032b09ecc4a3988023bf0bbb2cb2b612277e	GJ 887	M2V	101.2	8.82	HD_217897	6.11985208
+GJ229fer50.fits	https://dataportal.eso.org/dataPortal/file/ADP.2016-09-22T12:25:21.116	9e0591c2ccf8de54e8d68f4d1ebe76887d29647d67c4903b6122f5c760d09555	GJ 229	M1V	89.1	4.63	GJ229	53.5832183
+GJ154fer50.fits	https://dataportal.eso.org/dataPortal/file/ADP.2016-09-27T09:50:45.853	568dc038a3d37b943703f1205f08b964ed4d12db7c23f683d0e6e6d44d78aaf0	GJ 154	M1V	77	35.7	J03463+262	21.4664363
+GJ701fer50.fits	https://dataportal.eso.org/dataPortal/file/ADP.2016-09-20T11:06:51.134	ea3d2553b91583a4561449954411967ad791d85aafe054c149ac526252cdc46b	GJ 701	M0V	75.1	32.688	HD-165222	69.2319522
+GJ526fer50.fits	https://dataportal.eso.org/dataPortal/file/ADP.2016-09-27T11:56:48.362	bee537cae994ad153b9b0fc04485d4a75afa05d40deaa2b745c7f624e8487993	GJ 526	M2V	69.2	15.74	P1J13457+148_HD119850	51.1868842
+GJ1fer50.fits	https://dataportal.eso.org/dataPortal/file/ADP.2016-09-20T11:06:51.628	f43f31d553a4e4cf07e4e6c118ce1adba188d165b4d983885e9399c6e5580e6f	GJ 1	M2V	68.8	25.534	HD-225213	57.4379527
+GJ846fer50.fits	https://dataportal.eso.org/dataPortal/file/ADP.2016-09-27T09:50:43.700	0b4090ccbf9fddca9d1af0ed844cbf7700930fd76e680182adc13fab3d28ef80	GJ 846	M0.5V	68.8	18.25	P2J22021+014	29.1667134
+GJ536fer50.fits	https://dataportal.eso.org/dataPortal/file/ADP.2016-09-27T09:50:43.384	b2077d0457703b1f0960445578b5f4610ef234e0ffa0815d6684bc817c0b089f	GJ 536	M0V	67.7	-25.9	P3J14010-026	6.45506976
