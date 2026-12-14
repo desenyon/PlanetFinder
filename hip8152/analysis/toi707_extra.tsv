@@ -1,0 +1,11 @@
+file	sha256	url
+t707allwise_p3as_mep	c5b511717d6c84107eba977da1ea4ca1ee5d7708e1ed3bb540231c4e3298f6ba	https://irsa.ipac.caltech.edu/TAP/sync?request=doQuery&lang=ADQL&format=csv&query=select+top+3000+%2A+from+allwise_p3as_mep+where+1%3Dcontains%28point%28%27ICRS%27%2Cra%2Cdec%29%2Ccircle%28%27ICRS%27%2C98.72958%2C-67.537275%2C0.0018%29%29
+t707neo.tbl	c7fb8c0ad30b25b2ee1ad3782233afc606e853488bf1122f30c14d130ca46d47	https://irsa.ipac.caltech.edu/cgi-bin/Gator/nph-query?catalog=neowiser_p1bs_psd&spatial=Cone&objstr=98.72958+-67.537275&radius=6&radunits=arcsec&outfmt=1&selcols=ra%2Cdec%2Cmjd%2Cw1mpro%2Cw1sigmpro%2Cw2mpro%2Cw2sigmpro%2Cqual_frame%2Cqi_fact%2Ccc_flags%2Cph_qual
+x31329.fits	0d571814ab38b96e567b8bba4bda0717b0efb6757f73d36725030e27093d6bd5	https://exofop.ipac.caltech.edu/tess/get_file.php?id=31329
+x31654.pdf	d30aa16dff1fc95d130f1461c38c1e1fb36ba291839211d4978fed0f5ba64b34	https://exofop.ipac.caltech.edu/tess/get_file.php?id=31654
+x1040997.fits	ac9c3c93e3567216696249c6bc1b5325950d7f88452eff43e5ba5087940c729a	https://exofop.ipac.caltech.edu/tess/get_file.php?id=1040997
+x1040996.fits	73134b4d5adfa4221932f7f18822a792e828d351f7a0127564eb74bf923162e1	https://exofop.ipac.caltech.edu/tess/get_file.php?id=1040996
+x1040966.fits	b80fe518756316a336a4ee8bc3e8a5b4a43c7b28da3a25f1df403523f694e357	https://exofop.ipac.caltech.edu/tess/get_file.php?id=1040966
+x1040967.fits	5c5a10f67d5aa2a3168b1ecf7d12cd1e2e08c7ab6847d7475855af3bfaa60c73	https://exofop.ipac.caltech.edu/tess/get_file.php?id=1040967
+x953721.pdf	5ce1e3704c6adafa9552b4664370e3126955bcbb645557e9fe84c4d7d07329f7	https://exofop.ipac.caltech.edu/tess/get_file.php?id=953721
+x953709.pdf	858e865e18adddf3002c11276bc842a9af7e42234b82f5ca6657a31255700ac9	https://exofop.ipac.caltech.edu/tess/get_file.php?id=953709

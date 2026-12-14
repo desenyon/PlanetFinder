@@ -14,9 +14,9 @@
 
 The [independent CHEOPS search](hip8152/CHEOPS.md) checked 873 public light curves and measured 76 distinct predictions across two releases. The strongest initial result, at WASP-3, did not repeat in three additional visits. The [TOI-669 visit](hip8152/measurements/geneva36_toi669.csv) missed the predicted transit of c.
 
-The [28.988-day signal at TOI-707](hip8152/TOI707.md) repeats across 27 usable TESS events at **248 ± 31 ppm**. The images allow an eclipse on a nearby star. The independent velocity measurements are inconclusive.
+The [28.988-day signal at TOI-707](hip8152/TOI707.md) repeats across 27 usable TESS events at **248 ± 31 ppm**. The images allow an eclipse on a nearby star. [Eight independent infrared events](hip8152/TOI707.md#do-other-telescopes-see-the-dip) lack the precision to establish the dip.
 
-[Evidence and limitations](hip8152/TOI669.md) · [Reproduce cycles 20–39](hip8152/PLAN.md#reproduce-the-surveys) · [Search log](hip8152/GOALS.md)
+[Evidence and limitations](hip8152/TOI669.md) · [Reproduce cycles 20–40](hip8152/PLAN.md#reproduce-the-surveys) · [Search log](hip8152/GOALS.md)
 
 ## [A possible third planet at HIP 8152](hip8152/)
 

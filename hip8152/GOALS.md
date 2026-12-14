@@ -1018,3 +1018,13 @@ The refreshed HIP 8152 inventory matched all 19 saved entries. The TOI-669 archi
 ## Cycle 40 · Independent observations of TOI-707 and possible blends
 
 The initial Gaia crossmatch shows a changed identifier and no central candidate transit. Verify using position, proper motion, detector times and a timing margin. Count usable epochs by source and measure the nearest coverage. At the fixed ephemerides fit the independent Gaia velocities with offsets, b and TOI-707.02, and test signed 1 m/s injections. Check WISE and NEOWISE at the same times with per-season baselines, actual exposure uncertainties and injections. Check LCO by footprint and request. Compare the measured SOAR contrast curve and nearby TESS-band flux ratios with the eclipse needed to reproduce 248 ppm. A resolved eclipse would demote the candidate. Missed windows, weak velocity limits and insufficient imaging contrast cannot favor a planet.
+
+### Cycle 40 results · 14 December 2026
+
+[Independent measurements](TOI707.md#do-other-telescopes-see-the-dip) include 38 Gaia velocities with a 199 m/s amplitude error and eight NEOWISE events with at least 7,330 ppm depth uncertainty. Gaia and LCO missed the 28.988-day transit. SOAR's curve does not reach the contrast needed to exclude a faint eclipse. The southeast Gaia neighbor would need to lose roughly 80% of its own light in the fitted pixel model.
+
+## Cycle 41 · Test a deep eclipse and use the two independent CHIRON nights
+
+Keep all periods, epochs, masks and event selection fixed. Use the 27 candidate windows to test odd and even depths, a circular secondary eclipse half an orbit later and the shape of a diluted eclipse. Compare a small occultor on the published star with a dark companion, an equal-brightness binary and an unrestricted dilution case. Include finite ingress, phase and time sampling. At the two nearest Gaia stars require the measured TESS flux share, then stress that assumption. Check injection recovery, control planet b, aperture choice and sensitivity to removing individual events. A fit to the discovery time series cannot give a population false positive probability.
+
+Independently extract the change in velocity between the CHIRON nights. Use order splits, within-night pairs, telluric lines and shifted spectra to estimate reliability. With only two nights, report the expected projection of each of the three clocks and what size signal could have been seen. Do not infer an independent orbit. Refresh the priority inventories and look for unused data on the most promising systems.

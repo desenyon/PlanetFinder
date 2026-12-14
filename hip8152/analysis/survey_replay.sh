@@ -25,8 +25,9 @@ case "${1:-survey}" in
     velocities) stages="37" ;;
     eso) stages="38" ;;
     toi707) stages="39" ;;
-    all) stages="20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39" ;;
-    *) printf 'Usage: sh survey_replay.sh [survey|followup|binary|spectra|legacy|cheops|geneva|velocities|eso|toi707|all]\n' >&2; exit 2 ;;
+    field707) stages="40" ;;
+    all) stages="20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40" ;;
+    *) printf 'Usage: sh survey_replay.sh [survey|followup|binary|spectra|legacy|cheops|geneva|velocities|eso|toi707|field707|all]\n' >&2; exit 2 ;;
 esac
 for stage in $stages; do
     printf '\nRunning cycle %s\n' "$stage"
