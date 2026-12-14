@@ -78,6 +78,16 @@ def queries():
         ),
     )
     yield (
+        "SkyPatrol",
+        "https://asassn-v3.ifa.hawaii.edu/v3/stars/cone",
+        dict(ra=26.2093, dec=-18.4014, r=60),
+    )
+    yield (
+        "ExoFOP",
+        "https://exofop.ipac.caltech.edu/tess/target.php",
+        dict(id=164767175, json=""),
+    )
+    yield (
         "TESS",
         "https://mast.stsci.edu/tesscut/api/v0.1/sector",
         dict(ra=26.2093, dec=-18.4014),
@@ -125,6 +135,21 @@ def unpack(key, data):
         mid = (d.bjd_start + d.bjd_end) / 2 - 2457000
         match = abs(phase(mid, p, e)) <= (d.bjd_end - d.bjd_start) * 12 + h / 2
         return [f"{v:.6f}" for v in d.bjd_start], f"{match.sum()} overlap"
+    if key == "SkyPatrol":
+        result = json.loads(data)
+        if result["truncated"]:
+            raise ValueError("incomplete cone search")
+        # Keep the release and visit counts in the digest for each nearby source.
+        ids = [
+            f"{result['serve_id']}:{r['star_id']}:{r['n_epochs_g']}:{r['n_epochs_V']}"
+            for r in result["rows"]
+        ]
+        return ids, "V3 sources, release and counts"
+    if key == "ExoFOP":
+        result = json.loads(data)
+        if str(result["basic_info"]["tic_id"]) != "164767175":
+            raise ValueError("TIC mismatch")
+        return [str(r["fid"]) for r in result["files"]], "file IDs"
     if key == "TESS":
         return [r["sector"] for r in json.loads(data)["results"]], "sectors"
     if key == "Zenodo":

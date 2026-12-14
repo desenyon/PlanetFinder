@@ -1,7 +1,9 @@
-import pandas as pd, numpy as np
 from io import StringIO
-from scipy.optimize import minimize
 from pathlib import Path
+
+import numpy as np
+import pandas as pd
+from scipy.optimize import minimize
 
 
 def table():
@@ -34,7 +36,10 @@ def fit(data, trend=0, activity=False, free=False, output=True, covariate=None):
     cols = [*np.eye(len(instr))[inst].T]
     cols.extend([((t - t.mean()) / 365.25) ** k for k in range(1, trend + 1)])
     if covariate is not None:
-        cols.append(np.asarray(covariate, dtype=float))
+        controls = np.asarray(covariate, dtype=float)
+        if controls.ndim not in (1, 2) or len(controls) != len(data):
+            raise ValueError("Expected a vector or matrix with one row per exposure")
+        cols.extend(controls.reshape(len(data), -1).T)
     if activity:
         cols.append((data.SHK.values - np.nanmean(data.SHK.values)) * 100)
     cols.extend(-np.sin(phase).T)
@@ -58,6 +63,8 @@ def fit(data, trend=0, activity=False, free=False, output=True, covariate=None):
         method="L-BFGS-B",
         bounds=[(-6, 4)] * len(instr),
     )
+    if not res.success:
+        raise RuntimeError(res.message)
     b, se, r, w = likelihood(res.x, True)
     if output:
         print(

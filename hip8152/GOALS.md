@@ -78,3 +78,54 @@ After cycle 1, run `python atmosphere.py` and `python cycle_verify.py` from the 
 The public [ASAS-SN Sky Patrol V3 catalog](https://asassn-v3.ifa.hawaii.edu/v3/stars/gaia/dr3/5140454049422547200) maps the Gaia ID uniquely to star 95588740. The 6,330 records in release 85548276addd484b include g and V photometry. Treat earlier ASAS-SN reductions as potentially overlapping. Use the V3 barycentric exposure midpoints, the website default quality exclusion (1559), positive finite detected flux with positive errors, and a separate strict cut (8063). Fit d, b and c separately at the existing ephemerides with the same trapezoid used for Gaia. Mask other transits with a 15-minute margin. Use camera and band baselines, inverse-variance weights and night-cluster errors. Compare g and V separately and check the recovery of a 187 ppm injection. A survey that cannot detect the expected dip cannot rule it out.
 
 For ESPRESSO use fixed stellar rest wavelengths with a constant +41.45 km/s shift. Use 1.6 Å and 0.6 Å Hα cores and the two sodium D cores of width 0.5 Å, relative to nearby continuum bands. Use the wider Hα index and sodium together with Keck calcium as primary activity controls. Test fixed-period sine and cosine terms in each indicator with and without an ESPRESSO BERV term. Report the strongest correlations of the candidate waveform with sampled alternatives and repeat the joint velocity fits allowing for other harmonics.
+
+### Outcome · 14 December 2026
+
+The candidate survives the tests of a specific older false positive and of activity at the transit period. **There is still no independent transit detection.** The [test plan](https://github.com/desenyon/PlanetFinder/commit/b57c254) preceded the fits. All times and durations were held fixed.
+
+#### Independent observations
+
+[ASAS-SN Sky Patrol V3](https://asassn-v3.ifa.hawaii.edu/v3/r/db0f41e10a70de2f/stars/95588740/lc?format=csv) provided 5,243 g and 1,087 V measurements. The default quality cut left 3,357 detections. Of 74 in the nominal d windows, 71 remained after masking the other transits. These sampled 29 different events. The average depth is consistent with both zero and 187 ppm.
+
+| Test | Distinct events | Depth ± night-cluster error (ppm) |
+| --- | ---: | ---: |
+| d, both bands | 29 | −902 ± 3,563 |
+| d, both bands, strict flags | 26 | −714 ± 3,919 |
+| d, g only | 24 | −1,347 ± 2,099 |
+| b, both bands | 20 | 897 ± 2,613 |
+| c, both bands | 8 | −2,592 ± 6,703 |
+
+A negative depth means a fitted brightening. Shifting the d prediction to 473 control phases gives 3,317 ppm scatter. Adding a synthetic 187 ppm dip changes the fitted depth by 187 ppm as expected for the linear estimator. Neither known planet is clearly detected. Multiple exposures from one night can share errors. The [full results](measurements/patrol_flux.csv) omit cluster errors for subsets sampling fewer than three events. Long-term systematics and timing uncertainty, especially before TESS, can further limit sensitivity.
+
+The [archive refresh](measurements/inventory.csv) found no change in the successful prior queries. Geneva CHEOPS timed out again. ESA lists the same five visits. The ExoFOP inventory now tracks 59 files. The ASAS-SN monitor records source IDs, release and epoch counts. We did not add older ASAS-SN reductions to V3. The earlier ASAS-3 survey used a different instrument. MAST's broad footprint query and CADC timed out. OpenAlex rate limited the literature query. None of these failures establishes absence.
+
+#### Stellar activity and velocities
+
+We measured Hα and sodium D using the [common calibrated pixels](analysis/stellar.py) of all 26 ESPRESSO spectra. The activity comparison includes the 93 available Keck calcium indices, VLT line widths and bisectors and out-of-transit ASAS-SN brightness. The [clock tests](measurements/stellar_clocks.csv) fit sine and cosine terms at each of the three periods and their halves. They count how often 50,000 random sign flips of whole nights under the null produce at least the observed projected power. The tests assume independent nights and symmetric residuals.
+
+No indicator has a strong response at 5.839 days. The smallest single-clock tail there is 0.31. **Sodium has a possible 2.920-day signal.** Its tail is 0.011 individually, 0.043 allowing for six clocks in that index and 0.081 for six clocks after including BERV. These values do not account for trying multiple indicators. Earth's atmosphere, sky emission and stellar activity could all affect this index.
+
+| Keck plus VLT, 119 visits with complete indicators | ESO pipeline K (m/s) | Template K (m/s) |
+| --- | ---: | ---: |
+| No activity terms | 0.855 ± 0.322 | 1.193 ± 0.356 |
+| Calcium, Hα and sodium | 0.914 ± 0.326 | 1.229 ± 0.361 |
+| Also account for BERV | 0.874 ± 0.354 | 1.034 ± 0.378 |
+| Also allow a free sinusoid at half the candidate period | 0.746 ± 0.374 | 0.854 ± 0.392 |
+
+The [velocity fits](measurements/velocity_controls.csv) use separate offsets and jitter by instrument. Retaining the missing calcium visit with a mean index gives 0.805 ± 0.354 and 0.958 ± 0.379 m/s with activity and BERV. Indicator errors and model choice are outside these formal errors. Both velocity columns share exposures.
+
+#### Could a different signal explain the dips?
+
+The [Cacciapuoti et al. DAVE report](https://exofop.ipac.caltech.edu/tess/get_file.php?id=268620) labels a 6.191320-day signal in TESS sector 3 a false positive. At the reported 0.12-day duration, **no choice of epoch can overlap more than 3 of the 20 nominal windows** for d. The test lets even partial overlap count and holds both periods fixed. Excluding all of sector 3 leaves 17 windows at 186 ± 30 ppm. Excluding sectors 3 and 30 leaves 14 at 199 ± 32 ppm. The [sector tests](measurements/epoch_overlap.csv) use the original TESS data and retrospectively selected timing.
+
+The [sampling analysis](measurements/velocity_aliases.csv) measures the maximum correlation with a sinusoid of any phase at each alternative frequency after subtracting instrument means. The 6.191320-day correlation falls from 0.75 for ESPRESSO alone to 0.10 for both instruments together. The two annual aliases still reach 0.52–0.53 jointly. Their equal-duration windows can overlap at most 8 or 9 of the 20 nominal transit windows. This geometry does not rule out a velocity artifact coinciding with an unrelated transit-like signal.
+
+#### Reproduction and credits
+
+Run `sh cycle1.sh` then `sh cycle3.sh` in the [analysis directory](analysis/) with the pinned environment. Cycle 3 downloads the five TESS light curves and the release-specific ASAS-SN CSV, checks hashes, and compares five compact tables. The DAVE period and duration are transcribed from pages 4 and 2 of ExoFOP file 268620. Run `python inventory.py` separately for live searches.
+
+ASAS-SN Sky Patrol V3 release 85548276addd484b, serve ID db0f41e10a70de2f. Data credits include Shappee et al. (Sky Patrol V3, in preparation), [Kochanek et al. 2017](https://doi.org/10.1088/1538-3873/aa80d9) and [Shappee et al. 2014](https://doi.org/10.1088/0004-637X/788/1/48).
+
+## Cycle 4 · Unresolved stellar companions
+
+**Test before fitting.** Search ESO and Keck for public comparison spectra and any newly released observations. Test the 26 ESPRESSO spectra for a second stellar line system. Use wavelength intervals outside the sodium and Hα windows, stellar templates spanning different temperatures and injections over a grid of flux ratios and velocity separations. Evaluate a candidate secondary in separate wavelength ranges and compare its motion to the 5.839-day clock. Keep co-moving, very faint and out-of-fiber contaminants explicitly unconstrained where recovery fails. A null secondary search can narrow blend scenarios but cannot establish the planetary interpretation on its own.
