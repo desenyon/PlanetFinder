@@ -18,3 +18,33 @@ Determine whether a planet orbiting HIP 8152 causes the 5.839-day signal. Requir
 **Test before fitting.** Retrieve the full public ESO S1D spectra, verify their identity against the original header hashes, and estimate relative velocities from the common barycentric wavelength grid without using the published velocity values or the transit phase in the extraction. Use 4,200–5,700 Å for the primary fit. Test 4,200–5,000 Å and 5,000–5,700 Å separately. Compare a redder 5,700–6,250 Å region as a diagnostic sensitive to atmospheric contamination. Compare recovered velocities with published values only after extraction.
 
 Use a small injected shift to check the sign and scale. Fit the known b and c clocks and the candidate clock together, with instrument-specific offsets and jitter. Evaluate ESPRESSO alone and in combination with Keck. Test a drift and a free candidate phase. Treat an unstable, low-significance or wavelength-dependent amplitude as inconclusive. A strong detection would require further checks of the host, activity, aliases and reduction choices before a confirmation claim. Do not select a wavelength interval by the significance it produces.
+
+### Outcome · candidate remains unconfirmed
+
+The [planned fit](https://github.com/desenyon/PlanetFinder/commit/b832fb6) yielded **1.130 ± 0.357 m/s** for the candidate in the joint sample. The number of distinct velocities remains 120. All uncertainties below are conditional on the indicated model. The repeated reductions, wavelength cuts and fits cannot be combined as separate detections.
+
+| Wavelength (Å) | ESPRESSO, 26 visits (m/s) | With 94 HIRES visits (m/s) |
+| --- | ---: | ---: |
+| 4,200–5,700, primary | 1.266 ± 0.519 | 1.130 ± 0.357 |
+| 4,200–5,000 | 1.453 ± 0.585 | 1.200 ± 0.378 |
+| 5,000–5,700 | 0.881 ± 0.458 | 0.926 ± 0.335 |
+| 5,700–6,250, diagnostic | −0.099 ± 0.786 | 0.656 ± 0.426 |
+
+- **Calibration.** Each 512-pixel interval fits a scale, slope and Doppler shift relative to the shared mean spectrum. [Injected shifts](measurements/spectral_checks.csv) of ±3 m/s gave a gain of 0.9993 in the primary band. The 0.006 m/s recovery scatter tests the estimator on the same noisy pixels. It does not measure astronomical precision. The template and resampled pixels can introduce correlations.
+- **Controls and phase.** [Joint fits](measurements/spectral_fits.csv) recover b and c at 2.590 ± 0.347 and 2.335 ± 0.348 m/s. Keck alone gives 0.992 ± 0.513 m/s for d. Allowing an arbitrary phase at the predicted period gives a negative-sine coefficient of 1.028 ± 0.376 and cosine coefficient of −0.321 ± 0.362 m/s. The data are consistent with the transit phase but constrain it weakly.
+- **Stability.** Omitting one [night](measurements/spectral_nights.csv) at a time with fixed weights gives 0.910–1.216 m/s. A one-sided sign-flip test of null residuals clustered by integer BTJD gives 0.00186 at the fixed clock. This assumes independent clusters and does not account for multiple reductions. [Correlated noise](measurements/spectral_activity.csv) with exponential decay on 1–40 day scales gives 0.95–1.09 m/s without activity indicators. A quadratic drift reduces the fit to 0.834 ± 0.336 m/s (2.48σ). Omitting the two 2021 ESPRESSO visits gives 0.865 ± 0.331 m/s.
+- **Possible bias.** The [paired primary minus red difference](measurements/spectral_colors.csv) has a 1.36 ± 1.10 m/s coefficient at the candidate phase. That is inconclusive. The primary minus ESO pipeline velocities have a 0.57 ± 0.28 m/s coefficient and correlate with the barycentric velocity correction (r = 0.44). These paired tests use equal weights and night-cluster errors. A shared stellar signal should cancel in a pair. The size of the difference warrants investigation.
+
+### Independent photometry and archive refresh
+
+The Geneva CHEOPS search timed out. ESA's [ESASky](https://sky.esa.int/) TAP service supplied all five public [light curves](analysis/cheops.tsv). Of 2,505 barycentric sample times including flagged points, **zero** fall in a predicted transit of d. The nearest falls 23.87 hours outside the window. The same timing check gives 148 samples in b windows and 113 in c windows. These [counts](measurements/cheops_epochs.csv) test coverage only.
+
+The [inventory](measurements/inventory.csv) records searches by ID digest, with limits and filters in [inventory.py](analysis/inventory.py). Five TESS sectors, 94 selected Keck iodine visits and the same 26 ESPRESSO and two UVES products were recovered. No additional orbit-quality visits emerged from these searches. The two Zenodo reports were already known. DataCite includes related DOI versions. An empty arXiv metadata query cannot rule out mentions inside papers.
+
+### Reproduction
+
+With the [pinned environment](README.md), run `sh cycle1.sh` in `hip8152/analysis` for the spectra and CHEOPS measurements. Allow about 1 GB of downloads and several GB of working memory. The [full spectra](analysis/spectra.sha256) use the URLs of the corresponding .head entries in sources.tsv. Run `python inventory.py` separately for live coverage and literature updates. Compare changes with the checked-in inventory before replacing any summary. Requests can fail or return revised records.
+
+## Cycle 2 · Atmospheric lines
+
+**Test before fitting.** Use public HITRAN water and oxygen transitions in the 15,900–23,900 cm⁻¹ interval. Exclude the union over visits of ±8 km/s around their barycentric positions. Use line strengths ≥10⁻²⁵ for water and ≥10⁻²⁸ for oxygen in HITRAN units, then repeat at ≥10⁻²⁶ for water as a sensitivity check. Keep the earlier extraction, clocks and all four wavelength intervals. Report coverage losses, injection recovery, paired differences, correlations with barycentric velocity and the effect of adding a linear barycentric-velocity term for ESPRESSO. A material change in the primary fit or loss of precision weakens its interpretation. Stability alone cannot establish a planet.
