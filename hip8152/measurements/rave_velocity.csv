@@ -1,0 +1,2 @@
+observation,date,rave_kms,err_kms,rave_dr4,rave_dr5,snr,correlation,zero_applied,btjd,span_s,exposure_s,phase_hr,sigma_min,sun_projection_kms,d_mps,stars,zero_kms,zero_error_kms,mad_kms,gaia2_kms,gaia2_err_kms,raw_difference_kms,adjusted_kms,scale_kms,three_scale_kms,gaia4_visits,gaia4_median_kms,diff4_kms
+20070813_0138m19_102,2007-08-13,41.28,1.61,41.1,41.091,53.73,39.46,-0.81,-2673.7247876,3948,2619.979,-64.541875265,26.914074957,0.0085052408745,0.19696688923,55,0.41,0.25583528616,1.586382,41.3,0.56,-0.02,-0.43,1.7237029018,5.1711087054,20,41.932888031,-0.65288803101

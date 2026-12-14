@@ -12,6 +12,8 @@ The 5.839-day signal from the [second TESS search](ROUND2.md) passes the publish
 
 [Gaia and TESS checks](hip8152/GOALS.md#cycle-15-results--14-december-2026) disfavor the three nearest catalog neighbors as the source. A simultaneous fit at the four stellar positions gives **162 ± 43 ppm at HIP 8152**. It reuses the original TESS events and cannot resolve close companions.
 
+[Gaia reference stars](hip8152/GOALS.md#cycle-16-results--14-december-2026) also showed a small dip at one predicted transit. The grouped Gaia depth of 774 ± 918 ppm is inconclusive. A [2007 RAVE spectrum](hip8152/GOALS.md#cycle-17-results--14-december-2026) revealed no clear second set of lines, with limited sensitivity to faint companions.
+
 [Evidence and reproducible analysis](hip8152/) · [Confirmation plan and precision estimates](hip8152/CONFIRMATION.md)
 
 ## [Two signals near Kepler-1618](KEPLER1618.md)

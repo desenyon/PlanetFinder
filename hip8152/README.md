@@ -2,6 +2,8 @@
 
 **Active follow-up · 14 December 2026.** HIP 8152 d remains a candidate.
 
+**Cycle 17.** A [2007 RAVE spectrum](GOALS.md#cycle-17-results--14-december-2026) agrees with the Gaia velocity to within the survey errors. No second set of lines passed the search test. Simulations with faint companions often went undetected.
+
 **Cycle 16.** The [Gaia comparison-star test](GOALS.md#cycle-16-results--14-december-2026) found a similar dimming among other stars at the predicted transit center. Correcting with those stars failed validation. The grouped Gaia depth remains inconclusive at 774 ± 918 ppm.
 
 **Cycle 15.** [Gaia and TESS checks of the three nearest catalog neighbors](GOALS.md#cycle-15-results--14-december-2026) disfavor all three as sources of the observed dimming. Fitting the four positions together gives 162 ± 43 ppm at HIP 8152 using sector-based uncertainty. A closer unresolved source could still mimic this result.

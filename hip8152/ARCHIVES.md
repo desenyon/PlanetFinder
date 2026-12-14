@@ -23,6 +23,8 @@ The [SPHEREx follow-up](GOALS.md#cycle-9-results--14-december-2026) found two us
 
 [Hipparcos and Tycho](GOALS.md#cycle-13-results--14-december-2026) add sparse measurements with depth uncertainties of at least 19,035 ppm. The three GALEX visits all missed the predicted windows.
 
+The [Gaia field comparison](GOALS.md#cycle-16-results--14-december-2026) groups 66 records into 63 separate crossings, of which 62 survive the b/c mask. It gives 774 ± 918 ppm. The table above preserves the earlier analysis for comparison.
+
 ## Spectroscopy
 
 | Test | Distinct observations in fit | Fixed-phase semi-amplitude (m/s) |
@@ -38,6 +40,8 @@ All fits use the three transit clocks, per-instrument offsets and jitter. The 52
 Two VLT/UVES spectra from program 115.27VJ.001 sample almost the same velocity of the candidate. At the nominal amplitude its predicted change was only −0.069 m/s. Matching 47 wavelength intervals after barycentric correction gave a median shift of −39.5 m/s with 20.1 m/s robust scatter across intervals. The blue and red medians differ by about 21 m/s. The [injected 100 m/s shift](measurements/uves.csv) tests the numerical estimator only. This pair cannot test a sub-metre-per-second orbit. Two raw FEROS frames from 114.27SJ.001 have matching commanded coordinates and target name BD−19 302. [Cycle 14](GOALS.md#cycle-14-results--14-december-2026) recovered the two spectra and their simultaneous lamp measurements. The velocity difference has a formal error of 24.3 m/s. They remain excluded from the joint fits.
 
 Public queries for Keck KPF, NEID, ZTF, HST and NASA's SuperWASP and KELT time series returned no matching entries under the saved filters. Archive coverage varies. See the [query manifest](analysis/followup.tsv) for search limits.
+
+[RAVE DR6](GOALS.md#cycle-17-results--14-december-2026) adds one independent 2007 measurement. The earlier catalog releases report that same observation. It cannot constrain the planet amplitude with a free instrumental offset.
 
 Seven CHIRON spectra from three nights were matched order by order to the first UVES spectrum after barycentric correction and approximate smoothing to the CHIRON resolution. Median scatter among the 19 orders ranged from 66 to 261 m/s by night. For two TRES observations the medians of the reported velocity estimates differed by 19 m/s in absolute value. The predicted candidate-only changes for both instruments were below 1 m/s. These [additional spectra](measurements/line_test.csv) provide no precise mass constraint. The TRES report values are diagnostics from the same spectra. They are not independent exposures.
 
