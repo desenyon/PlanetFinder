@@ -1032,3 +1032,11 @@ Independently extract the change in velocity between the CHIRON nights. Use orde
 ### Cycle 41 extension · Sector 37
 
 The sector 37 QLP light curve ends before the predicted event, but the full-frame cutout extends beyond it. Fifteen quality-zero midpoints fall in the candidate window. The stellar center lies about 2.5 pixels beyond the first science column. The edge columns contain some flux near its predicted row. Test whether these exposures have useful power. Use the closest calibrated pixel response, a local sky level and gradient, and repeat with a narrower group of pixels. Fit the fixed template integrated over ten minutes, compare both signs of a 185 ppm injection, and compute a best-case photon limit. A nominal flux deficit in an uncalibrated wing cannot establish an independent transit.
+
+### Cycle 41 results · 14 December 2026
+
+All 19 HIP 8152 inventory entries still match. The TOI-669 TESS, ESO, HIRES, KPF, NEID, CHEOPS, Gemini and ExoFOP checks supplied no new series. Zenodo returned errors for two searches and the MAST cross-mission query timed out. [The shape test](TOI707.md#does-the-shape-distinguish-a-planet-from-a-deep-eclipse) weakens some binary models, while a compact source behind a larger star fits the data. The unselected sector 37 exposures and independent CHIRON spectra lack the required precision. Keep TOI-707 as an unresolved signal.
+
+## Cycle 42 · Test the four remaining TOI-669 blends across the red detector
+
+Recheck independent data first. The original HIRES detector has ten orders with archived wavelengths. Six remain outside the previous tests, near 6858, 6992, 7132, 7278, 7588 and 7925 Å. Freeze the previous GJ 887 template predictions at 5 km/s orbital amplitude, 10 or 20 km/s projected rotation, 0 or 2.5 km/s offset. Test both the faintest required and the photometry-fitted light. Decide usable wavelength intervals by coverage, raw traces, reference quality and terrestrial contamination before looking at the signed amplitudes. Use an independent telluric reference if available. Inject the moving lines, keep shared visits together, check season and wavelength sensitivity, and report failures. Reusing Keck visits can constrain an explanation but adds no independent instrument.
