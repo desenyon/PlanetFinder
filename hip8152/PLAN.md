@@ -1,0 +1,29 @@
+# How we choose the next observation
+
+HIP 8152 d is the first target. The goal is a planet established by independent observations. An archive search can recover a previously reported signal without making it a new discovery. We track those claims separately.
+
+## Order of work
+
+1. **Verify the tools and inputs.** Start with the [public inventory](analysis/inventory.py). Compare observation IDs against the last verified snapshot. Keep failed requests visible, check the time standard and target for each product, and count each exposure once. Test the numerical tools against known solutions before measuring the target. Use anonymous public access and keep the downloads local.
+2. **Look for a decisive measurement.** New light curves covering the predicted windows with a resolvable host or precise new velocities take precedence. Test the frozen period, phase and width before trying alternatives. A light curve with zero usable overlap supplies no depth constraint. A spectrum with an unconstrained zero point and no second visit supplies no orbital amplitude.
+3. **Forecast the power of each remaining test.** Use actual sampling and measured noise. Where feasible, evaluate injected signals before interpreting target values. Compare against matched nulls, known planets and competing orbits. High-resolution imaging and spectroscopy can rule out specific blends but cannot substitute for observing an orbit.
+4. **Prefer independent measurements over further reductions.** When direct coverage stalls, test for gravitational perturbations and match existing photometric predictions to independent velocity archives. Budget the number of hypotheses before looking for a large velocity peak. Test promising signals in a separate instrument or reserved epochs, audit their host and novelty, then revisit the list.
+5. **Publish a checkpoint.** Save the input references, test definitions, negative results and small derived tables. Verify a replay and GitHub main before moving to the best remaining lead.
+
+## Decision table at the start of cycle 20
+
+The [planning estimates](CONFIRMATION.md) use five times the nominal error as a sensitivity benchmark. A large formal signal alone cannot establish a planet.
+
+| Measurement | Expected signal and attainable precision | Decision |
+| --- | --- | --- |
+| Independent transit | 187 ppm needs a combined depth error around 37 ppm. Gaia gives 918 ppm. Five CHEOPS visits and 76 calibrated LCO frames miss d. | Check newly released observations first. Stop fitting a survey when the timing or precision fails. |
+| Independent velocities | The nominal 0.803 m/s needs about 0.16 m/s precision. Current results have about 0.32 m/s error and shift under alternate reductions. | Search for new spectra and published time series. Preserve the instrument split. Do not stack alternate velocity reductions. |
+| Changes in the timing of b and c | Two CHEOPS visits overlap known transits. A perturber should leave a specific pattern after refitting period and epoch. | Run the [cycle 20 experiment](GOALS.md#cycle-20--look-for-a-gravitational-timing-signature) on the true cadence and report its sensitivity even if too weak. |
+| Independent checks across multiple stars | [TESS-Keck Survey XX](https://doi.org/10.26093/cds/vizier.22720032) provides velocity dates and errors independent of a [fixed public transit list](https://github.com/eumemic/exoplanets/tree/e2eee928fd621f75c1621f6b4206d34bb222ae59). | If no new direct measurement is decisive, match the whole survey. Include HIP 8152. Do not promote an already confirmed planet as a discovery. |
+| More blend searches | The [last test](GOALS.md#cycle-19-results--14-december-2026) rejected one specific bright optical twin. Several faint scenarios remain viable. | Prioritize new imaging or a concrete false-positive prediction that can be distinguished at measured precision. |
+
+## Rules for this run, recorded before the fits
+
+**Cycle 20.** Start with the [Hobson et al.](https://arxiv.org/abs/2605.27002) circular solution for b and c. Use their masses (7.39 and 9.00 Earth masses), stellar mass 0.838 solar masses, published transit geometry and the [fixed clocks](analysis/ground.py). Use physical transit profiles on the native cadence. Exclude flagged cadences and overlaps. Test shape and baseline assumptions, propagate correlated errors and remove a separate linear ephemeris from each planet. Compare numerical accuracy with the size of the predicted signal. If the predicted total signal is under one standard error even with optimistic noise, a large fitted coefficient requires an investigation of other causes.
+
+**Cycle 21.** Use every matched TESS-Keck host with at least 20 distinct measured nights and a fixed photometric peak having at least three good events, signal-to-noise ≥6, positive depth, no reported TOI alias, repetition or rotation alias, and no single event supplying more than half of the statistic. Exclude periods within 1% of a listed planet or an ExoFOP period, including factors of two and three in either direction. Check the host identifiers and positions. Fit the circular signal at the published transit phase, allowing instrument offsets, linear drift and both quadratures of known orbital clocks. Resample by night. Require a positive amplitude, one-sided tail under 0.01 after accounting for **all** eligible tests and stability to omitting nights to trigger confirmation work. Use established transiting planets as positive controls. Treat missing catalog entries and unknown stellar activity as possible confounders. A pass would justify a follow-up, not a discovery claim.
