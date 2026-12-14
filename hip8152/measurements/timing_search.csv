@@ -1,0 +1,11 @@
+source,status,records,matches,scope
+clockplanets,ok,776,0,unique planet links and alias mentions
+clockobservations,ok,551,0,unique planet links and alias mentions
+clocketd,ok,80,0,unique planet links and alias mentions
+clockliterature,ok,431,0,unique planet links and alias mentions
+clockspace,ok,654,0,unique planet links and alias mentions
+epw.json,ok,382,0,target matches in 2025-09-09 snapshot
+gem,ok,10,0,other instruments in Gemini footprint
+file26005,ok,200,0,nominal clocks touched by saturated series
+file26006,ok,200,0,nominal clocks touched by saturated series
+file26008,ok,1,0,PEST target flagged saturated by observer
