@@ -2,6 +2,8 @@
 
 **Active follow-up · 14 December 2026.** HIP 8152 d remains a candidate.
 
+**Cycle 10.** [DES imaging](GOALS.md#cycle-10-results--14-december-2026) disfavors a contaminant at the wider 24.3″ TESS offset in all three tested bands. The 4.5″ location was too close to the masked center to test. No individual public DECam exposure was verified in transit.
+
 **Cycle 9.** [SPHEREx](GOALS.md#cycle-9-results--14-december-2026) sampled two predicted transits. Both usable infrared measurements came from one event. Their deviations had opposite signs. [Control scatter](measurements/spherex_sensitivity.csv) exceeded 8,000 ppm. The infrared measurements cannot confirm or exclude the 187 ppm optical dip.
 
 **Cycle 8.** The [two-visit position test](measurements/centroid_test.csv) did not meet the preselected 1% threshold. Recalibrating the [Gaia spectra](measurements/centroid_rvs.csv) recovered simulated shifts to within 0.2% in paired tests. These spectra reuse all 20 Gaia velocity visits. Their measurement uncertainties exceed the expected signal by hundreds of times.

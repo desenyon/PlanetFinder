@@ -397,3 +397,28 @@ Negative values indicate brightening. The [held-out controls](measurements/spher
 ### DES image test before fitting
 
 Use the public DES DR2 tile in g, i and Y. The stack cannot time a transit. Test the two reported offsets (+4″, +2″) and (−4″, −24″) on a 2017.5 reference sky, allowing a 2″ radius for positional error. Count masked regions as unavailable. Fit a local star profile and quadratic background, then sample control locations at the same angular distance. Test simulated point sources at the brightness needed for a total eclipse in TESS, with examples one and two magnitudes fainter in the DES band. Require a five robust-scatter peak and two-band agreement for a potential source. Report both conditional detection and unmasked coverage. Coadds may overlap other public images, and the color examples cannot rule out every blend.
+
+### Cycle 10 results · 14 December 2026
+
+Two passes through the existing 19 monitored queries covered all entries with no identifier changes. Some requests failed during each pass. The wider [CADC query](analysis/survey_coverage.py) excluded TESS to avoid truncation. Its counts agree with an independent grouped query. [Coverage](measurements/survey_coverage.csv) includes two NEOSSat times, one CFHT time, five Gemini times and 15 SDSS time intervals, all outside nominal windows. VLASS radio coverage cannot serve as an optical transit. A lower and upper time pair is an archive label, with no guarantee of on-chip coverage.
+
+DECam returned 578 planes at 74 distinct time pairs, only one pair in a nominal window. Eight records share the exposure prefix `c4d_141130_050051` under DES program 2012B-0001. CADC gives the same start and end at MJD 56991.2078256, about 56 minutes after predicted center. Its [data link](https://ws.cadc-ccda.hia-iha.nrc-cnrc.gc.ca/caom2ops/datalink?ID=ivo%3A%2F%2Fcadc.nrc.ca%2FNOAO%3Fc4d_141130_050051_ooi_Y_v1%2Fc4d_141130_050051_ooi_Y_v1) refers to a legacy endpoint that failed. NOIRLab returned no records by exact processed filename or a four-minute time search. Header requests and wider searches timed out. The actual midpoint, footprint on active pixels and saturation in this individual exposure remain unverified. No photometry was assigned to it.
+
+[Euclid](https://eas.esac.esa.int/) ObsCore, DR1 calibrated-frame centers within one degree and the wide catalog within 0.05° returned no matches. [HEASARC](https://heasarc.gsfc.nasa.gov/) returned two nearby GALEX planning records with zero reported visits and exposure. The Swift and XMM pointing and UV catalog queries returned no matches in the specified cones. The queries cover only the named collections and filters.
+
+**DES DR2.** We retrieved the [DES0145−1832 tile](https://desdr-server.ncsa.illinois.edu/despublic/dr2_tiles/DES0145-1832/) and catalog. All pixels within 1″ of the star were masked in g, i and Y. A 17 × 17 pixel fit used the local star near (−48″, −47″) and excluded any masked or zero-weight pixels by rejecting the entire stamp. A quadratic local background and stars injected with random subpixel shifts test the response. The template's aperture magnitudes were 0.07–0.18 mag fainter than the catalog AUTO magnitudes.
+
+| TESS offset | Complete stamps in each band | Maximum in g, i, Y in robust scatter units |
+| --- | ---: | --- |
+| +4″, +2″ | 0 of 184 | Unavailable |
+| −4″, −24″ | 179 of 179 | 2.40, 1.58, 1.93 |
+
+No catalog object falls within 2″ of either position. At the wider offset the [recovery test](measurements/des_recovery.csv) found all 1,000 simulated stars per band per magnitude for 18.78, 19.78 and 20.78 mag. None of the real peaks exceeded five times the control scatter. This disfavors a persistent point source at the wider offset under the tested colors and equal aperture throughput. The simulations use the measured PSF and fixed backgrounds, reuse grid points and omit extra photon noise. They cannot exclude arbitrary colors, large proper motion or closer companions. Legacy Surveys may use the same DECam exposures.
+
+**Replay.** Run `sh cycle10.sh` in [analysis](analysis/) for the coverage and image checks. Pass `--refresh` to repeat TAP queries even if cached. The four DES inputs are checksum verified. [Regression tests](analysis/cycle10_verify.py) check the date grouping, masks, background subtraction, injected response and both tables.
+
+## Cycle 11 · Same-night Keck reference stars
+
+**Question.** Does a shift common to other stars observed on the same HIRES nights explain the signal, and do these stars support correcting such shifts? Use the full [TESS–Keck Survey velocity table](https://doi.org/10.26093/cds/vizier.22720032). Exclude HIP 8152 from every calibration. Use one median per star per UTC night, at least 20 nights per reference star, subtract its median on other nights and limit its robust scatter to 10 m/s. Use nights with at least five distinct comparisons. Split the stars into two deterministic groups and test whether their independent estimates correlate across nights. Compare with 10,000 shuffled night assignments. Require a positive association with one-sided permutation fraction below 0.01 and reduced scatter for held-out stars before recommending any correction.
+
+Compare original and corrected velocities on identical nights, keeping the three orbital clocks fixed. Examine the estimated reference signal itself at those clocks. Include a stricter scatter selection, bootstrap reference stars, and show the combined result with the existing ESPRESSO observations. No additional velocity of HIP 8152 is implied. Do not select any correction based on an improved candidate amplitude.
