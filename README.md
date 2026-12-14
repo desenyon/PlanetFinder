@@ -12,7 +12,9 @@
 - **Moving stellar lines.** [New extractions from 60 Keck nights](hip8152/TOI669.md#can-an-eclipsing-star-move-the-measured-spectrum) disfavor two slowly rotating blends. Faster rotation still permits a faint eclipsing star in the same aperture.
 - **Separate observations.** [Gaia’s 27 spectra](hip8152/TOI669.md#do-gaias-individual-spectra-settle-the-orbit) give an uncertainty of about 274 m/s at the predicted phase. ASAS-SN, FEROS and [22 additional spectra](hip8152/TOI669.md#what-did-the-other-spectrographs-see) cannot establish this orbit independently. [NEOWISE sampled two events](hip8152/TOI669.md#independent-infrared-observations) with depth errors above 11,000 ppm.
 
-[Evidence and limitations](hip8152/TOI669.md) · [Reproduce cycles 20–31](hip8152/PLAN.md#reproduce-the-surveys) · [Search log](hip8152/GOALS.md)
+The [independent CHEOPS search](hip8152/CHEOPS.md) tested 36 more predictions in 294 visits. The largest positive result was 2.22 standard errors before accounting for the search.
+
+[Evidence and limitations](hip8152/TOI669.md) · [Reproduce cycles 20–35](hip8152/PLAN.md#reproduce-the-surveys) · [Search log](hip8152/GOALS.md)
 
 ## [A possible third planet at HIP 8152](hip8152/)
 

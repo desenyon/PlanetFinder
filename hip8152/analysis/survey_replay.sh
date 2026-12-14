@@ -20,8 +20,9 @@ case "${1:-survey}" in
     binary) stages="32" ;;
     spectra) stages="33" ;;
     legacy) stages="34" ;;
-    all) stages="20 21 22 23 24 25 26 27 28 29 30 31 32 33 34" ;;
-    *) printf 'Usage: sh survey_replay.sh [survey|followup|binary|spectra|legacy|all]\n' >&2; exit 2 ;;
+    cheops) stages="35" ;;
+    all) stages="20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35" ;;
+    *) printf 'Usage: sh survey_replay.sh [survey|followup|binary|spectra|legacy|cheops|all]\n' >&2; exit 2 ;;
 esac
 for stage in $stages; do
     printf '\nRunning cycle %s\n' "$stage"
