@@ -1,12 +1,15 @@
 """Fetch the archive inputs for the independent HIP 8152 checks."""
 
-import csv, hashlib, tempfile
-from pathlib import Path
+import csv
+import hashlib
+import tempfile
 from concurrent.futures import ThreadPoolExecutor
-import pyarrow.parquet as pq
+
+import pyarrow as pa
 import pyarrow.compute as pc
+import pyarrow.parquet as pq
 import requests
-from retrieve import retrieve, raw
+from retrieve import raw, retrieve
 
 
 def read_range(row, start, stop):
@@ -27,7 +30,7 @@ def read_range(row, start, stop):
         return b
 
 
-def gaia_group(row):
+def gaia_group(row, *, field_ids=None):
     # DR4 maps source 5140454049422547200 to partition 832.
     n, l, r, j = [int(row[k]) for k in ["bytes", "start", "stop", "group"]]
     path = raw / (
@@ -37,6 +40,8 @@ def gaia_group(row):
         + row["url"].split("_")[-1].split(".")[0]
         + f"_{j}.parquet"
     )
+    if field_ids is not None:
+        path = raw / "g4_neighbors.parquet"
     if path.exists():
         return
     tail = read_range(row, n - 65536, n)
@@ -55,8 +60,9 @@ def gaia_group(row):
             raise ValueError("Gaia group checksum changed")
         f.seek(0)
         group = pq.ParquetFile(f).read_row_group(j, use_threads=False)
-        target = group.filter(pc.equal(group["source_id"], 5140454049422547200))
-        if not len(target):
+        ids = [5140454049422547200] if field_ids is None else field_ids
+        target = group.filter(pc.is_in(group["source_id"], value_set=pa.array(ids)))
+        if set(target["source_id"].unique().to_pylist()) != set(ids):
             raise ValueError("Target absent from row group")
         pq.write_table(target, path)
 

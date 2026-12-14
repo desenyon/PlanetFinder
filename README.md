@@ -10,6 +10,8 @@ The 5.839-day signal from the [second TESS search](ROUND2.md) passes the publish
 
 [Hipparcos and Tycho](hip8152/GOALS.md#cycle-13-results--14-december-2026) sampled two possible events with errors over 100 times the expected depth. The [two FEROS spectra](hip8152/GOALS.md#cycle-14-results--14-december-2026) have a formal uncertainty of 24.3 m/s on a predicted change of only 0.323 m/s from the candidate.
 
+[Gaia and TESS checks](hip8152/GOALS.md#cycle-15-results--14-december-2026) disfavor the three nearest catalog neighbors as the source. A simultaneous fit at the four stellar positions gives **162 ± 43 ppm at HIP 8152**. It reuses the original TESS events and cannot resolve close companions.
+
 [Evidence and reproducible analysis](hip8152/) · [Confirmation plan and precision estimates](hip8152/CONFIRMATION.md)
 
 ## [Two signals near Kepler-1618](KEPLER1618.md)

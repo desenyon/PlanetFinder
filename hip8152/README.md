@@ -2,6 +2,8 @@
 
 **Active follow-up · 14 December 2026.** HIP 8152 d remains a candidate.
 
+**Cycle 15.** [Gaia and TESS checks of the three nearest catalog neighbors](GOALS.md#cycle-15-results--14-december-2026) disfavor all three as sources of the observed dimming. Fitting the four positions together gives 162 ± 43 ppm at HIP 8152 using sector-based uncertainty. A closer unresolved source could still mimic this result.
+
 **Cycle 14.** Two independent [FEROS spectra](GOALS.md#cycle-14-results--14-december-2026) sampled a predicted velocity change of −0.323 m/s from d. A calibration failure required going back to the original detector orders. The formal uncertainty of 24.3 m/s is about 75 times the predicted change. We excluded the pair from the joint fit.
 
 **Cycle 13.** [Hipparcos and Tycho](GOALS.md#cycle-13-results--14-december-2026) sampled two possible events. The smallest depth error was 19,035 ppm, over 100 times the signal. All three GALEX visits missed transit. A wider infrared search found one additional SPHEREx detector with an overflow flag at the edge.

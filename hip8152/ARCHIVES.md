@@ -59,6 +59,8 @@ The two larger offsets lack an obvious source of the required brightness under t
 
 The [injection test](analysis/image_checks.py) measures the response at the known injected position with a threshold of five times the local robust scatter. It samples real backgrounds and random subpixel shifts with a fixed halo subtraction. The Palomar filter uses the central star profile and annuli with half-width 0.12″. The DR10 filter uses a nearby star and nanomaggy fluxes. Assumptions include the same contrast in Brackett gamma and TESS, or the same apparent magnitude in i and TESS, and stable point-spread functions. The percentages are conditional recovery fractions, not confidence levels or a new false-positive probability. [All brightness tests](measurements/image_checks.csv)
 
+The [resolved-neighbor test](GOALS.md#cycle-15-results--14-december-2026) uses Gaia G measurements of the three nearest TIC neighbors at the predicted times, followed by a simultaneous fit to TESS difference images. A neighbor at about 90″ could in principle cause enough dimming in some sectors. Its own Gaia measurements and the TESS pixels at its location disfavor that explanation.
+
 ## What happens with a calibrated TESS detector model?
 
 The signal is compatible with a source on HIP 8152. The data distinguish the star from the previously suspected position 24.3″ away more effectively than they distinguish it from a close companion.

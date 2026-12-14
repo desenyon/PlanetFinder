@@ -1,0 +1,16 @@
+source,radius_arcsec,geometry,matches,control,catalog_stars,nearest_arcsec
+NASA KELT,72,box half-width,0,2,,
+NASA SuperWASP,72,box half-width,0,2,,
+CERIT WASP,72,cone,0,3,,
+J/PASP/132/K4202,180,cone,0,,,
+J/PASP/131/G5001,180,cone,0,,,
+J/PASP/131/H4201,180,cone,0,,,
+J/ApJ/881/9,180,cone,0,,,
+J/ApJ/902/115,180,cone,0,,,
+J/AJ/156/241,180,cone,0,10,,
+B/vsx/vsx,180,cone,0,10,,
+I/358/veb,180,cone,0,3,,
+J/AJ/155/39,180,cone,0,,,
+II/366/catv2021,180,cone,0,8,,
+J/ApJS/258/16/tess-ebs,180,cone,0,,,
+VeSPA 6,180,cone,0,,151652,1123.69102
