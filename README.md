@@ -7,6 +7,7 @@
 - **Orbit.** Seven isolated transits give **484 ± 56 ppm**. The predicted 9.529-day orbit has an amplitude of **2.71 ± 0.50 m/s** in 62 Keck measurements and improves predictions in four of five seasons.
 - **Instrument and star.** [Comparison with 66 other stars](hip8152/TOI669.md#did-the-spectrograph-move-other-stars-too) gives a common contribution of 0.14 ± 0.46 m/s. A possible [28.59-day line-width pattern](hip8152/TOI669.md#do-line-shapes-follow-the-orbit) failed on held-out spectra.
 - **Host.** Two TESS images give conflicting locations. [Gaia resolved all eight tested neighbors](hip8152/TOI669.md#what-gaia-saw-before-tess) during one predicted transit and disfavors a recurring eclipse there under the tested timing and color assumptions. [Faint close companions remain possible](hip8152/TOI669.md#how-faint-a-close-companion-could-gaia-detect).
+- **Transit shape.** [Both signals can fit one stellar density](hip8152/TOI669.md#can-both-transits-come-from-the-same-star). Simulated diluted eclipses also fit within the measurement errors.
 - **Separate observations.** Gaia, ASAS-SN and FEROS measurements of the target lack the precision to establish this orbit independently.
 
 [Evidence and limitations](hip8152/TOI669.md) · [Reproduce cycles 20–27](hip8152/PLAN.md#reproduce-the-surveys) · [Search log](hip8152/GOALS.md)
