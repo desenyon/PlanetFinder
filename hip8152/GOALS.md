@@ -393,3 +393,7 @@ Negative values indicate brightening. The [held-out controls](measurements/spher
 ## Cycle 10 · Additional archival imaging
 
 **Question.** Can another public imager give a clean, independent view of the star or an eclipsing neighbor? A Canadian Astronomy Data Centre footprint query returned several DECam records for 30 November 2014. Count raw and processed products of the same exposure once. Check the clock against the actual header, detector footprint, saturation and bad pixels. Check the match against out-of-window frames in the same band. Require repeated events, a controlled baseline and a demonstrated sensitivity to the expected signal before interpreting any deficit. A footprint or catalog match is insufficient. Check for other independent public imaging including ultraviolet data.
+
+### DES image test before fitting
+
+Use the public DES DR2 tile in g, i and Y. The stack cannot time a transit. Test the two reported offsets (+4″, +2″) and (−4″, −24″) on a 2017.5 reference sky, allowing a 2″ radius for positional error. Count masked regions as unavailable. Fit a local star profile and quadratic background, then sample control locations at the same angular distance. Test simulated point sources at the brightness needed for a total eclipse in TESS, with examples one and two magnitudes fainter in the DES band. Require a five robust-scatter peak and two-band agreement for a potential source. Report both conditional detection and unmasked coverage. Coadds may overlap other public images, and the color examples cannot rule out every blend.
