@@ -47,6 +47,8 @@ Seven CHIRON spectra from three nights were matched order by order to the first 
 
 A [same-night comparison with other Keck stars](GOALS.md#cycle-11-results--14-december-2026) found no reliable correction. The [HIRES spectra during predicted transits](GOALS.md#cycle-12-results--14-december-2026) showed no repeatable line-depth change. These checks reuse the 94 Keck exposures.
 
+The [Gaia calcium lines](GOALS.md#cycle-18-results--14-december-2026) show a weak secondary peak that misses the search threshold. In a [test at its precise predicted velocities](GOALS.md#cycle-19-results--14-december-2026), both Keck and VLT disfavor a spectral twin contributing 5.76% of the light inside the apertures. This test reuses spectra from the table above.
+
 ## Could another star produce the dip?
 
 A complete eclipse would need a star at most 9.32 magnitudes fainter in the TESS band to produce a 187.1 ppm dip, assuming equal aperture throughput. We tested this possibility at the locations from the two TESS pixel fits using [Palomar PHARO](https://exofop.ipac.caltech.edu/tess/get_file.php?id=6124) and [Legacy Surveys DR10](https://www.legacysurvey.org/viewer/?ra=26.2093&dec=-18.4014&layer=ls-dr10&zoom=16).

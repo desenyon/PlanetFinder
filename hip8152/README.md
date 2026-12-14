@@ -2,6 +2,8 @@
 
 **Active follow-up · 14 December 2026.** HIP 8152 d remains a candidate.
 
+**Cycle 19.** The [Keck and VLT spectra](GOALS.md#cycle-19-results--14-december-2026) show no bright stellar companion following the specific velocity curve suggested by Gaia. Both instruments recovered a simulated companion at the predicted brightness. A faint or different blend remains possible.
+
 **Cycle 18.** The [Gaia search for a moving companion](GOALS.md#cycle-18-results--14-december-2026) found a weak peak dominated by one calcium line. Its search-wide tail probability was 0.058. All 76 Las Cumbres images fell outside transit.
 
 **Cycle 17.** A [2007 RAVE spectrum](GOALS.md#cycle-17-results--14-december-2026) agrees with the Gaia velocity to within the survey errors. No second set of lines passed the search test. Simulations with faint companions often went undetected.
