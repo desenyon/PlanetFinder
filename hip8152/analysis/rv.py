@@ -25,7 +25,7 @@ orbits = [
 ]
 
 
-def fit(data, trend=0, activity=False, free=False, output=True):
+def fit(data, trend=0, activity=False, free=False, output=True, covariate=None):
     t = data.BJD.values - 2457000
     y = data.RVel.values
     sig = data.e_RVel.values
@@ -33,6 +33,8 @@ def fit(data, trend=0, activity=False, free=False, output=True):
     phase = np.stack([2 * np.pi * (t - e) / p for p, e in orbits], axis=1)
     cols = [*np.eye(len(instr))[inst].T]
     cols.extend([((t - t.mean()) / 365.25) ** k for k in range(1, trend + 1)])
+    if covariate is not None:
+        cols.append(np.asarray(covariate, dtype=float))
     if activity:
         cols.append((data.SHK.values - np.nanmean(data.SHK.values)) * 100)
     cols.extend(-np.sin(phase).T)

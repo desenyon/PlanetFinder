@@ -1,0 +1,3 @@
+file	sha256	url
+water	07f02106e6f2aef022590b1ff92f67901cdc5c4a0e3a5234600534312e332953	https://hitran.org/lbl/api?iso_ids_list=1&numin=15900&numax=23900
+oxygen	9111156a0aba03364ccef076c591efc56c65d6c57f159ccbb661417068814cba	https://hitran.org/lbl/api?iso_ids_list=36&numin=15900&numax=23900

@@ -38,6 +38,46 @@ def queries():
         ),
     )
     yield (
+        "hires_pos",
+        "https://koa.ipac.caltech.edu/TAP/sync",
+        dict(
+            request="doQuery",
+            lang="ADQL",
+            format="csv",
+            query="select top 1000 koaid,targname,ra,dec,iodin,exptime from koa_hires where ra between 26.06 and 26.36 and dec between -18.55 and -18.25",
+        ),
+    )
+    yield (
+        "kpf_pos",
+        "https://koa.ipac.caltech.edu/TAP/sync",
+        dict(
+            request="doQuery",
+            lang="ADQL",
+            format="csv",
+            query="select top 500 koaid,object,ra,dec from koa_kpf where ra between 26.06 and 26.36 and dec between -18.55 and -18.25",
+        ),
+    )
+    yield (
+        "neid_pos",
+        "https://neid.ipac.caltech.edu/TAP/sync",
+        dict(
+            request="doQuery",
+            lang="ADQL",
+            format="csv",
+            query="select top 500 l2filename,object,qrad,qdecd,tcsrad,tcsdecd from neidl2 where (qrad between 26.06 and 26.36 and qdecd between -18.55 and -18.25) or (tcsrad between 26.06 and 26.36 and tcsdecd between -18.55 and -18.25)",
+        ),
+    )
+    yield (
+        "ESO_pos",
+        "https://archive.eso.org/tap_obs/sync",
+        dict(
+            request="doQuery",
+            lang="ADQL",
+            format="csv",
+            query="select top 200 dp_id,object,ra,dec,instrument from dbo.raw where ra between 26.16 and 26.26 and dec between -18.45 and -18.35 and dp_cat='SCIENCE'",
+        ),
+    )
+    yield (
         "TESS",
         "https://mast.stsci.edu/tesscut/api/v0.1/sector",
         dict(ra=26.2093, dec=-18.4014),
@@ -107,6 +147,10 @@ def unpack(key, data):
         return ids, "records"
     a = pd.read_csv(io.BytesIO(data))
     cap = {
+        "hires_pos": 1000,
+        "kpf_pos": 500,
+        "neid_pos": 500,
+        "ESO_pos": 200,
         "ESA_CHEOPS": 500,
         "koa_hires2": 500,
         "koa_kpf": 600,
@@ -119,6 +163,10 @@ def unpack(key, data):
     if key == "koa_hires2":
         a = a.query("targname=='HIP8152' and iodin=='T' and exptime>10")
     field = {
+        "hires_pos": "koaid",
+        "kpf_pos": "koaid",
+        "neid_pos": "l2filename",
+        "ESO_pos": "dp_id",
         "ESA_CHEOPS": "obs_id",
         "hipobs.csv": "dp_id",
         "hip_ref.csv": "pl_name",

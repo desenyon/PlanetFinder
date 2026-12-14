@@ -90,8 +90,8 @@ def estimate(y, e, step, block=512):
     )
 
 
-def extract():
-    w, t, y, e = read_spectra()
+def extract(spectra):
+    w, t, y, e = spectra
     step = np.diff(np.log(w)) * 299792458.0
     assert np.ptp(step) < 0.00001
     step = np.mean(step)
@@ -141,8 +141,8 @@ def extract():
                 )
             )
         )
-    pd.concat(results, ignore_index=True).to_csv("raw/template_rv.csv", index=False)
+    return pd.concat(results, ignore_index=True)
 
 
 if __name__ == "__main__":
-    extract()
+    extract(read_spectra()).to_csv("raw/template_rv.csv", index=False)

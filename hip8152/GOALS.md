@@ -48,3 +48,27 @@ With the [pinned environment](README.md), run `sh cycle1.sh` in `hip8152/analysi
 ## Cycle 2 · Atmospheric lines
 
 **Test before fitting.** Use public HITRAN water and oxygen transitions in the 15,900–23,900 cm⁻¹ interval. Exclude the union over visits of ±8 km/s around their barycentric positions. Use line strengths ≥10⁻²⁵ for water and ≥10⁻²⁸ for oxygen in HITRAN units, then repeat at ≥10⁻²⁶ for water as a sensitivity check. Keep the earlier extraction, clocks and all four wavelength intervals. Report coverage losses, injection recovery, paired differences, correlations with barycentric velocity and the effect of adding a linear barycentric-velocity term for ESPRESSO. A material change in the primary fit or loss of precision weakens its interpretation. Stability alone cannot establish a planet.
+
+### Outcome · 14 December 2026
+
+The primary velocity amplitude survives both [predefined masks](https://github.com/desenyon/PlanetFinder/commit/daf973c). Allowing a linear trend with the ESPRESSO barycentric velocity correction (BERV) reduces the apparent significance to about 2.5σ. These are sensitivity tests of the same 120 visits.
+
+| Primary band | Pixels excluded | Joint K (m/s) | Joint K with BERV term (m/s) |
+| --- | ---: | ---: | ---: |
+| Original | 0% | 1.130 ± 0.357 | 0.971 ± 0.375 |
+| Standard | 4.65% | 1.146 ± 0.373 | 0.976 ± 0.390 |
+| Stricter | 26.92% | 1.141 ± 0.365 | 0.984 ± 0.384 |
+
+The public [HITRAN](https://hitran.org/) queries returned 70,507 water and 92 oxygen lines before selection. We used the main isotopologues, with line intensities at 296 K in cm⁻¹ per molecule cm⁻². The same pixels were excluded from every visit, with further losses from rejecting incomplete blocks. The strict mask raises the primary median formal velocity error from 0.47 to 0.60 m/s. Synthetic shift recovery gains remain between 0.997 and 1.001 across all bands. [Full fits](measurements/atmosphere_fits.csv)
+
+The [paired differences](measurements/atmosphere_checks.csv) between the primary template and ESO velocities retain a correlation of 0.43–0.45 with BERV. The strict mask removes 60% of the red band and leaves the red ESPRESSO amplitude at 0.21 ± 1.03 m/s. These results disfavor the selected atmospheric lines as the sole cause of the primary signal. They cannot rule out weaker lines, stellar activity, seasonal sampling or other instrumental effects. A BERV term can also absorb real motion when phase coverage is sparse.
+
+A wider position search found 96 HIRES frames, including exactly the 94 previously identified iodine visits and two without iodine. The ESO position search returned the same 30 science exposures. Keck KPF and NEID position queries returned no matches. These four queries are included in the [live inventory](analysis/inventory.py). Additional exploratory requests to CADC timed out, NOIRLab returned a database error and the OHP ELODIE and SOPHIE services returned HTTP 403. Their coverage remains undetermined.
+
+After cycle 1, run `python atmosphere.py` and `python cycle_verify.py` from the analysis folder. The [manifest](analysis/hitran.tsv) identifies both source queries. The verification checks the mask direction, cross-cycle agreement and the eight measurement tables. The live inventory is intentionally excluded from numerical regression checks.
+
+## Cycle 3 · Independent activity diagnostics and alias tests
+
+**Question.** Does a stellar line-strength signal recur at 5.839 days, or can sampling of another periodicity account for the apparent velocities?
+
+**Test before fitting.** Refresh the archive inventory and prioritize any genuinely new time series. Check the 94 Keck visits for available calcium indices and measure Hα and sodium line strengths directly in the ESPRESSO spectra. Compare the fixed candidate period with b, c and their first harmonics, include the effect of the observing window and BERV, and test the candidate coefficient with the indicators included. Use all valid visits and report sensitivity to missing data. Evaluate the published velocities and the primary template separately. A matching activity or alias signal warrants caution. Null activity tests alone cannot confirm a planet.
