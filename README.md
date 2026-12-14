@@ -2,7 +2,7 @@
 
 ## [TOI-669 and the TESS-Keck Survey](hip8152/TOI669.md)
 
-**TOI-669 is the strongest candidate. This project has no confirmed new discovery.** The [two-survey search](hip8152/PLAN.md) tested 62 transit predictions. Only TOI-669 cleared the velocity screen. [Fraser (2026)](https://doi.org/10.5281/zenodo.24605133) already reported the candidate using the same TESS and Keck data.
+**TOI-669 is the strongest candidate. This project has no confirmed new discovery.** The [velocity search](hip8152/PLAN.md) now covers 66 transit predictions. Only TOI-669 retained support across both weighting schemes. [Independent checks](hip8152/LEGACY.md) weakened the other two apparent matches, HD 189733 and TOI-1736. [Fraser (2026)](https://doi.org/10.5281/zenodo.24605133) already reported the candidate using the same TESS and Keck data.
 
 - **Orbit.** Seven isolated transits give **484 ± 56 ppm**. The predicted 9.529-day orbit has an amplitude of **2.71 ± 0.50 m/s** in 62 Keck measurements and improves predictions in four of five seasons.
 - **Instrument and star.** [Comparison with 66 other stars](hip8152/TOI669.md#did-the-spectrograph-move-other-stars-too) gives a common contribution of 0.14 ± 0.46 m/s. A possible [28.59-day line-width pattern](hip8152/TOI669.md#do-line-shapes-follow-the-orbit) failed on held-out spectra.

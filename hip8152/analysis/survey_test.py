@@ -17,7 +17,7 @@ def columns(t, instr, known):
     return np.column_stack(controls)
 
 
-def test(info, d, known, draws=100000):
+def test(info, d, known, draws=100000, *, equal_nights=False):
     t = d.t.to_numpy()
     y = d.RVel.to_numpy()
     error = d.e_RVel.to_numpy()
@@ -29,7 +29,9 @@ def test(info, d, known, draws=100000):
     # Fit weights under the null. A positive excess variance is estimated
     # from robust residual scatter, separately for each instrument.
     weights = 1 / error
-    for _ in range(3):
+    if equal_nights:
+        weights = 1 / np.sqrt(np.bincount(night)[night])
+    for _ in range(0 if equal_nights else 3):
         raw = residual(controls * weights[:, None], y * weights) / weights
         for j in range(len(labels)):
             use = inst == j
