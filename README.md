@@ -18,7 +18,7 @@ The [independent CHEOPS search](hip8152/CHEOPS.md) checked 873 public light curv
 
 The [28.988-day signal at TOI-707](hip8152/TOI707.md) repeats across 27 usable TESS events at **248 ± 31 ppm**. [The shape](hip8152/TOI707.md#does-the-shape-distinguish-a-planet-from-a-deep-eclipse) still allows a deep eclipse on a nearby star. [Eight independent infrared events](hip8152/TOI707.md#do-other-telescopes-see-the-dip) lack the precision to establish the dip.
 
-[Evidence and limitations](hip8152/TOI669.md) · [Reproduce cycles 20–47](hip8152/PLAN.md#reproduce-the-surveys) · [Search log](hip8152/GOALS.md)
+[Evidence and limitations](hip8152/TOI669.md) · [Reproduce cycles 20–48](hip8152/PLAN.md#reproduce-the-surveys) · [Search log](hip8152/GOALS.md)
 
 ## [A possible third planet at HIP 8152](hip8152/)
 
