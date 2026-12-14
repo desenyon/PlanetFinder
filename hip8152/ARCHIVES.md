@@ -21,6 +21,8 @@ The [photometry script](analysis/independent_flux.py) converts barycentric TCB, 
 
 The [SPHEREx follow-up](GOALS.md#cycle-9-results--14-december-2026) found two usable infrared snapshots of a single event. Their comparisons at matched wavelengths have much larger scatter than the expected signal. See also the [Gaia epoch spectra and astrometry](GOALS.md#cycle-8-resumed--14-december-2026).
 
+[Hipparcos and Tycho](GOALS.md#cycle-13-results--14-december-2026) add sparse measurements with depth uncertainties of at least 19,035 ppm. The three GALEX visits all missed the predicted windows.
+
 ## Spectroscopy
 
 | Test | Distinct observations in fit | Fixed-phase semi-amplitude (m/s) |
@@ -33,7 +35,7 @@ The [SPHEREx follow-up](GOALS.md#cycle-9-results--14-december-2026) found two us
 
 All fits use the three transit clocks, per-instrument offsets and jitter. The 52 Geneva [DACE](https://dace.unige.ch/radialVelocities/) entries match the ESO header provenance for 26 exposures exactly. Each reduction was tested separately. Keck archive exposure times and two published velocity tables match 94 HIRES measurements one-to-one. The [Hobson et al. paper](https://arxiv.org/abs/2605.27002) describes 95, but both public tables contain 94 for this star. The 20 new Gaia velocities carry very little weight at this scale. [Fit summary](measurements/independent_rv.csv)
 
-Two VLT/UVES spectra from program 115.27VJ.001 sample almost the same velocity of the candidate. At the nominal amplitude its predicted change was only −0.069 m/s. Matching 47 wavelength intervals after barycentric correction gave a median shift of −39.5 m/s with 20.1 m/s robust scatter across intervals. The blue and red medians differ by about 21 m/s. The [injected 100 m/s shift](measurements/uves.csv) tests the numerical estimator only. This pair cannot test a sub-metre-per-second orbit. Two raw FEROS frames from 114.27SJ.001 have matching commanded coordinates and target name BD−19 302. They lack calibrated velocity measurements in this analysis and were excluded from the fits.
+Two VLT/UVES spectra from program 115.27VJ.001 sample almost the same velocity of the candidate. At the nominal amplitude its predicted change was only −0.069 m/s. Matching 47 wavelength intervals after barycentric correction gave a median shift of −39.5 m/s with 20.1 m/s robust scatter across intervals. The blue and red medians differ by about 21 m/s. The [injected 100 m/s shift](measurements/uves.csv) tests the numerical estimator only. This pair cannot test a sub-metre-per-second orbit. Two raw FEROS frames from 114.27SJ.001 have matching commanded coordinates and target name BD−19 302. [Cycle 14](GOALS.md#cycle-14-results--14-december-2026) recovered the two spectra and their simultaneous lamp measurements. The velocity difference has a formal error of 24.3 m/s. They remain excluded from the joint fits.
 
 Public queries for Keck KPF, NEID, ZTF, HST and NASA's SuperWASP and KELT time series returned no matching entries under the saved filters. Archive coverage varies. See the [query manifest](analysis/followup.tsv) for search limits.
 

@@ -8,6 +8,8 @@ The 5.839-day signal from the [second TESS search](ROUND2.md) passes the publish
 
 [DES imaging](hip8152/GOALS.md#cycle-10-results--14-december-2026) disfavors a contaminant at the wider TESS offset. The closer location was masked. [Keck comparison stars](hip8152/GOALS.md#cycle-11-results--14-december-2026) did not support applying a nightly velocity correction. Three [in-transit Keck spectra](hip8152/GOALS.md#cycle-12-results--14-december-2026) showed no repeatable change in stellar absorption lines. The spectra were too noisy to exclude a faint blend.
 
+[Hipparcos and Tycho](hip8152/GOALS.md#cycle-13-results--14-december-2026) sampled two possible events with errors over 100 times the expected depth. The [two FEROS spectra](hip8152/GOALS.md#cycle-14-results--14-december-2026) have a formal uncertainty of 24.3 m/s on a predicted change of only 0.323 m/s from the candidate.
+
 [Evidence and reproducible analysis](hip8152/) · [Confirmation plan and precision estimates](hip8152/CONFIRMATION.md)
 
 ## [Two signals near Kepler-1618](KEPLER1618.md)
