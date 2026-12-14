@@ -14,6 +14,7 @@ from toi669_inputs import P
 
 # Representative, deliberately approximate masses and radii, not catalog fits.
 STARS = dict(zip(INJECT, [(0.90, 0.90), (0.77, 0.73), (0.31, 0.30), (0.16, 0.20)]))
+STARS["GJ887"] = (0.49, 0.47)
 A = axis(P)
 SPEED = (2 * np.pi * GM_sun.value / (86400 * P)) ** (1 / 3) / 1000
 

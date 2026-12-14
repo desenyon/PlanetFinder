@@ -17,8 +17,9 @@ PY
 case "${1:-survey}" in
     survey) stages="20 21 22 23 24 25 26 27" ;;
     followup) stages="28 29 30 31" ;;
-    all) stages="20 21 22 23 24 25 26 27 28 29 30 31" ;;
-    *) printf 'Usage: sh survey_replay.sh [survey|followup|all]\n' >&2; exit 2 ;;
+    binary) stages="32" ;;
+    all) stages="20 21 22 23 24 25 26 27 28 29 30 31 32" ;;
+    *) printf 'Usage: sh survey_replay.sh [survey|followup|binary|all]\n' >&2; exit 2 ;;
 esac
 for stage in $stages; do
     printf '\nRunning cycle %s\n' "$stage"

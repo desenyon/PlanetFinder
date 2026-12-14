@@ -68,6 +68,7 @@ def validate():
             summary.append(row)
         results.append(a)
     out = pd.concat(results)
+    out[out.line_compatible].to_csv(raw / "moving669_allowed.csv", index=False)
     sub = out[out.K_kms > 0].copy()
     assert len(sub) == 39 and all(sub.multiplier == 1)
     sub.to_csv(raw / "moving669_positive.csv", index=False)

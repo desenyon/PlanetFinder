@@ -35,7 +35,7 @@ def shifted(spec, vel):
     return CubicSpline(FULL, spec)(CORE - vel[..., None])
 
 
-def sensitivity(d, g, spec, k, selected, sd, op):
+def sensitivity(d, g, spec, k, selected, sd, op, *, temp=None):
     n = len(selected)
     v = tracks(d.t.to_numpy(), selected)
     out = np.zeros((2, n, len(SEARCH), len(d), 241))
@@ -51,7 +51,9 @@ def sensitivity(d, g, spec, k, selected, sd, op):
         for h in range(len(SEARCH)):
             result = z @ bank(spec[h, j]).T
             out[0, :, h][:, idx] += result
-            out[1, :, h][:, idx] += ratio(BANDS[j], TEMP[k]) * result
+            out[1, :, h][:, idx] += (
+                ratio(BANDS[j], TEMP[k] if temp is None else temp) * result
+            )
     resp = centered(out, d.block.to_numpy()).reshape(2 * n * len(SEARCH), -1)
     slopes = (op @ resp.T).T.reshape(2, n, len(SEARCH), -1) / sd
     return slopes

@@ -145,20 +145,20 @@ def library():
     return guide
 
 
-def fit_one(w, y, mid, guide):
+def fit_one(w, y, mid, guide, noisy=False):
     # Tie each individual order to an external template, independently of
     # the orbital phase. Use a translation and small linear dispersion error.
     x = C * np.log(w / mid)
     use = abs(x) < 1570
     valid = (y > 0) & np.isfinite(y) & use
-    if sum(valid) < 0.92 * sum(use):
+    if sum(valid) < (0.65 if noisy else 0.92) * sum(use):
         return
     z = np.interp(FULL, x[valid], y[valid])
     if min(x[valid]) > FULL[0] or max(x[valid]) < FULL[-1]:
         return
     a = shape(z)
     v, cc = peak(a, guide, 60)
-    if cc < 0.55 or not np.isfinite(v):
+    if cc < (0.18 if noisy else 0.55) or not np.isfinite(v):
         return
     spline = CubicSpline(FULL, guide)
     u = CORE / 1200
@@ -171,14 +171,19 @@ def fit_one(w, y, mid, guide):
         dg = spline(x0, 1)
         design = np.column_stack([g, u * g, dg, u * dg, np.ones(len(u)), u])
         coef = np.linalg.lstsq(design[good], data[good], rcond=None)[0]
-        if coef[0] < 0.45:
+        if coef[0] < (0.25 if noisy else 0.45):
             return
         delta = (coef[2] + u * coef[3]) / coef[0]
         lag -= np.clip(delta, -2, 2)
         r = data - design @ coef
         sd = 1.4826 * np.median(abs(r[good] - np.median(r[good])))
         good &= abs(r) < 5 * sd
-    if good.mean() < 0.91 or np.max(abs(lag)) > 45 or np.ptp(lag) > 10 or sd > 0.09:
+    if (
+        good.mean() < 0.91
+        or np.max(abs(lag)) > 45
+        or np.ptp(lag) > 10
+        or sd > (0.45 if noisy else 0.09)
+    ):
         return
     final = CubicSpline(FULL, a)(CORE + lag)
     return final, [cc, v, lag.mean(), np.ptp(lag), sd]
