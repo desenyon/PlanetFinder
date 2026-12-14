@@ -2,7 +2,7 @@
 
 **Active follow-up · 14 December 2026.** HIP 8152 d remains a candidate.
 
-[Research plan and decision rules](PLAN.md) · [Full log](GOALS.md)
+[Research plan and decision rules](PLAN.md) · [Full log](GOALS.md) · [TOI-669 follow-up from the wider survey](TOI669.md)
 
 **Cycle 20.** [The timing test](GOALS.md#cycle-20-results--14-december-2026) predicts shifts of seconds in b and c. Timing errors are minutes. The available TESS and CHEOPS observations cannot measure this effect.
 
