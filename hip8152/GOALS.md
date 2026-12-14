@@ -768,3 +768,9 @@ Run `sh cycle24.sh` in [analysis](analysis/) to reproduce the tables from [HARPS
 ## Cycle 25 · Keck spectral shapes
 
 If available, match public MAKEE spectra for TOI-669 by exact exposure ID to the velocity table. Use the C2 slit as the primary sample. Test whether the **shape** of blue stellar lines after alignment to the star, or the H-alpha core relative to the local continuum, varies with the candidate orbit. Use season offsets, other confirmed b as a control and the same four calcium clocks. Report calibration, signal injection and availability. Keep a null result separate from an independent Doppler detection.
+
+### Cycle 25 intermediate result and held-out test
+
+An initial archive pass yielded 34 usable C2 line profiles after the template and quality cuts. The curvature proxy at 3P = 28.5877 days gave a raw two-quadrature tail of 0.00274 and a 16-test adjusted tail of 0.04384. Its coefficients were −0.022854 on the negative sine and −0.012301 on the cosine, each evaluated about the candidate transit epoch. This is a possible rotation diagnostic. It could arise in the instrument. The curvature proxy is the coefficient of the template's second derivative per pixel, divided by the fitted scale.
+
+**Before evaluating delayed files**, use the C2 exposures with KOA dates 20200606 through 20201031 inclusive and 20210620 onward, which failed on the first pass. Use the same reference and masks. Remove separate season offsets per subset. Test the fixed waveform above at 3P in that subset, require a positive coefficient with a one-sided night-sign tail below 0.01 for replication. Also report the fit on all usable data and the sensitivity of the velocity amplitude to including the shape indicators. The delayed set is a test of this line-shape pattern only. It cannot provide independent velocities.
