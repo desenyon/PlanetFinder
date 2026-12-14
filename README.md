@@ -4,6 +4,8 @@
 
 One of 56 transit predictions passed the [survey test](hip8152/PLAN.md). At **9.529 days**, TOI-669 shows a stellar velocity amplitude of **2.71 ± 0.50 m/s** in 62 Keck measurements. [Fraser (2026)](https://doi.org/10.5281/zenodo.24605133) already reports this candidate using the same TESS and Keck data. Seven isolated TESS events give **484 ± 56 ppm**. Adding the candidate improves predictions in four of five Keck seasons. The image fits disagree for two events. Separate ASAS-SN photometry and FEROS spectra lack the required precision. **The candidate remains unconfirmed here.**
 
+A [second survey of HARPS](hip8152/GOALS.md#cycle-24-results--14-december-2026) added six eligible tests. TOI-669 remains the only survivor across 62 predictions. A [comparison with 66 other Keck stars](hip8152/TOI669.md#did-the-spectrograph-move-other-stars-too) estimates that a shared nightly shift contributes 0.14 ± 0.46 m/s.
+
 ## [A possible third planet at HIP 8152](hip8152/)
 
 **Active follow-up · 14 December 2026. HIP 8152 d remains unconfirmed.** This previously reported 5.839-day signal appears in 20 TESS transit windows with a depth of **187 ± 28 ppm**. It passes published TRICERATOPS thresholds under three imaging constraints. The probability depends on the modeled false positives.
