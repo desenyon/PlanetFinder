@@ -1,0 +1,6 @@
+product	url	bytes	group	start	stop	sha256
+rvs	https://cdn.gea.esac.esa.int/Gaia/gdr4/Golden_sample/RvsEpochSpectrumGoldenSample/data/region=620/sector_002/RvsEpochSpectrumGoldenSample_620_002_006.parquet	300850588	1	132772540	265549080	b09e31692e2cb1c70428a7ef140e4de5c58ec342ee118feee543b2f60f3364ca
+xpe	https://cdn.gea.esac.esa.int/Gaia/gdr4/Golden_sample/XpEpochSpectrumGoldenSample/data/region=620/sector_001/XpEpochSpectrumGoldenSample_620_001_023.parquet	325881683	1	132911435	265898107	fb620b4d29a038dbe4c990fb7d92aaabe36d62d60ce7fc7f684092e8a7a80dde
+xpq	https://cdn.gea.esac.esa.int/Gaia/gdr4/Golden_sample/XpEpochCrowdingGoldenSample/data/region=620/sector_001/XpEpochCrowdingGoldenSample_620_001_001.parquet	29725943	0	4	29647916	acb5a113bcd6350d5ac76c761429cfcef33a42fd8ccf603872497ed83b343e4e
+Astrometry	https://cdn.gea.esac.esa.int/Gaia/gdr4/All-source/AllSourceAstrometry/data/region=620/sector_001/AllSourceAstrometry_620_001_002.parquet	258064133	1	136201426	257802833	fbe9a74874029987ca77eaf9860132884981a32f51f2d8113987e0b3af294a14
+Photometry	https://cdn.gea.esac.esa.int/Gaia/gdr4/All-source/AllSourcePhotometry/data/region=620/sector_001/AllSourcePhotometry_620_001_003.parquet	146001864	0	4	138013837	53a23c3371ada460e460465c6803eae461de696813685d4de8a7f44a0295a09c

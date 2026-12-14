@@ -23,8 +23,8 @@ from scipy.interpolate import CubicSpline
 from scipy.ndimage import gaussian_filter1d
 
 
-def reduce(waves, fluxes, guide):
-    fits0 = [fit_one(w, y, MID, guide) for w, y in zip(waves, fluxes)]
+def reduce(waves, fluxes, guide, mid=MID):
+    fits0 = [fit_one(w, y, mid, guide) for w, y in zip(waves, fluxes)]
     assert all(f is not None for f in fits0)
     return np.array([a for a, _ in fits0])
 
@@ -67,29 +67,33 @@ def estimate(y, augmented, pattern, block, fraction):
     z = apply(y, q, mask, w)
     a = apply(augmented, q, mask, w)
     m = apply(pattern, q, mask, w)
+    return summarize(z, a, m, w, block, fraction)
+
+
+def summarize(z, a, m, w, block, fraction, *, cross=None):
     # Unnormalized prediction includes the 800 nm to red-order flux ratio.
     den = np.sum(m**2 * w[:, None])
     data = z * w[:, None]
     value = np.sum(m * data) / den
     gain = np.sum((a - z) * m * w[:, None]) / den / fraction
-    matrix = data @ m.T / den
+    matrix = (data @ m.T if cross is None else cross) / den
     np.testing.assert_allclose(np.trace(matrix), value, atol=1e-10)
     rng = np.random.default_rng(3291)
-    idx = np.tile(np.arange(len(y)), (1999, 1))
+    idx = np.tile(np.arange(len(z)), (1999, 1))
     for group in seasons(block):
         idx[:, group] = rng.permuted(idx[:, group], axis=1)
-    null = matrix[np.arange(len(y)), idx].sum(axis=1)
+    null = matrix[np.arange(len(z)), idx].sum(axis=1)
     # Influence of nights and observing seasons, conditional on registration.
     influence = np.sum((z - value * m) * m, axis=1) * w / den
     groups = seasons(block)
-    nightly = np.linalg.norm(influence) * np.sqrt(len(y) / (len(y) - 1))
+    nightly = np.linalg.norm(influence) * np.sqrt(len(z) / (len(z) - 1))
     seasonal = np.linalg.norm([sum(influence[j]) for j in groups]) * np.sqrt(
         len(groups) / (len(groups) - 1)
     )
     formal = 1 / np.sqrt(den)
     sigma = max(formal, np.std(null, ddof=1), nightly, seasonal)
     return {
-        "nights": len(y),
+        "nights": len(z),
         "gain": gain,
         "formal_ppm": formal * 1e6,
         "permutation_ppm": np.std(null, ddof=1) * 1e6,
@@ -102,26 +106,26 @@ def estimate(y, augmented, pattern, block, fraction):
     }
 
 
-def template(name, rot):
+def template(name, rot, mid=MID):
     d = fits.getdata(raw / (name + ".fits"), 1)[0]
     w, y = d["WAVE"].astype(float), d["FLUX"].astype(float)
     if not name.endswith("_harps"):
         w = air(w)
         y[d["QUAL"] != 0] = np.nan
     lag = pd.read_csv("moving669_library.csv").set_index("name").loc[name, "lag_kms"]
-    star = profile(C * np.log(w), y, MID, shift=lag, blur=2.1)
+    star = profile(C * np.log(w), y, mid, shift=lag, blur=2.1)
     return CubicSpline(FULL, broaden(star, rot))
 
 
-def inject(w, y, guide, lag, v, spec, color, f):
+def inject(w, y, guide, lag, v, spec, color, f, mid=MID):
     # Add the secondary to the 1-D detector extraction before
     # continuum estimation, interpolation and registration.
-    x = C * np.log(w / MID) - lag[:, None] - v[:, None]
+    x = C * np.log(w / mid) - lag[:, None] - v[:, None]
     x = np.clip(x, min(FULL), max(FULL))
     clean = np.where(np.isfinite(y), y, 0)
     cont = gaussian_filter1d(clean, 56, axis=1)
     added = y * (1 - f * color) + cont * (1 + spec(x)) * f * color
-    return reduce(w, added, guide)
+    return reduce(w, added, guide, mid)
 
 
 def run():

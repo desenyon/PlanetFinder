@@ -15,4 +15,5 @@ python moving669_red.py
 python moving669_stress.py
 python moving669_rotation.py
 python moving669_rotating_eclipse.py
+python moving669_holdout.py
 python cycle32_verify.py

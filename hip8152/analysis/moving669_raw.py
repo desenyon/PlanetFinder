@@ -48,7 +48,7 @@ def load():
     return d
 
 
-def extract(row, width=3):
+def extract(row, width=3, center=594):
     with fits.open(raw / row.koaid) as f:
         h = f[0].header
         assert h["KOAID"] == row.koaid and h["IODIN"] and h["BINNING"] == "3,1"
@@ -61,7 +61,7 @@ def extract(row, width=3):
     off = np.arange(-11, 12)
     centers = np.arange(220, 4000, 75)
     z = (centers - 2000) / 1000
-    root = np.rint(594 - 12 * z - 1.25 * z * z).astype(int)
+    root = np.rint(center - 12 * z - 1.25 * z * z).astype(int)
     cross = np.nanmedian(
         a[
             centers[:, None, None] + np.arange(-19, 20)[None, :, None],
@@ -89,8 +89,8 @@ def extract(row, width=3):
     return flux, np.sqrt(np.mean(dev[keep] ** 2))
 
 
-def waves(row):
-    return next((air(w) for w, _ in orders(row, 3) if abs(w[2028] - 6730) < 6), None)
+def waves(row, mid=6730):
+    return next((air(w) for w, _ in orders(row, 3) if abs(w[2028] - mid) < 6), None)
 
 
 def assemble(width=3):

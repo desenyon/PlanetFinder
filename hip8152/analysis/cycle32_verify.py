@@ -57,6 +57,8 @@ def verify():
         "stress",
         "rotation",
         "rotating_eclipse",
+        "held_orders",
+        "holdout",
     ]:
         file = f"moving669_{label}.csv"
         a = tables[label] = pd.read_csv(file)
@@ -117,6 +119,12 @@ def verify():
     assert (alt.ppm < alt.blue_upper_ppm).all()
     assert len(alt.query("regime=='expanded' and total_loss<=9")) == 4
     assert len(alt.query("regime=='nominal' and total_loss<=9")) == 1
+    common = tables["held_orders"].query("common")
+    assert len(common) == 168 and common.groupby("koaid").mid.nunique().eq(3).all()
+    held = tables["holdout"]
+    assert len(held) == 112 and held.nights.eq(56).all() and held.gain.min() > 0.98
+    assert len(held.query("order=='all' and level=='fit'")) == 8
+    assert held.query("order=='all'").model_difference.max() < 3
     print(
         "Cycle 32 permutation, Doppler, eclipse, detector and injection checks passed."
     )
