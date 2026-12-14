@@ -1,5 +1,7 @@
 # PlanetFinder · Kepler and TESS archive search
 
+**Paused after cycle 50 · 14 December 2026.** [Saved goal and restart prompt](HANDOFF.md) · [Research log](hip8152/GOALS.md)
+
 ## [TOI-669 and the TESS-Keck Survey](hip8152/TOI669.md)
 
 **TOI-669 is the strongest candidate. This project has no confirmed new discovery.** Only TOI-669 retained support across both weighting schemes in the [initial 66 velocity tests](hip8152/PLAN.md). [Two follow-up searches](hip8152/ESO.md) measured 92 predictions across 74 stars. The strongest match was a known stellar binary. Independent iSHELL, PFS and HIRES velocities did not reproduce the large HARPS amplitude at HD 73583. [Independent checks](hip8152/LEGACY.md) weakened the other two apparent matches, HD 189733 and TOI-1736. [Fraser (2026)](https://doi.org/10.5281/zenodo.24605133) already reported the candidate using the same TESS and Keck data.
@@ -9,7 +11,7 @@
 - **Host.** Two TESS images give conflicting locations. [Gaia resolved all eight tested neighbors](hip8152/TOI669.md#what-gaia-saw-before-tess) during one predicted transit and disfavors a recurring eclipse there under the tested timing and color assumptions. [Gaia astrometry](hip8152/TOI669.md#where-did-gaia-see-the-loss-of-light) lacks the sensitivity to locate the dip. [Faint close companions remain possible](hip8152/TOI669.md#how-faint-a-close-companion-could-gaia-detect).
 - **Keck images.** [27 unsaturated exposures](hip8152/TOI669.md#did-the-two-keck-nights-resolve-a-companion) gave no secure companion detection. [Gaia does not recover the strongest feature](hip8152/TOI669.md#does-gaia-see-the-keck-feature) along either predicted path. [Two Gemini nights](hip8152/TOI669.md#did-gemini-see-the-keck-feature-on-either-night) showed no repeatable companion. [Earlier VISTA imaging](hip8152/TOI669.md#could-vista-separate-a-background-star) missed all 41 Ks injections at the estimated brightness of the feature on the background track. [Three unsaturated optical images](hip8152/TOI669.md#what-did-the-unsaturated-optical-images-show) lack sensitivity to the remaining cool-star blends.
 - **Transit shape.** [Both signals can fit one stellar density](hip8152/TOI669.md#can-both-transits-come-from-the-same-star). Simulated diluted eclipses also fit within the measurement errors.
-- **Moving stellar lines.** [New extractions from 60 Keck nights](hip8152/TOI669.md#can-an-eclipsing-star-move-the-measured-spectrum) disfavor two slowly rotating blends. [Atmospheric corrections](hip8152/TOI669.md#does-the-7588-å-excess-follow-earths-velocity) weaken two rapid-rotation examples. Two others remain sensitive to a single wavelength range.
+- **Moving stellar lines.** [New extractions from 60 Keck nights](hip8152/TOI669.md#can-an-eclipsing-star-move-the-measured-spectrum) disfavor two slowly rotating blends. [Atmospheric corrections](hip8152/TOI669.md#does-the-7588-å-excess-follow-earths-velocity) weaken two rapid-rotation examples. [Ten additional comparison spectra](hip8152/TOI669.md#does-a-different-cool-star-change-the-conclusion) leave two examples sensitive to the 7,132 Å region.
 - **Separate observations.** [Gaia’s 27 spectra](hip8152/TOI669.md#do-gaias-individual-spectra-settle-the-orbit) give an uncertainty of about 274 m/s at the predicted phase. ASAS-SN, FEROS and [22 additional spectra](hip8152/TOI669.md#what-did-the-other-spectrographs-see) cannot establish this orbit independently. [NEOWISE sampled two events](hip8152/TOI669.md#independent-infrared-observations) with depth errors above 11,000 ppm.
 
 The [simultaneous Gaia comparison](hip8152/TOI669.md#did-other-stars-dim-at-the-same-time) gives 1,142 ppm in a single predicted TOI-669 event. One of 19 out-of-transit pairs shows at least as large a dip.
@@ -18,11 +20,11 @@ The [independent CHEOPS search](hip8152/CHEOPS.md) checked 873 public light curv
 
 The [28.988-day signal at TOI-707](hip8152/TOI707.md) repeats across 27 usable TESS events at **248 ± 31 ppm**. [The shape](hip8152/TOI707.md#does-the-shape-distinguish-a-planet-from-a-deep-eclipse) still allows a deep eclipse on a nearby star. [Eight independent infrared events](hip8152/TOI707.md#do-other-telescopes-see-the-dip) lack the precision to establish the dip.
 
-[Evidence and limitations](hip8152/TOI669.md) · [Reproduce cycles 20–49](hip8152/PLAN.md#reproduce-the-surveys) · [Search log](hip8152/GOALS.md)
+[Evidence and limitations](hip8152/TOI669.md) · [Reproduce cycles 20–50](hip8152/PLAN.md#reproduce-the-surveys) · [Search log](hip8152/GOALS.md)
 
 ## [A possible third planet at HIP 8152](hip8152/)
 
-**Active follow-up · 14 December 2026. HIP 8152 d remains unconfirmed.** This previously reported 5.839-day signal appears in 20 TESS transit windows with a depth of **187 ± 28 ppm**. It passes published TRICERATOPS thresholds under three imaging constraints. The probability depends on the modeled false positives.
+**Paused follow-up · 14 December 2026. HIP 8152 d remains unconfirmed.** This previously reported 5.839-day signal appears in 20 TESS transit windows with a depth of **187 ± 28 ppm**. It passes published TRICERATOPS thresholds under three imaging constraints. The probability depends on the modeled false positives.
 
 - **Host star.** A [four-star fit](hip8152/GOALS.md#cycle-15-results--14-december-2026) gives **162 ± 43 ppm at HIP 8152**. It disfavors three catalog neighbors but cannot resolve close companions. [DES imaging](hip8152/GOALS.md#cycle-10-results--14-december-2026) constrains the wider of two possible offsets.
 - **Motion.** The 120 Keck and VLT visits favor the predicted orbit at 2.0–2.49σ with published velocities and 3.17σ with a [new stellar template](hip8152/GOALS.md). A trend with Earth’s velocity lowers the latter to about 2.5σ. The fits share observations. [Keck comparison stars](hip8152/GOALS.md#cycle-11-results--14-december-2026) and [FEROS spectra](hip8152/GOALS.md#cycle-14-results--14-december-2026) did not resolve the uncertainty.

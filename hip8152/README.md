@@ -1,8 +1,10 @@
 # HIP 8152 • 5.839272 days
 
-**Active follow-up · 14 December 2026.** HIP 8152 d remains a candidate.
+**Paused after cycle 50 · 14 December 2026.** HIP 8152 d remains a candidate. [Saved objective and restart prompt](../HANDOFF.md)
 
 [Research plan and decision rules](PLAN.md) · [Full log](GOALS.md) · [TOI-669 follow-up from the wider survey](TOI669.md)
+
+**Cycles 48–50.** The [southern archive search](SOUTHERN.md) added five spectroscopy visits across two other targets. [Two Gemini nights](TOI669.md#did-gemini-see-the-keck-feature-on-either-night) and [additional template tests](TOI669.md#does-a-different-cool-star-change-the-conclusion) do not resolve the TOI-669 blends. No new planet has been independently confirmed.
 
 **Cycles 39–47.** The HIP 8152 [inventory](measurements/inventory.csv) still matches all 19 entries. A separate [ESO search](measurements/sky42_archive.csv) recovered the same 26 ESPRESSO, two FEROS and two UVES products. The [TOI-707 signal](TOI707.md) repeats in TESS, but a diluted eclipse also fits. [New wavelength checks](TOI669.md#does-the-7588-å-excess-follow-earths-velocity) weaken two specific TOI-669 blends. The [Gaia brightness comparison](TOI669.md#did-other-stars-dim-at-the-same-time) and [position measurement](TOI669.md#where-did-gaia-see-the-loss-of-light) sample a single event. [VISTA images](TOI669.md#could-vista-separate-a-background-star) cannot distinguish the faint Keck feature from an artifact. The [raw ESO search](measurements/emmi47_inventory.csv) added two TOI-707 exposures only 24 minutes apart. No new planet has been independently established.
 

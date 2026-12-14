@@ -1,5 +1,7 @@
 # HIP 8152 follow-up log
 
+**Paused after cycle 50.** [Saved objective and restart prompt](../HANDOFF.md).
+
 ## Objective
 
 Determine whether a planet orbiting HIP 8152 causes the 5.839-day signal. Require independent evidence for a defensible confirmation or a decisive alternative explanation. The [conditional statistical validation](README.md) and [earlier archive tests](ARCHIVES.md) are the starting point. A reanalysis of the same light or spectra is a robustness check.
@@ -1132,3 +1134,11 @@ The 2019 target pairs use clear filters. Both 2020 channels match the published 
 We searched the ESO reduced spectrum index around 56 SIMBAD entries and identified 416 unique nearby FEROS products. For each M0–M2 dwarf with a plain luminosity class V and maximum archive S/N of at least 65, take the highest S/N spectrum. The [eleven inputs](analysis/cool50.tsv) include a second exposure near GJ 887. Proximity need not mean correct identity. Check at least seven of nine spectral windows against TOI-669, with cross-correlation above 0.25, a spread below 1.5 km/s, and relative velocity within 5 km/s of the SIMBAD difference from GJ 887. Retain rejected cases in the coverage table.
 
 Keep the original stellar colors, required fluxes, 10 km/s rotation, two velocity offsets, 55 nights, atmospheric correction and five wavelength regions from cycle 43. For each template use the same lines for injection and recovery. Measure the effect of recovering a different input with the original template. Include reversed velocities, omit each wavelength range separately and check whether any result is robust to removal of 7,132 Å. Only claim tension across this test if all viable templates remain more than three empirical errors below the required light for every omission. This diagnoses template sensitivity under fixed blend assumptions. It does not recalculate the full stellar model or add new time sampling.
+
+### Cycle 50 results and pause · 14 December 2026
+
+**Research stopped at the user's request.** [Saved objective, restart prompt and verification instructions](../HANDOFF.md). No planet is independently confirmed. No candidate was ruled out by this cycle.
+
+[The template test](TOI669.md#does-a-different-cool-star-change-the-conclusion) recovered the original analysis. Ten additional usable spectra include one other GJ 887 exposure. The GJ 667 pointing is a mismatch control. All 22 included forward fits weaken below three estimated errors when 7,132 Å is withheld. A different spectrum therefore does not resolve the two remaining blend examples. The comparison adds no new TOI-669 velocity dates.
+
+The next cycle has not started. After explicit resumption, refresh the HIP 8152 inventory first, then follow the [handoff](../HANDOFF.md#first-test-after-resumption). Retain the requirement for independent target observations.
