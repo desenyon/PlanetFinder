@@ -8,6 +8,8 @@ Kepler recorded repeating dips at **11.159 days** and **18.617 days** in the sam
 
 [14 December follow-up](FOLLOWUP.md) compares the two signals with shifted predictions across the search and tests hidden stellar companions using Gaia astrometry and APOGEE velocities.
 
+[Roman and Gaia imaging tests](imaging/) measure how faint a nearby star could be detected and compare the two signals with the known planet in Kepler quarters 14–17.
+
 ### Saved search state
 
 The original search ended on 13 December 2026. The single-planet host survey produced period searches for 1,230 targets and 1,205 per-target vetting files. Only [batches 1 through 8](results/k5/frozen/) have saved predictions. The [Kepler-1618 report](KEPLER1618.md) uses the 902-target comparison available at the time of analysis. Final survey-wide checks are incomplete.
