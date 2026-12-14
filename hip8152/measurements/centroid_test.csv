@@ -1,0 +1,3 @@
+mode,visits,controls,control_groups,control_rms_uas,pairs,angle_deg,condition,pair_uas,cutoff_uas,tail
+clean,49,45,29,21.3657619,971,19.144563,5.92979966,59.2990925,62.6487677,0.0195473251
+accepted,55,51,30,28.9237951,1247,19.1444159,5.92984608,57.673634,103.88121,0.09375

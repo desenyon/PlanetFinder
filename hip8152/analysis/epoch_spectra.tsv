@@ -1,0 +1,4 @@
+product	url	bytes	group	start	stop	sha256
+rvs	https://cdn.gea.esac.esa.int/Gaia/gdr4/Golden_sample/RvsEpochSpectrumGoldenSample/data/region=832/sector_001/RvsEpochSpectrumGoldenSample_832_001_020.parquet	299352056	1	132001908	263797199	cae54dea7b67a5b1cf7ae0fc61b1dcff6e10dc099190354cc4c3a3e38eadbe34
+xpe	https://cdn.gea.esac.esa.int/Gaia/gdr4/Golden_sample/XpEpochSpectrumGoldenSample/data/region=832/sector_001/XpEpochSpectrumGoldenSample_832_001_012.parquet	327378072	1	133138086	266292686	0697929a2821204dd181ac64e2b80d0ab6fb0b0452561f46ec02805d515f801f
+xpq	https://cdn.gea.esac.esa.int/Gaia/gdr4/Golden_sample/XpEpochCrowdingGoldenSample/data/region=832/sector_001/XpEpochCrowdingGoldenSample_832_001_001.parquet	38936257	0	4	38856727	946c646e2637cf2e8461e50ae737b16042c5e4737eefd1d44ba3c1beea6ce460
