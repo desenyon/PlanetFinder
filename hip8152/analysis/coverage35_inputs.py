@@ -22,7 +22,7 @@ FIELDS = (
 DUR = "select pl_name,tic_id,pl_orbper,pl_tranmid,pl_trandur,pl_orbeccen,pl_orblper from pscomppars where tran_flag=1"
 
 
-def inventory():
+def catalogs():
     raw.mkdir(exist_ok=True)
     q = {"duration35": tap("https://exoplanetarchive.ipac.caltech.edu/TAP/sync", DUR)}
     q["signals.gz"] = (SIG, {})
@@ -57,6 +57,11 @@ def inventory():
     ns = pd.read_csv(raw / "neaplanets")
     ns["tic"] = pd.to_numeric(ns.tic_id.str.extract(r"TIC\s*(\d+)")[0], errors="coerce")
     assert len(ns) > 6000 and len(ns[ns.tic == 164767175]) >= 2
+    return x, ns, sg, vis
+
+
+def inventory():
+    x, ns, sg, vis = catalogs()
     targets = x.drop_duplicates("TIC ID")
     a = SkyCoord(targets.RA, targets.Dec, unit=("hourangle", "deg"))
     b = SkyCoord(vis.ra_deg, vis.dec_deg, unit="deg")

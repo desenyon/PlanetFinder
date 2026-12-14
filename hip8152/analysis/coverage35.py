@@ -109,8 +109,8 @@ def combine(tab):
     }
 
 
-def run():
-    tests, inputs, x, planets = inventory()
+def analyze(tests, inputs, x, planets, prefix):
+    """Apply identical selection, masks, fits and uncertainties to a distinct inventory."""
     counts = []
     rows = []
     for tic, group in inputs.groupby("tic"):
@@ -179,11 +179,11 @@ def run():
         ("joint", joint),
     ]:
         print(tag, len(tab), tab.tic.nunique())
-        tab.to_csv("coverage35_" + tag + ".csv", index=False, float_format="%.12g")
+        tab.to_csv(prefix + tag + ".csv", index=False, float_format="%.12g")
     print(
         joint.query("mode=='linear'").nlargest(8, "z").round(2).to_string(index=False)
     )
 
 
 if __name__ == "__main__":
-    run()
+    analyze(*inventory(), "coverage35_")

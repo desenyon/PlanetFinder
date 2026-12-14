@@ -962,3 +962,11 @@ The [CHEOPS test](CHEOPS.md) measured 36 new predictions at fixed phase, 24 with
 ## Cycle 36 · Extend to Geneva's later releases
 
 A full anonymous [Geneva archive](https://dace.unige.ch/cheops/) query returns 9,062 records, including alternative processings. Collapse to one public light curve per observation and exclude every observation ID in the earlier ESA table. Check whether the January 2024 TOI-669 visit actually covers either transit and whether any HIP 8152 visits are new. For the additional survey targets drop ambiguous six-arcsecond matches, verify FITS times and apply the unchanged cycle 35 procedure. Evaluate the new visits separately before combining any repeat predictions. Retain the full family size and check for low-order rational ratios with known orbital periods. Test an apparent peak against known-event leakage, timing and physical duration before promoting it.
+
+### Cycle 36 results · 14 December 2026
+
+The [Geneva search](CHEOPS.md#independent-check-with-geneva-releases) added 2,695 distinct observation IDs absent from the earlier inventory. We verified 579 additional FITS products. TOI-669 had no exposure during c's predicted transit. We measured 53 fixed predictions including 13 repeat tests. No independent positive result exceeds 1.38 standard errors. The earlier WASP-3 match did not repeat. Across both searches we measured 76 distinct predictions in addition to HD 189733. Fresh public downloads and replays passed for both stages.
+
+## Cycle 37 · Public spectroscopy by position
+
+Check [Geneva spectroscopy](https://dace.unige.ch/) within 0.04 degrees of HIP 8152, TOI-669 and each host from the union of the 66 velocity predictions and 76 new CHEOPS measurements. Use target coordinates, instrument and times to verify identity. Remove alternate processings of known exposures. Prioritize new precision velocities on distinct nights over dense sequences around known transits. Before assessing amplitudes, account for transit and secondary contamination, instrumental offsets, outliers, known planets and activity. Test the frozen phase, both weighting schemes and withheld nights. Keep the survey trial count and independent-instrument tests separate. Use injections and recovery of known planets to check sign and sensitivity.
